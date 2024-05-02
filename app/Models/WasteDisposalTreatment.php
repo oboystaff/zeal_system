@@ -23,4 +23,9 @@ class WasteDisposalTreatment extends Model
     {
         return $this->belongsTo(LocationType::class, 'location_type_id');
     }
+
+    public function authorizedBy()
+    {
+        return $this->belongsTo(User::class, 'authorized_by');
+    }
 }

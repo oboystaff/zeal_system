@@ -5,8 +5,11 @@ namespace App\Http\Controllers\WasteTransporter;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\WasteTransporter\CreateWasteTrasnporterRequest;
 use App\Http\Requests\WasteTransporter\UpdateWasteTrasporterRequest;
+use App\Models\Pickup;
 use App\Models\WasteTransporter;
 use Illuminate\Http\Request;
+use App\Models\Schedule;
+
 
 class WasteTransporterController extends Controller
 {
@@ -35,7 +38,23 @@ class WasteTransporterController extends Controller
                 ], 422);
             }
 
+            $pickup = Pickup::where('pickup_id', $request->validated('pickup_id'))->first();
+
+            if (empty($pickup)) {
+                return response()->json([
+                    'message' => 'No schedule found for this pickup'
+                ], 422);
+            }
+
+            $customerSchedule = Schedule::where('schedule_id', $pickup->schedule_id)
+                ->where('customer_id', $pickup->customer_id)
+                ->first();
+
             $wasteTransporter = WasteTransporter::create($request->validated());
+
+            $customerSchedule->update([
+                'status' => 'Transported'
+            ]);
 
             return response()->json([
                 'message' => 'Waste transporter created successfully',

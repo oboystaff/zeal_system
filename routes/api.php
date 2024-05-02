@@ -19,6 +19,7 @@ use App\Http\Controllers\WasteGenerator;
 use App\Http\Controllers\WasteTransporter;
 use App\Http\Controllers\LocationType;
 use App\Http\Controllers\WasteReceiver;
+use App\Http\Controllers\WasteDisposalTreatment;
 
 
 /*
@@ -153,4 +154,11 @@ Route::group(['prefix' => 'waste-receiver', 'middleware' => 'auth:sanctum'], fun
     Route::get('/show/{id}', [WasteReceiver\WasteReceiverController::class, 'show']);
     Route::post('/create', [WasteReceiver\WasteReceiverController::class, 'store']);
     Route::post('/update/{id}', [WasteReceiver\WasteReceiverController::class, 'update']);
+});
+
+Route::group(['prefix' => 'waste-dispose-treatment', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('/', [WasteDisposalTreatment\WasteDisposalTreatmentController::class, 'index']);
+    Route::get('/show/{id}', [WasteDisposalTreatment\WasteDisposalTreatmentController::class, 'show']);
+    Route::post('/create', [WasteDisposalTreatment\WasteDisposalTreatmentController::class, 'store']);
+    Route::post('/update/{id}', [WasteDisposalTreatment\WasteDisposalTreatmentController::class, 'update']);
 });

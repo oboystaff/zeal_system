@@ -15,7 +15,7 @@ return new class extends Migration
             $table->uuid('id')->primary();
             $table->string('pickup_id');
             $table->string('location_type_id');
-            $table->string('name')->nullable();
+            $table->string('authorized_by')->nullable();
             $table->string('quantity_disposed')->nullable();
             $table->string('signature')->nullable();
             $table->timestamps();

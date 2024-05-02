@@ -7,6 +7,9 @@ use App\Http\Requests\WasteReceiver\CreateWasteReceiverRequest;
 use App\Http\Requests\WasteReceiver\UpdateWasteReceiverRequest;
 use App\Models\WasteReceiver;
 use Illuminate\Http\Request;
+use App\Models\Pickup;
+use App\Models\Schedule;
+
 
 class WasteReceiverController extends Controller
 {
@@ -35,10 +38,26 @@ class WasteReceiverController extends Controller
                 ], 422);
             }
 
+            $pickup = Pickup::where('pickup_id', $request->validated('pickup_id'))->first();
+
+            if (empty($pickup)) {
+                return response()->json([
+                    'message' => 'No schedule found for this pickup'
+                ], 422);
+            }
+
+            $customerSchedule = Schedule::where('schedule_id', $pickup->schedule_id)
+                ->where('customer_id', $pickup->customer_id)
+                ->first();
+
             $data = $request->validated();
             $data['received_by'] = $request->user()->id;
 
             $wasteReceiver = WasteReceiver::create($data);
+
+            $customerSchedule->update([
+                'status' => 'Received'
+            ]);
 
             return response()->json([
                 'message' => 'Waste receiver created successfully',
