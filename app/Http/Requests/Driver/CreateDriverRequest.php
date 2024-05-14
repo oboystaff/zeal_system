@@ -25,7 +25,7 @@ class CreateDriverRequest extends FormRequest
         return [
             'name' => ['required', 'string'],
             'phone' => ['required', 'string', Rule::unique('drivers', 'phone')],
-            'license_number' => ['required', 'string'],
+            'license_number' => ['required', 'string', Rule::unique('drivers', 'license_number')],
             'license_category' => ['required', 'string']
         ];
     }
