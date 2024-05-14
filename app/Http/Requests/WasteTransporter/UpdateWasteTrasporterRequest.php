@@ -27,7 +27,7 @@ class UpdateWasteTrasporterRequest extends FormRequest
             'driver_id' => ['nullable', 'string'],
             'accuracy_decleration' => ['nullable', 'string'],
             'comments' => ['nullable', 'string'],
-            'signature' => ['nullable', 'string']
+            'signature' => ['nullable', 'mimes:jpeg,jpg,png,gif']
         ];
     }
 }

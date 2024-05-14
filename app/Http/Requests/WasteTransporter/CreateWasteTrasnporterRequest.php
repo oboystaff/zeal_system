@@ -22,12 +22,13 @@ class CreateWasteTrasnporterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'pickup_id' => ['required', 'string', 'exists:pickups,pickup_id'],
+            'pickup_id' => ['required', 'array'],
+            'pickup_id.*' => ['required', 'string', 'distinct', 'exists:pickups,pickup_id'],
             'vehicle_id' => ['required', 'string', 'exists:vehicles,vehicle_number'],
             'driver_id' => ['required', 'string'],
             'accuracy_decleration' => ['nullable', 'string'],
             'comments' => ['nullable', 'string'],
-            'signature' => ['nullable', 'string']
+            'signature' => ['required', 'mimes:jpeg,jpg,png,gif']
         ];
     }
 }

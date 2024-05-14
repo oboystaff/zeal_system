@@ -7,6 +7,7 @@ use App\Http\Requests\WasteGenerator\CreateWasteGeneratorRequest;
 use App\Http\Requests\WasteGenerator\UpdateWasteGeneratorRequest;
 use App\Models\WasteGenerator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File as FileDelete;
 
 class WasteGeneratorController extends Controller
 {
@@ -27,15 +28,43 @@ class WasteGeneratorController extends Controller
     public function store(CreateWasteGeneratorRequest $request)
     {
         try {
-            $pickupExist = WasteGenerator::where('pickup_id', $request->validated('pickup_id'))->first();
-
-            if (!empty($pickupExist)) {
-                return response()->json([
-                    'message' => 'Pickup already exist for this schedule'
-                ], 422);
+            if ($request->hasFile('signature')) {
+                $image = $request->file('signature');
+                $image_name = WasteGenerator::generateImageFileName();
+                $image_name = $image_name . '.' . $image->getClientOriginalExtension();
+                $pictureDestinationPath = storage_path('app/public/images/generator');
+                $image->move($pictureDestinationPath, $image_name);
             }
 
-            $wasteGenerator = WasteGenerator::create($request->validated());
+            if (!empty($request->pickup_id)) {
+                foreach ($request->pickup_id as $pickup) {
+
+                    $pickupExist = WasteGenerator::where('pickup_id', $pickup)->first();
+
+                    if (!empty($pickupExist)) {
+                        return response()->json([
+                            'message' => 'Pickup already exist for this schedule'
+                        ], 422);
+                    }
+
+                    $wasteGenerator = WasteGenerator::create([
+                        'pickup_id' => $pickup,
+                        'waste_type_id' => $request->validated('waste_type_id'),
+                        'container_number' => $request->validated('container_number'),
+                        'epa_waste_code' => $request->validated('epa_waste_code'),
+                        'hazard_class_id' => $request->validated('hazard_class_id'),
+                        'waste_received' => $request->validated('waste_received'),
+                        'waste_received_pcs' => $request->validated('waste_received_pcs'),
+                        'op_container_number' => $request->validated('op_container_number'),
+                        'op_waste_received' => $request->validated('op_waste_received'),
+                        'op_waste_received_pcs' => $request->validated('op_waste_received_pcs'),
+                        'handling_disposition_id' => $request->validated('handling_disposition_id'),
+                        'waste_received_unit' => $request->validated('waste_received_unit'),
+                        'op_waste_received_unit' => $request->validated('op_waste_received_unit'),
+                        'signature' => $image_name ?? null
+                    ]);
+                }
+            }
 
             return response()->json([
                 'message' => 'Waste generator created successfully',
@@ -81,7 +110,23 @@ class WasteGeneratorController extends Controller
                 ], 422);
             }
 
-            $wasteGenerator->update($request->validated());
+            if ($request->hasFile('signature')) {
+                $image = $request->file('signature');
+                $image_name = WasteGenerator::generateImageFileName();
+                $image_name = $image_name . '.' . $image->getClientOriginalExtension();
+                $pictureDestinationPath = storage_path('app/public/images/generator');
+                $image->move($pictureDestinationPath, $image_name);
+            }
+
+            if ($request->hasFile('signature')) {
+                $image_path = storage_path() . '/app/public/images/generator/' . $wasteGenerator->signature;
+                FileDelete::delete($image_path);
+            }
+
+            $data = $request->validated();
+            $data['signature'] = $image_name ?? $wasteGenerator->signature;
+
+            $wasteGenerator->update($data);
 
             return response()->json([
                 'message' => 'Waste Generator updated successfully'

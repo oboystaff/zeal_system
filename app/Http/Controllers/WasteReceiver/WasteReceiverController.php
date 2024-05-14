@@ -9,6 +9,7 @@ use App\Models\WasteReceiver;
 use Illuminate\Http\Request;
 use App\Models\Pickup;
 use App\Models\Schedule;
+use Illuminate\Support\Facades\File as FileDelete;
 
 
 class WasteReceiverController extends Controller
@@ -30,34 +31,51 @@ class WasteReceiverController extends Controller
     public function store(CreateWasteReceiverRequest $request)
     {
         try {
-            $pickupExist = WasteReceiver::where('pickup_id', $request->validated('pickup_id'))->first();
-
-            if (!empty($pickupExist)) {
-                return response()->json([
-                    'message' => 'Pickup already exist for this schedule'
-                ], 422);
+            if ($request->hasFile('signature')) {
+                $image = $request->file('signature');
+                $image_name = WasteReceiver::generateImageFileName();
+                $image_name = $image_name . '.' . $image->getClientOriginalExtension();
+                $pictureDestinationPath = storage_path('app/public/images/receiver');
+                $image->move($pictureDestinationPath, $image_name);
             }
 
-            $pickup = Pickup::where('pickup_id', $request->validated('pickup_id'))->first();
+            if (!empty($request->pickup_id)) {
+                foreach ($request->pickup_id as $pickup) {
+                    $pickupExist = WasteReceiver::where('pickup_id', $pickup)->first();
 
-            if (empty($pickup)) {
-                return response()->json([
-                    'message' => 'No schedule found for this pickup'
-                ], 422);
+                    if (!empty($pickupExist)) {
+                        return response()->json([
+                            'message' => 'Pickup already exist for this schedule'
+                        ], 422);
+                    }
+
+                    $wasteReceiver = WasteReceiver::create([
+                        'pickup_id' => $pickup,
+                        'location_type_id' => $request->validated('location_type_id'),
+                        'accuracy_decleration' => $request->validated('accuracy_decleration'),
+                        'comments' => $request->validated('comments'),
+                        'received_by' => $request->user()->id,
+                        'signature' => $image_name ?? null
+                    ]);
+
+                    $pickup = Pickup::where('pickup_id', $pickup)->first();
+
+                    if (empty($pickup)) {
+                        return response()->json([
+                            'message' => 'No schedule found for this pickup'
+                        ], 422);
+                    }
+
+                    $customerSchedule = Schedule::where('schedule_id', $pickup->schedule_id)
+                        ->where('customer_id', $pickup->customer_id)
+                        ->first();
+
+                    $customerSchedule->update([
+                        'status' => 'Received'
+                    ]);
+                }
             }
 
-            $customerSchedule = Schedule::where('schedule_id', $pickup->schedule_id)
-                ->where('customer_id', $pickup->customer_id)
-                ->first();
-
-            $data = $request->validated();
-            $data['received_by'] = $request->user()->id;
-
-            $wasteReceiver = WasteReceiver::create($data);
-
-            $customerSchedule->update([
-                'status' => 'Received'
-            ]);
 
             return response()->json([
                 'message' => 'Waste receiver created successfully',
@@ -93,6 +111,14 @@ class WasteReceiverController extends Controller
     public function update(UpdateWasteReceiverRequest $request, $id)
     {
         try {
+            if ($request->hasFile('signature')) {
+                $image = $request->file('signature');
+                $image_name = WasteReceiver::generateImageFileName();
+                $image_name = $image_name . '.' . $image->getClientOriginalExtension();
+                $pictureDestinationPath = storage_path('app/public/images/receiver');
+                $image->move($pictureDestinationPath, $image_name);
+            }
+
             $wasteReceiver = WasteReceiver::with(['pickup.schedule', 'receivedBy', 'locationType'])->where('id', $id)
                 ->orwhere('pickup_id', $id)
                 ->first();
@@ -103,7 +129,15 @@ class WasteReceiverController extends Controller
                 ], 422);
             }
 
-            $wasteReceiver->update($request->validated());
+            if ($request->hasFile('signature')) {
+                $image_path = storage_path() . '/app/public/images/receiver/' . $wasteReceiver->signature;
+                FileDelete::delete($image_path);
+            }
+
+            $data = $request->validated();
+            $data['signature'] = $image_name ?? $wasteReceiver->signature;
+
+            $wasteReceiver->update($data);
 
             return response()->json([
                 'message' => 'Waste receiver updated successfully'

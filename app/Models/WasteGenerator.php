@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Traits\UsesPrimaryUuid;
+use Illuminate\Support\Str;
 
 class WasteGenerator extends Model
 {
@@ -27,5 +28,15 @@ class WasteGenerator extends Model
     public function hazardClass()
     {
         return $this->belongsTo(HazardClass::class, 'hazard_class_id');
+    }
+
+    public static function generateImageFileName()
+    {
+        $fileName = Str::random();
+        while (self::where('signature', $fileName)->first()) {
+            self::generateImageFileName();
+        }
+
+        return $fileName;
     }
 }

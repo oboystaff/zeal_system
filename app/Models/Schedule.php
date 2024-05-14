@@ -29,6 +29,11 @@ class Schedule extends Model
         return $this->belongsTo(WasteType::class, 'waste_type_id');
     }
 
+    public function pickup()
+    {
+        return $this->hasOne(Pickup::class, 'schedule_id', 'schedule_id');
+    }
+
     public function createdBy()
     {
         return $this->belongsTo(User::class, 'created_by');

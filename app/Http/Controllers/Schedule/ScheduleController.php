@@ -13,7 +13,11 @@ class ScheduleController extends Controller
     public function index()
     {
         try {
-            $data = Schedule::with(['customer', 'site', 'wasteType', 'createdBy', 'assignedVehicle'])
+            $data = Schedule::with([
+                'customer', 'site', 'wasteType',
+                'createdBy', 'assignedVehicle', 'pickup.wasteGenerator', 'pickup.wasteTransporter', 'pickup.wasteReceiver',
+                'pickup.wasteDisposalTreatment'
+            ])
                 ->get();
 
             return response()->json([
@@ -56,7 +60,11 @@ class ScheduleController extends Controller
     public function show($id)
     {
         try {
-            $schedule = Schedule::with(['customer', 'site', 'wasteType', 'createdBy', 'assignedVehicle'])
+            $schedule = Schedule::with([
+                'customer', 'site', 'wasteType',
+                'createdBy', 'assignedVehicle', 'pickup.wasteGenerator', 'pickup.wasteTransporter', 'pickup.wasteReceiver',
+                'pickup.wasteDisposalTreatment'
+            ])
                 ->where('id', $id)
                 ->first();
 

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Traits\UsesPrimaryUuid;
+use Illuminate\Support\Str;
 
 class WasteReceiver extends Model
 {
@@ -27,5 +28,15 @@ class WasteReceiver extends Model
     public function locationType()
     {
         return $this->belongsTo(LocationType::class, 'location_type_id');
+    }
+
+    public static function generateImageFileName()
+    {
+        $fileName = Str::random();
+        while (self::where('signature', $fileName)->first()) {
+            self::generateImageFileName();
+        }
+
+        return $fileName;
     }
 }

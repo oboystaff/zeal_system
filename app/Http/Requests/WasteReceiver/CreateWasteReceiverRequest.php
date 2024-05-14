@@ -22,11 +22,12 @@ class CreateWasteReceiverRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'pickup_id' => ['required', 'string', 'exists:pickups,pickup_id'],
+            'pickup_id' => ['required', 'array'],
+            'pickup_id.*' => ['required', 'string', 'distinct', 'exists:pickups,pickup_id'],
             'location_type_id' => ['required', 'string', 'exists:location_types,id'],
             'accuracy_decleration' => ['nullable', 'string'],
             'comments' => ['nullable', 'string'],
-            'signature' => ['nullable', 'string']
+            'signature' => ['required', 'mimes:jpeg,jpg,png,gif']
         ];
     }
 }

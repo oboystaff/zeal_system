@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Traits\UsesPrimaryUuid;
+use Illuminate\Support\Str;
 
 class WasteDisposalTreatment extends Model
 {
@@ -27,5 +28,15 @@ class WasteDisposalTreatment extends Model
     public function authorizedBy()
     {
         return $this->belongsTo(User::class, 'authorized_by');
+    }
+
+    public static function generateImageFileName()
+    {
+        $fileName = Str::random();
+        while (self::where('signature', $fileName)->first()) {
+            self::generateImageFileName();
+        }
+
+        return $fileName;
     }
 }

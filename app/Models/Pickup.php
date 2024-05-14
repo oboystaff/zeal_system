@@ -29,6 +29,26 @@ class Pickup extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
+    public function wasteGenerator()
+    {
+        return $this->hasOne(WasteGenerator::class, 'pickup_id', 'pickup_id');
+    }
+
+    public function wasteTransporter()
+    {
+        return $this->hasOne(WasteTransporter::class, 'pickup_id', 'pickup_id');
+    }
+
+    public function wasteReceiver()
+    {
+        return $this->hasOne(WasteReceiver::class, 'pickup_id', 'pickup_id');
+    }
+
+    public function wasteDisposalTreatment()
+    {
+        return $this->hasOne(WasteDisposalTreatment::class, 'pickup_id', 'pickup_id');
+    }
+
     protected static function boot()
     {
         parent::boot();

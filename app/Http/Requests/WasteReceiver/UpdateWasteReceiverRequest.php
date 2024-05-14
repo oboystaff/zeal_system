@@ -26,7 +26,7 @@ class UpdateWasteReceiverRequest extends FormRequest
             'location_type_id' => ['nullable', 'string', 'exists:location_types,id'],
             'accuracy_decleration' => ['nullable', 'string'],
             'comments' => ['nullable', 'string'],
-            'signature' => ['nullable', 'string']
+            'signature' => ['nullable', 'mimes:jpeg,jpg,png,gif']
         ];
     }
 }

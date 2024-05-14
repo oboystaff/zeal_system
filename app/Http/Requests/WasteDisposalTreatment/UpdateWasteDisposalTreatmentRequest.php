@@ -25,7 +25,8 @@ class UpdateWasteDisposalTreatmentRequest extends FormRequest
             'pickup_id' => ['nullable', 'string', 'exists:pickups,pickup_id'],
             'location_type_id' => ['nullable', 'string', 'exists:location_types,id'],
             'authorized_by' => ['nullable', 'string', 'exists:users,id'],
-            'quantity_disposed' => ['nullable', 'numeric']
+            'quantity_disposed' => ['nullable', 'numeric'],
+            'signature' => ['nullable', 'mimes:jpeg,jpg,png,gif']
         ];
     }
 }

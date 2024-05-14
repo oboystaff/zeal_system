@@ -32,6 +32,14 @@ class PickupController extends Controller
             $data = $request->validated();
             $data['created_by'] = $request->user()->id;
 
+            $scheduleExist = Pickup::where('schedule_id', $data['schedule_id'])->first();
+
+            if (!empty($scheduleExist)) {
+                return response()->json([
+                    'message' => 'Schedule for this customer already exist'
+                ], 422);
+            }
+
             $customerSchedule = Schedule::where('schedule_id', $data['schedule_id'])
                 ->where('customer_id', $data['customer_id'])
                 ->first();
