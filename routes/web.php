@@ -10,6 +10,10 @@ use App\Http\Controllers\Web\Site;
 use App\Http\Controllers\Web\Driver;
 use App\Http\Controllers\Web\Vehicle;
 use App\Http\Controllers\Web\Transporter;
+use App\Http\Controllers\Web\WasteType;
+use App\Http\Controllers\Web\HazardClass;
+use App\Http\Controllers\Web\HandlingDisposition;
+use App\Http\Controllers\Web\LocationType;
 
 
 /*
@@ -92,4 +96,40 @@ Route::group(['prefix' => 'transporter', 'middleware' => 'auth:sanctum'], functi
     Route::get('/edit/{transporter}', [Transporter\TransporterController::class, 'edit'])->name('transporters.edit');
     Route::post('/create', [Transporter\TransporterController::class, 'store'])->name('transporters.store');
     Route::post('/update/{transporter}', [Transporter\TransporterController::class, 'update'])->name('transporters.update');
+});
+
+Route::group(['prefix' => 'waste-type', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('/', [WasteType\WasteTypeController::class, 'index'])->name('waste-types.index');
+    Route::get('/create', [WasteType\WasteTypeController::class, 'create'])->name('waste-types.create');
+    Route::get('/show/{wasteType}', [WasteType\WasteTypeController::class, 'show'])->name('waste-types.show');
+    Route::get('/edit/{wasteType}', [WasteType\WasteTypeController::class, 'edit'])->name('waste-types.edit');
+    Route::post('/create', [WasteType\WasteTypeController::class, 'store'])->name('waste-types.store');
+    Route::post('/update/{wasteType}', [WasteType\WasteTypeController::class, 'update'])->name('waste-types.update');
+});
+
+Route::group(['prefix' => 'hazard-class', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('/', [HazardClass\HazardClassController::class, 'index'])->name('hazard-classes.index');
+    Route::get('/create', [HazardClass\HazardClassController::class, 'create'])->name('hazard-classes.create');
+    Route::get('/show/{hazardClass}', [HazardClass\HazardClassController::class, 'show'])->name('hazard-classes.show');
+    Route::get('/edit/{hazardClass}', [HazardClass\HazardClassController::class, 'edit'])->name('hazard-classes.edit');
+    Route::post('/create', [HazardClass\HazardClassController::class, 'store'])->name('hazard-classes.store');
+    Route::post('/update/{hazardClass}', [HazardClass\HazardClassController::class, 'update'])->name('hazard-classes.update');
+});
+
+Route::group(['prefix' => 'handling-disposition', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('/', [HandlingDisposition\HandlingDispositionController::class, 'index'])->name('handling-dispositions.index');
+    Route::get('/create', [HandlingDisposition\HandlingDispositionController::class, 'create'])->name('handling-dispositions.create');
+    Route::get('/show/{handlingDisposition}', [HandlingDisposition\HandlingDispositionController::class, 'show'])->name('handling-dispositions.show');
+    Route::get('/edit/{handlingDisposition}', [HandlingDisposition\HandlingDispositionController::class, 'edit'])->name('handling-dispositions.edit');
+    Route::post('/create', [HandlingDisposition\HandlingDispositionController::class, 'store'])->name('handling-dispositions.store');
+    Route::post('/update/{handlingDisposition}', [HandlingDisposition\HandlingDispositionController::class, 'update'])->name('handling-dispositions.update');
+});
+
+Route::group(['prefix' => 'location-type', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('/', [LocationType\LocationTypeController::class, 'index'])->name('location-types.index');
+    Route::get('/create', [LocationType\LocationTypeController::class, 'create'])->name('location-types.create');
+    Route::get('/show/{locationType}', [LocationType\LocationTypeController::class, 'show'])->name('location-types.show');
+    Route::get('/edit/{locationType}', [LocationType\LocationTypeController::class, 'edit'])->name('location-types.edit');
+    Route::post('/create', [LocationType\LocationTypeController::class, 'store'])->name('location-types.store');
+    Route::post('/update/{locationType}', [LocationType\LocationTypeController::class, 'update'])->name('location-types.update');
 });
