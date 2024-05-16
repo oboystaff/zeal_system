@@ -24,7 +24,8 @@ class UpdateWasteTrasporterRequest extends FormRequest
         return [
             'pickup_id' => ['nullable', 'string', 'exists:pickups,pickup_id'],
             'vehicle_id' => ['nullable', 'string', 'exists:vehicles,vehicle_number'],
-            'driver_id' => ['nullable', 'string'],
+            'driver_id' => ['nullable', 'string', 'exists:drivers,driver_id'],
+            'transporter_id' => ['nullable', 'string', 'exists:transporters,transporter_id'],
             'accuracy_decleration' => ['nullable', 'string'],
             'comments' => ['nullable', 'string'],
             'signature' => ['nullable', 'mimes:jpeg,jpg,png,gif']

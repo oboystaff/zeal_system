@@ -24,8 +24,9 @@ class CreateWasteTrasnporterRequest extends FormRequest
         return [
             'pickup_id' => ['required', 'array'],
             'pickup_id.*' => ['required', 'string', 'distinct', 'exists:pickups,pickup_id'],
-            'vehicle_id' => ['required', 'string', 'exists:vehicles,vehicle_number'],
-            'driver_id' => ['required', 'string'],
+            'vehicle_id' => ['nullable', 'string', 'exists:vehicles,vehicle_number'],
+            'driver_id' => ['nullable', 'string', 'exists:drivers,driver_id'],
+            'transporter_id' => ['nullable', 'string', 'exists:transporters,transporter_id'],
             'accuracy_decleration' => ['nullable', 'string'],
             'comments' => ['nullable', 'string'],
             'signature' => ['required', 'mimes:jpeg,jpg,png,gif']

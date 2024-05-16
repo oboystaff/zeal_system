@@ -14,6 +14,8 @@ use App\Http\Controllers\Web\WasteType;
 use App\Http\Controllers\Web\HazardClass;
 use App\Http\Controllers\Web\HandlingDisposition;
 use App\Http\Controllers\Web\LocationType;
+use App\Http\Controllers\Web\Schedule;
+use App\Http\Controllers\Web\Pickup;
 
 
 /*
@@ -132,4 +134,23 @@ Route::group(['prefix' => 'location-type', 'middleware' => 'auth:sanctum'], func
     Route::get('/edit/{locationType}', [LocationType\LocationTypeController::class, 'edit'])->name('location-types.edit');
     Route::post('/create', [LocationType\LocationTypeController::class, 'store'])->name('location-types.store');
     Route::post('/update/{locationType}', [LocationType\LocationTypeController::class, 'update'])->name('location-types.update');
+});
+
+Route::group(['prefix' => 'schedule', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('/', [Schedule\ScheduleController::class, 'index'])->name('schedules.index');
+    Route::get('/create', [Schedule\ScheduleController::class, 'create'])->name('schedules.create');
+    Route::get('/show/{schedule}', [Schedule\ScheduleController::class, 'show'])->name('schedules.show');
+    Route::get('/edit/{schedule}', [Schedule\ScheduleController::class, 'edit'])->name('schedules.edit');
+    Route::post('/create', [Schedule\ScheduleController::class, 'store'])->name('schedules.store');
+    Route::post('/update/{schedule}', [Schedule\ScheduleController::class, 'update'])->name('schedules.update');
+    Route::post('/fetch-customer', [Schedule\ScheduleController::class, 'fetchCustomer'])->name('ajax.customer');
+});
+
+Route::group(['prefix' => 'pickup', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('/', [Pickup\PickupController::class, 'index'])->name('pickups.index');
+    Route::get('/create', [Pickup\PickupController::class, 'create'])->name('pickups.create');
+    Route::get('/show/{pickup}', [Pickup\PickupController::class, 'show'])->name('pickups.show');
+    Route::get('/edit/{pickup}', [Pickup\PickupController::class, 'edit'])->name('pickups.edit');
+    Route::post('/create', [Pickup\PickupController::class, 'store'])->name('pickups.store');
+    Route::post('/update/{pickup}', [Pickup\PickupController::class, 'update'])->name('pickups.update');
 });

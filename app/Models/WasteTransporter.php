@@ -30,6 +30,11 @@ class WasteTransporter extends Model
         return $this->belongsTo(Driver::class, 'driver_id', 'driver_id');
     }
 
+    public function transporter()
+    {
+        return $this->belongsTo(Transporter::class, 'transporter_id', 'transporter_id');
+    }
+
     public static function generateImageFileName()
     {
         $fileName = Str::random();

@@ -20,6 +20,7 @@ use App\Http\Controllers\WasteTransporter;
 use App\Http\Controllers\LocationType;
 use App\Http\Controllers\WasteReceiver;
 use App\Http\Controllers\WasteDisposalTreatment;
+use App\Http\Controllers\CompanyRep;
 
 
 /*
@@ -161,4 +162,11 @@ Route::group(['prefix' => 'waste-dispose-treatment', 'middleware' => 'auth:sanct
     Route::get('/show/{id}', [WasteDisposalTreatment\WasteDisposalTreatmentController::class, 'show']);
     Route::post('/create', [WasteDisposalTreatment\WasteDisposalTreatmentController::class, 'store']);
     Route::post('/update/{id}', [WasteDisposalTreatment\WasteDisposalTreatmentController::class, 'update']);
+});
+
+Route::group(['prefix' => 'company-rep', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('/', [CompanyRep\CompanyRepController::class, 'index']);
+    Route::get('/show/{id}', [CompanyRep\CompanyRepController::class, 'show']);
+    Route::post('/create', [CompanyRep\CompanyRepController::class, 'store']);
+    Route::post('/update/{id}', [CompanyRep\CompanyRepController::class, 'update']);
 });

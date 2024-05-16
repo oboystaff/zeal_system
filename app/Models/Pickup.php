@@ -49,6 +49,11 @@ class Pickup extends Model
         return $this->hasOne(WasteDisposalTreatment::class, 'pickup_id', 'pickup_id');
     }
 
+    public function companyRep()
+    {
+        return $this->hasOne(CompanyRep::class, 'pickup_id', 'pickup_id');
+    }
+
     protected static function boot()
     {
         parent::boot();

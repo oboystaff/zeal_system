@@ -54,6 +54,7 @@ class WasteTransporterController extends Controller
                         'pickup_id' => $pickup,
                         'vehicle_id' => $request->validated('vehicle_id'),
                         'driver_id' => $request->validated('driver_id'),
+                        'transporter_id' => $request->validated('transporter_id'),
                         'accuracy_decleration' => $request->validated('accuracy_decleration'),
                         'comments' => $request->validated('comments'),
                         'signature' => $image_name ?? null
@@ -136,6 +137,11 @@ class WasteTransporterController extends Controller
 
             $data = $request->validated();
             $data['signature'] = $image_name ?? $wasteTransporter->signature;
+
+            if (isset($data['transporter_id'])) {
+                $data['driver_id'] = null;
+                $data['vehicle_id'] = null;
+            }
 
             $wasteTransporter->update($data);
 
