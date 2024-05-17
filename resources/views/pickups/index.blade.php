@@ -121,7 +121,7 @@
                                                 @endif
 
                                                 @if (isset($pickup->wasteDisposalTreatment->authorizedBy))
-                                                    <td>{{ $pickup->wasteDisposalTreatment->authorizedBy->name ?? '' }}
+                                                    <td>{{ $pickup->wasteDisposalTreatment->location->name ?? '' }}
                                                     </td>
                                                 @else
                                                     <td>---</td>

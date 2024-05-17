@@ -16,6 +16,7 @@ use App\Http\Controllers\Web\HandlingDisposition;
 use App\Http\Controllers\Web\LocationType;
 use App\Http\Controllers\Web\Schedule;
 use App\Http\Controllers\Web\Pickup;
+use App\Http\Controllers\Web\Report;
 
 
 /*
@@ -153,4 +154,13 @@ Route::group(['prefix' => 'pickup', 'middleware' => 'auth:sanctum'], function ()
     Route::get('/edit/{pickup}', [Pickup\PickupController::class, 'edit'])->name('pickups.edit');
     Route::post('/create', [Pickup\PickupController::class, 'store'])->name('pickups.store');
     Route::post('/update/{pickup}', [Pickup\PickupController::class, 'update'])->name('pickups.update');
+});
+
+Route::group(['prefix' => 'report', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('/customer-report', [Report\CustomerReportController::class, 'index'])->name('customer-reports.index');
+    Route::get('/vehicle-report', [Report\VehicleReportController::class, 'index'])->name('vehicle-reports.index');
+    Route::get('/driver-report', [Report\DriverReportController::class, 'index'])->name('driver-reports.index');
+    Route::get('/transporter-report', [Report\TransporterReportController::class, 'index'])->name('transporter-reports.index');
+    Route::get('/schedule-report', [Report\ScheduleReportController::class, 'index'])->name('schedule-reports.index');
+    Route::get('/pickup-report', [Report\PickupReportController::class, 'index'])->name('pickup-reports.index');
 });
