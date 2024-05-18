@@ -13,6 +13,10 @@ class HandlingDispositionController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('handling-dispositions.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $handlingDispositions = HandlingDisposition::orderBy('created_at', 'DESC')->get();
 
         return view('handling-dispositions.index')->with([
@@ -22,6 +26,10 @@ class HandlingDispositionController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('handling-dispositions.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('handling-dispositions.create');
     }
 
@@ -45,6 +53,10 @@ class HandlingDispositionController extends Controller
 
     public function edit(HandlingDisposition $handlingDisposition)
     {
+        if (!auth()->user()->can('handling-dispositions.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('handling-dispositions.edit')->with([
             'handlingDisposition' => $handlingDisposition
         ]);

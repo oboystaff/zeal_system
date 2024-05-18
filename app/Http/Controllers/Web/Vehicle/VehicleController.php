@@ -12,6 +12,10 @@ class VehicleController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('vehicles.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $vehicles = Vehicle::orderBy('created_at', 'DESC')->get();
 
         return view('vehicles.index')->with([
@@ -21,6 +25,10 @@ class VehicleController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('vehicles.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('vehicles.create');
     }
 
@@ -44,6 +52,10 @@ class VehicleController extends Controller
 
     public function edit(Vehicle $vehicle)
     {
+        if (!auth()->user()->can('vehicles.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('vehicles.edit')->with([
             'vehicle' => $vehicle
         ]);

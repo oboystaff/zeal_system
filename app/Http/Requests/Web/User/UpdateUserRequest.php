@@ -26,7 +26,8 @@ class UpdateUserRequest extends FormRequest
             'email' => ['nullable', 'string'],
             'phone' => ['nullable', 'string'],
             'password' => ['nullable', 'confirmed'],
-            'status' => ['nullable', 'string']
+            'status' => ['nullable', 'string'],
+            'role' => ['nullable', 'string']
         ];
     }
 }

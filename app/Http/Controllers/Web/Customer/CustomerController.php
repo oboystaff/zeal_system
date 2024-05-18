@@ -12,6 +12,10 @@ class CustomerController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('customers.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $customers = Customer::orderBy('created_at', 'DESC')->get();
 
         return view('customers.index')->with([
@@ -21,6 +25,10 @@ class CustomerController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('customers.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('customers.create');
     }
 
@@ -47,6 +55,10 @@ class CustomerController extends Controller
 
     public function edit(Customer $customer)
     {
+        if (!auth()->user()->can('customers.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('customers.edit')->with([
             'customer' => $customer
         ]);

@@ -12,6 +12,10 @@ class LocationTypeController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('location-types.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $locationTypes = LocationType::orderBy('created_at', 'DESC')->get();
 
         return view('location-types.index')->with([
@@ -21,6 +25,10 @@ class LocationTypeController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('location-types.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('location-types.create');
     }
 
@@ -44,6 +52,10 @@ class LocationTypeController extends Controller
 
     public function edit(LocationType $locationType)
     {
+        if (!auth()->user()->can('location-types.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('location-types.edit')->with([
             'locationType' => $locationType
         ]);

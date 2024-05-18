@@ -26,7 +26,8 @@ class CreateUserRequest extends FormRequest
             'name' => ['required', 'string'],
             'email' => ['required', 'string', Rule::unique('users', 'email')],
             'phone' => ['required', 'string', Rule::unique('users', 'phone')],
-            'password' => ['required', 'confirmed']
+            'password' => ['required', 'confirmed'],
+            'role' => ['required', 'string']
         ];
     }
 }

@@ -12,6 +12,10 @@ class DriverController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('drivers.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $drivers = Driver::orderBy('created_at', 'DESC')->get();
 
         return view('drivers.index')->with([
@@ -21,6 +25,10 @@ class DriverController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('drivers.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('drivers.create');
     }
 
@@ -44,6 +52,10 @@ class DriverController extends Controller
 
     public function edit(Driver $driver)
     {
+        if (!auth()->user()->can('drivers.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('drivers.edit')->with([
             'driver' => $driver
         ]);

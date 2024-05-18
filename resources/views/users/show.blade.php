@@ -73,6 +73,19 @@
                                         </span>
                                     @enderror
                                 </div>
+
+                                <div class="mb-4 col-md-6">
+                                    <label class="form-label">Role</label>
+                                    <input type="text" name="role"
+                                        class="form-control @error('role') is-invalid @enderror" placeholder="Role"
+                                        value="{{ $user->roles()->pluck('name')[0] ?? 'N/A' }}" readonly>
+
+                                    @error('role')
+                                        <span class="invalid-feedback" role="alert">
+                                            {{ $message }}
+                                        </span>
+                                    @enderror
+                                </div>
                             </div>
 
                             {{-- <button type="submit" class="btn btn-primary">Submit</button> --}}

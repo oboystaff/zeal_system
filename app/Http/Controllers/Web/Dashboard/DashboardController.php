@@ -9,6 +9,10 @@ class DashboardController extends Controller
 {
     public function operational(Request $request)
     {
+        if (!auth()->user()->can('dashboards.operational')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('dashboard.operational');
     }
 }

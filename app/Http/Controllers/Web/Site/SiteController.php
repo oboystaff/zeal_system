@@ -13,6 +13,10 @@ class SiteController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('sites.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $sites = Site::orderBy('created_at', 'DESC')->get();
 
         return view('sites.index')->with([
@@ -22,6 +26,10 @@ class SiteController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('sites.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $companies = Company::get();
 
         return view('sites.create')->with([
@@ -52,6 +60,10 @@ class SiteController extends Controller
 
     public function edit(Site $site)
     {
+        if (!auth()->user()->can('sites.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $companies = Company::get();
 
         return view('sites.edit')->with([

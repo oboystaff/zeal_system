@@ -10,6 +10,10 @@ class PickupController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('pickups.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $pickups = Pickup::orderBy('created_at', 'DESC')->get();
 
         return view('pickups.index')->with([

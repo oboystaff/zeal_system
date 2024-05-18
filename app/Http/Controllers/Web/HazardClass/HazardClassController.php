@@ -12,6 +12,10 @@ class HazardClassController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('hazard-classes.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $hazardClasses = HazardClass::orderBy('created_at', 'DESC')->get();
 
         return view('hazard-classes.index')->with([
@@ -21,6 +25,10 @@ class HazardClassController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('hazard-classes.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('hazard-classes.create');
     }
 
@@ -47,6 +55,10 @@ class HazardClassController extends Controller
 
     public function edit(HazardClass $hazardClass)
     {
+        if (!auth()->user()->can('hazard-classes.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('hazard-classes.edit')->with([
             'hazardClass' => $hazardClass
         ]);

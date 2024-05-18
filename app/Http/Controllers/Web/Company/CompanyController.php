@@ -12,6 +12,10 @@ class CompanyController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('companies.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $companies = Company::orderBy('created_at', 'DESC')->get();
 
         return view('companies.index')->with([
@@ -21,6 +25,10 @@ class CompanyController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('companies.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('companies.create');
     }
 
@@ -46,6 +54,10 @@ class CompanyController extends Controller
 
     public function edit(Company $company)
     {
+        if (!auth()->user()->can('companies.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('companies.edit')->with([
             'company' => $company
         ]);

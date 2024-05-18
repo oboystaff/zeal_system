@@ -8,11 +8,17 @@ use App\Http\Requests\Web\User\CreateUserRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Role;
+
 
 class UserController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('users.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $users = User::orderBy('created_at', 'DESC')->get();
 
         return view('users.index')->with([
@@ -22,7 +28,15 @@ class UserController extends Controller
 
     public function create()
     {
-        return view('users.create');
+        if (!auth()->user()->can('users.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $roles = Role::get();
+
+        return view('users.create')->with([
+            'roles' => $roles
+        ]);
     }
 
     public function store(CreateUserRequest $request)
@@ -31,7 +45,9 @@ class UserController extends Controller
             $data = $request->validated();
             $data['password'] = Hash::make($data['password']);
 
-            User::create($data);
+            $user = User::create($data);
+
+            $user->roles()->sync($request->validated('role'));
 
             return redirect()->route('users.index')->with('status', 'User account created successfully.');
         } catch (\Exception $ex) {
@@ -48,8 +64,16 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
+        if (!auth()->user()->can('users.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $roles = Role::orderBy('name', 'ASC')->get();
+
         return view('users.edit')->with([
-            'user' => $user
+            'user' => $user,
+            'roles' => $roles,
+            'userRole' => $user->roles()->pluck('id')->toArray()
         ]);
     }
 
@@ -65,6 +89,8 @@ class UserController extends Controller
             }
 
             $user->update($data);
+
+            $user->roles()->sync($request->validated('role'));
 
             return redirect()->route('users.index')->with('status', 'User account updated successfully.');
         } catch (\Exception $ex) {

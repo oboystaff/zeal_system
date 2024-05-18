@@ -12,6 +12,10 @@ class WasteTypeController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('waste-types.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $wasteTypes = WasteType::orderBy('created_at', 'DESC')->get();
 
         return view('waste-types.index')->with([
@@ -21,6 +25,10 @@ class WasteTypeController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('waste-types.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('waste-types.create');
     }
 
@@ -47,6 +55,10 @@ class WasteTypeController extends Controller
 
     public function edit(WasteType $wasteType)
     {
+        if (!auth()->user()->can('waste-types.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('waste-types.edit')->with([
             'wasteType' => $wasteType
         ]);

@@ -11,6 +11,10 @@ class DriverReportController extends Controller
     public function index(Request $request)
     {
         try {
+            if (!auth()->user()->can('reports.view')) {
+                abort(403, 'Unauthorized action.');
+            }
+
             if (request()->ajax()) {
                 $data = Driver::query()
                     ->when(($request->filled('from_date') && $request->filled('to_date')), function ($query) use ($request) {

@@ -12,6 +12,10 @@ class TransporterController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('transporters.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $transporters = Transporter::orderBy('created_at', 'DESC')->get();
 
         return view('transporters.index')->with([
@@ -21,6 +25,10 @@ class TransporterController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('transporters.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('transporters.create');
     }
 
@@ -47,6 +55,10 @@ class TransporterController extends Controller
 
     public function edit(Transporter $transporter)
     {
+        if (!auth()->user()->can('transporters.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         return view('transporters.edit')->with([
             'transporter' => $transporter
         ]);

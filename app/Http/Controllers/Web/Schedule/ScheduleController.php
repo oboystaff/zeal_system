@@ -17,6 +17,10 @@ class ScheduleController extends Controller
 {
     public function index()
     {
+        if (!auth()->user()->can('schedules.view')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $schedules = Schedule::orderBy('created_at', 'DESC')->get();
 
         return view('schedules.index')->with([
@@ -26,6 +30,10 @@ class ScheduleController extends Controller
 
     public function create()
     {
+        if (!auth()->user()->can('schedules.create')) {
+            abort(403, 'Unauthorized action.');
+        }
+
         $sites = Site::get();
         $wasteTypes = WasteType::get();
         $drivers = Driver::get();
@@ -66,6 +74,12 @@ class ScheduleController extends Controller
 
     public function edit(Schedule $schedule)
     {
+
+        if (!auth()->user()->can('schedules.update')) {
+            abort(403, 'Unauthorized action.');
+        }
+
+
         $sites = Site::get();
         $wasteTypes = WasteType::get();
         $drivers = Driver::get();
