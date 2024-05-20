@@ -16,6 +16,8 @@ class PickupController extends Controller
 
         $pickups = Pickup::orderBy('created_at', 'DESC')->get();
 
+        return $pickups->customWasteGenerator();
+
         return view('pickups.index')->with([
             'pickups' => $pickups
         ]);

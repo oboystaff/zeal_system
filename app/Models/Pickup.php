@@ -34,6 +34,14 @@ class Pickup extends Model
         return $this->hasMany(WasteGenerator::class, 'pickup_id', 'pickup_id');
     }
 
+    public function customWasteGenerator()
+    {
+        return $this->wasteGenerator()
+            ->select('waste_received', \DB::raw('SUM(waste_received) as total_waste'))
+            ->groupBy('pickup_id', 'waste_received_unit')
+            ->get();
+    }
+
     public function wasteTransporter()
     {
         return $this->hasOne(WasteTransporter::class, 'pickup_id', 'pickup_id');
