@@ -67,15 +67,27 @@
                                                 <td>{{ $pickup->customer->name ?? '' }}</td>
                                                 <td>{{ $pickup->schedule->site->name ?? '' }}</td>
 
-                                                @if (isset($pickup->wasteGenerator->waste_received_unit))
-                                                    @if ($pickup->wasteGenerator->waste_received_unit == 'kg')
-                                                        <td>{{ $pickup->wasteGenerator->waste_received ?? '' }}</td>
+                                                @php
+                                                    $total = 0;
+                                                    $total_pcs = 0;
+                                                @endphp
+
+                                                @foreach ($pickup->wasteGenerator as $pwg)
+                                                    @if (isset($pwg->waste_received_unit))
+                                                        @if ($pwg->waste_received_unit == 'kg')
+                                                            @php
+                                                                $total += $pwg->waste_received;
+                                                            @endphp
+
+                                                            {{-- <td>{{ $total ?? '' }}</td> --}}
+                                                            <td>Hello</td>
+                                                        @else
+                                                            <td>---</td>
+                                                        @endif
                                                     @else
-                                                        <td>---</td>
+                                                        <td>N/A</td>
                                                     @endif
-                                                @else
-                                                    <td>N/A</td>
-                                                @endif
+                                                @endforeach
 
                                                 @if (isset($pickup->wasteGenerator->waste_received_unit))
                                                     @if ($pickup->wasteGenerator->waste_received_unit == 'm3')
@@ -87,11 +99,17 @@
                                                     <td>N/A</td>
                                                 @endif
 
-                                                @if (isset($pickup->wasteGenerator->waste_received_pcs))
-                                                    <td>{{ $pickup->wasteGenerator->waste_received_pcs ?? '' }}</td>
-                                                @else
-                                                    <td>---</td>
-                                                @endif
+                                                @foreach ($pickup->wasteGenerator as $pwg)
+                                                    @php
+                                                        $total_pcs += $pwg->waste_received_pcs;
+                                                    @endphp
+
+                                                    @if (isset($pwg->waste_received_pcs))
+                                                        <td>{{ $total_pcs ?? '' }}</td>
+                                                    @else
+                                                        <td>---</td>
+                                                    @endif
+                                                @endforeach
 
                                                 @if (isset($pickup->wasteTransporter->transporter))
                                                     <td>{{ $pickup->wasteTransporter->transporter->name ?? '' }}</td>

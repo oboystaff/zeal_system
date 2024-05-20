@@ -31,7 +31,7 @@ class Pickup extends Model
 
     public function wasteGenerator()
     {
-        return $this->hasOne(WasteGenerator::class, 'pickup_id', 'pickup_id');
+        return $this->hasMany(WasteGenerator::class, 'pickup_id', 'pickup_id');
     }
 
     public function wasteTransporter()

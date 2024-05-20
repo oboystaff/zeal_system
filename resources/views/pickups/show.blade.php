@@ -90,20 +90,22 @@
                                             <th>PCS</th>
                                             <th>Handling Disposition</th>
                                         </tr>
-                                        <tr>
-                                            <td>{{ $pickup->wasteGenerator->wasteType->name ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->container_number ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->wasteType->epa_waste_code ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->hazardClass->name ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->waste_received ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->waste_received_unit ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->waste_received_pcs ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->op_container_number ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->op_waste_received ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->op_waste_received_unit ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->op_waste_received_pcs ?? '' }}</td>
-                                            <td>{{ $pickup->wasteGenerator->handlingDisposition->name ?? '' }}</td>
-                                        </tr>
+                                        @foreach ($pickup->wasteGenerator as $index => $pw)
+                                            <tr>
+                                                <td>{{ $index + 1 . '. ' . $pw->wasteType->name ?? '' }}</td>
+                                                <td>{{ $pw->container_number ?? '' }}</td>
+                                                <td>{{ $pw->wasteType->epa_waste_code ?? '' }}</td>
+                                                <td>{{ $pw->hazardClass->name ?? '' }}</td>
+                                                <td>{{ $pw->waste_received ?? '' }}</td>
+                                                <td>{{ $pw->waste_received_unit ?? '' }}</td>
+                                                <td>{{ $pw->waste_received_pcs ?? '' }}</td>
+                                                <td>{{ $pw->op_container_number ?? '' }}</td>
+                                                <td>{{ $pw->op_waste_received ?? '' }}</td>
+                                                <td>{{ $pw->op_waste_received_unit ?? '' }}</td>
+                                                <td>{{ $pw->op_waste_received_pcs ?? '' }}</td>
+                                                <td>{{ $pw->handlingDisposition->name ?? '' }}</td>
+                                            </tr>
+                                        @endforeach
                                         <tr>
                                             <td colspan="12">I declare that the information provided in <span
                                                     style="font-weight:bold">(PART A)</span> is correct and complete</td>

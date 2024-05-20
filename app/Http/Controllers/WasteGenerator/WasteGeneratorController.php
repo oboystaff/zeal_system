@@ -28,18 +28,14 @@ class WasteGeneratorController extends Controller
     public function store(CreateWasteGeneratorRequest $request)
     {
         try {
-            if ($request->hasFile('signature')) {
-                $image = $request->file('signature');
-                $image_name = WasteGenerator::generateImageFileName();
-                $image_name = $image_name . '.' . $image->getClientOriginalExtension();
-                $pictureDestinationPath = storage_path('app/public/images/generator');
-                $image->move($pictureDestinationPath, $image_name);
-            }
+            if (!empty($request->waste_type_id)) {
+                $data = $request->validated();
+                $count = count($data['waste_type_id']);
 
-            if (!empty($request->pickup_id)) {
-                foreach ($request->pickup_id as $pickup) {
-
-                    $pickupExist = WasteGenerator::where('pickup_id', $pickup)->first();
+                for ($i = 0; $i < $count; $i++) {
+                    $pickupExist = WasteGenerator::where('pickup_id', $data['pickup_id'])
+                        ->where('waste_type_id', $data['waste_type_id'][$i])
+                        ->first();
 
                     if (!empty($pickupExist)) {
                         return response()->json([
@@ -48,27 +44,26 @@ class WasteGeneratorController extends Controller
                     }
 
                     $wasteGenerator = WasteGenerator::create([
-                        'pickup_id' => $pickup,
-                        'waste_type_id' => $request->validated('waste_type_id'),
-                        'container_number' => $request->validated('container_number'),
-                        'epa_waste_code' => $request->validated('epa_waste_code'),
-                        'hazard_class_id' => $request->validated('hazard_class_id'),
-                        'waste_received' => $request->validated('waste_received'),
-                        'waste_received_pcs' => $request->validated('waste_received_pcs'),
-                        'op_container_number' => $request->validated('op_container_number'),
-                        'op_waste_received' => $request->validated('op_waste_received'),
-                        'op_waste_received_pcs' => $request->validated('op_waste_received_pcs'),
-                        'handling_disposition_id' => $request->validated('handling_disposition_id'),
-                        'waste_received_unit' => $request->validated('waste_received_unit'),
-                        'op_waste_received_unit' => $request->validated('op_waste_received_unit'),
-                        'signature' => $image_name ?? null
+                        'pickup_id' => $data['pickup_id'],
+                        'waste_type_id' => $data['waste_type_id'][$i],
+                        'container_number' => $data['container_number'][$i],
+                        'epa_waste_code' => $data['epa_waste_code'][$i],
+                        'hazard_class_id' => $data['hazard_class_id'][$i],
+                        'waste_received' => $data['waste_received'][$i],
+                        'waste_received_unit' => $data['waste_received_unit'][$i],
+                        'waste_received_pcs' => $data['waste_received_pcs'][$i],
+                        'op_container_number' => $data['op_container_number'][$i],
+                        'op_waste_received' => $data['op_waste_received'][$i],
+                        'op_waste_received_unit' => $data['op_waste_received_unit'][$i],
+                        'op_waste_received_pcs' => $data['op_waste_received_pcs'][$i],
+                        'handling_disposition_id' => $data['handling_disposition_id'][$i],
                     ]);
                 }
             }
 
             return response()->json([
                 'message' => 'Waste generator created successfully',
-                'data' => $wasteGenerator
+                'data' => 'Number of waste generators pushed ' . $count
             ]);
         } catch (\Exception $ex) {
             return $ex->getMessage();
@@ -101,7 +96,6 @@ class WasteGeneratorController extends Controller
     {
         try {
             $wasteGenerator = WasteGenerator::with(['pickup.schedule', 'wasteType', 'hazardClass'])->where('id', $id)
-                ->orwhere('pickup_id', $id)
                 ->first();
 
             if (empty($wasteGenerator)) {

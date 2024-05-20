@@ -26,8 +26,8 @@ class CreateScheduleRequest extends FormRequest
             'site_id' => ['required', 'string', 'exists:sites,id'],
             'schedule_date' => ['required', 'string'],
             'schedule_time' => ['required', 'string'],
-            'waste_type_id' => ['required', 'string', 'exists:waste_types,id'],
-            'waste_quantity' => ['required', 'numeric'],
+            'waste_type_id' => ['nullable', 'string', 'exists:waste_types,id'],
+            'waste_quantity' => ['nullable', 'numeric'],
             'notes' => ['nullable', 'string'],
             'assigned_vehicle' => ['nullable', 'string', 'exists:vehicles,id'],
             'assigned_driver' => ['nullable', 'string']
