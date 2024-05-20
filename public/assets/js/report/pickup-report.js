@@ -40,11 +40,11 @@ $(document).ready(function () {
 
                     {data: 'site', name: 'site'},
 
-                    {data: 'waste_picked_kg', name: 'waste_picked_kg'},
+                    {data: 'waste_received_kg', name: 'waste_received_kg'},
 
-                    {data: 'waste_picked_m3', name: 'waste_picked_m3'},
+                    {data: 'waste_received_m3', name: 'waste_received_m3'},
 
-                    {data: 'waste_picked_pcs', name: 'waste_picked_pcs'},
+                    {data: 'waste_received_pcs', name: 'waste_received_pcs'},
 
                     {data: 'transporter', name: 'transporter'},
 

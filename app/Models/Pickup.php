@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Traits\UsesPrimaryUuid;
+use Illuminate\Support\Facades\DB;
 
 class Pickup extends Model
 {
@@ -37,8 +38,16 @@ class Pickup extends Model
     public function customWasteGenerator()
     {
         return $this->wasteGenerator()
-            ->select('waste_received', \DB::raw('SUM(waste_received) as total_waste'))
+            ->select('pickup_id', 'waste_received_unit', \DB::raw('SUM(waste_received) as total_waste'))
             ->groupBy('pickup_id', 'waste_received_unit')
+            ->get();
+    }
+
+    public function customWasteGenerator2()
+    {
+        return $this->wasteGenerator()
+            ->select('pickup_id', \DB::raw('SUM(waste_received_pcs) as total_waste_pcs'))
+            ->groupBy('pickup_id')
             ->get();
     }
 

@@ -59,97 +59,39 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach ($pickups as $index => $pickup)
+                                        @foreach ($customWasteData as $index => $data)
                                             <tr>
                                                 <td>{{ $index + 1 }}</td>
-                                                <td>{{ $pickup->pickup_id }}</td>
-                                                <td>{{ $pickup->customer_id }}</td>
-                                                <td>{{ $pickup->customer->name ?? '' }}</td>
-                                                <td>{{ $pickup->schedule->site->name ?? '' }}</td>
+                                                <td>{{ $data['pickup_id'] }}</td>
+                                                <td>{{ $data['customer_id'] }}</td>
+                                                <td>{{ $data['name'] }}</td>
+                                                <td>{{ $data['site'] }}</td>
 
-                                                @php
-                                                    $total = 0;
-                                                    $total_pcs = 0;
-                                                @endphp
+                                                <td>{{ $data['waste_received_kg'] }}</td>
 
-                                                @foreach ($pickup->wasteGenerator as $pwg)
-                                                    @if (isset($pwg->waste_received_unit))
-                                                        @if ($pwg->waste_received_unit == 'kg')
-                                                            @php
-                                                                $total += $pwg->waste_received;
-                                                            @endphp
 
-                                                            {{-- <td>{{ $total ?? '' }}</td> --}}
-                                                            <td>Hello</td>
-                                                        @else
-                                                            <td>---</td>
-                                                        @endif
-                                                    @else
-                                                        <td>N/A</td>
-                                                    @endif
-                                                @endforeach
+                                                <td>{{ $data['waste_received_m3'] }}</td>
 
-                                                @if (isset($pickup->wasteGenerator->waste_received_unit))
-                                                    @if ($pickup->wasteGenerator->waste_received_unit == 'm3')
-                                                        <td>{{ $pickup->wasteGenerator->waste_received ?? '' }}</td>
-                                                    @else
-                                                        <td>---</td>
-                                                    @endif
-                                                @else
-                                                    <td>N/A</td>
-                                                @endif
+                                                <td>{{ $data['waste_received_pcs'] }}</td>
 
-                                                @foreach ($pickup->wasteGenerator as $pwg)
-                                                    @php
-                                                        $total_pcs += $pwg->waste_received_pcs;
-                                                    @endphp
+                                                <td>{{ $data['transporter'] }}</td>
 
-                                                    @if (isset($pwg->waste_received_pcs))
-                                                        <td>{{ $total_pcs ?? '' }}</td>
-                                                    @else
-                                                        <td>---</td>
-                                                    @endif
-                                                @endforeach
+                                                <td>{{ $data['driver'] }}</td>
 
-                                                @if (isset($pickup->wasteTransporter->transporter))
-                                                    <td>{{ $pickup->wasteTransporter->transporter->name ?? '' }}</td>
-                                                @else
-                                                    <td>---</td>
-                                                @endif
+                                                <td>{{ $data['vehicle'] }}</td>
 
-                                                @if (isset($pickup->wasteTransporter->driver))
-                                                    <td>{{ $pickup->wasteTransporter->driver->name ?? '' }}</td>
-                                                @else
-                                                    <td>---</td>
-                                                @endif
+                                                <td>{{ $data['received_by'] }}</td>
+                                                <td>{{ $data['receiving_location'] }}</td>
 
-                                                @if (isset($pickup->wasteTransporter->vehicle))
-                                                    <td>{{ $pickup->wasteTransporter->vehicle->vehicle_number ?? '' }}</td>
-                                                @else
-                                                    <td>---</td>
-                                                @endif
+                                                <td>{{ $data['treatment_location'] }}</td>
 
-                                                <td>{{ $pickup->wasteReceiver->receivedBy->name ?? 'N/A' }}</td>
-                                                <td>{{ $pickup->wasteReceiver->locationType->name ?? 'N/A' }}</td>
+                                                <td>{{ $data['disposal_location'] }}</td>
 
-                                                @if (!isset($pickup->wasteDisposalTreatment->authorizedBy))
-                                                    <td>{{ $pickup->wasteDisposalTreatment->location->name ?? '' }}</td>
-                                                @else
-                                                    <td>---</td>
-                                                @endif
-
-                                                @if (isset($pickup->wasteDisposalTreatment->authorizedBy))
-                                                    <td>{{ $pickup->wasteDisposalTreatment->location->name ?? '' }}
-                                                    </td>
-                                                @else
-                                                    <td>---</td>
-                                                @endif
-
-                                                <td>{{ $pickup->createdBy->name ?? '' }}</td>
-                                                <td>{{ $pickup->created_at }}</td>
+                                                <td>{{ $data['recorded_by'] }}</td>
+                                                <td>{{ $data['recorded_date'] }}</td>
                                                 <td>
                                                     <div class="d-flex">
-                                                        <a href="{{ route('pickups.show', $pickup) }}"
+                                                        <a href="{{ route('pickups.show', $data['id']) }}"
                                                             title="View Pickup Details"
                                                             class="btn btn-primary shadow btn-xs sharp me-1"><i
                                                                 class="fa fa-eye"></i></a>

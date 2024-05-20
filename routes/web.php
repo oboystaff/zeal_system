@@ -38,6 +38,7 @@ Route::get('/logout', [Auth\LoginController::class, 'logout'])->name('auth.logou
 
 Route::group(['prefix' => 'dashboard', 'middleware' => 'auth:sanctum'], function () {
     Route::get('/operational', [Dashboard\DashboardController::class, 'operational'])->name('dashboard.operational');
+    Route::get('/summary', [Dashboard\DashboardController::class, 'summary'])->name('dashboard.summary');
 });
 
 Route::group(['prefix' => 'user', 'middleware' => 'auth:sanctum'], function () {

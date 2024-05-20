@@ -28,20 +28,6 @@
                                 <input type="date" name="to_date" class="form-control">
                             </div>
 
-                            {{-- <div class="col-md-6 mb-4">
-                                <label class="form-label">Status</label>
-                                <select class="form-select @error('status') is-invalid @enderror" id="status"
-                                    name="status">
-                                    <option disabled selected>Select Status</option>
-                                    <option value="Pending">Pending</option>
-                                    <option value="Picked">Picked</option>
-                                    <option value="Transported">Transported</option>
-                                    <option value="Treated">Treated</option>
-                                    <option value="Disposed">Disposed</option>
-                                    <option value="Cancelled">Cancelled</option>
-                                </select>
-                            </div> --}}
-
                             <center>
                                 <div class="mb-4 col-md-12">
                                     <button type="submit" class="btn btn-primary generate_report"
