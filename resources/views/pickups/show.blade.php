@@ -34,6 +34,22 @@
         b {
             color: black;
         }
+
+        .parent,
+        .logo {
+            display: flex;
+            justify-content: center;
+        }
+
+        .parent label.title {
+            font-size: 30px;
+            margin-bottom: 30px;
+            margin-top: -50px;
+        }
+
+        .ref {
+            margin-bottom: 10px;
+        }
     </style>
 @endsection
 
@@ -56,8 +72,17 @@
                             @csrf
 
                             <div class="row">
-                                <div class="mb-4 col-md-12">
-
+                                <div class="mb-4 col-md-12" id="print_manifest">
+                                    <div class="logo">
+                                        <img src="{{ asset('assets/images/zoil.jpg') }}" height="200" />
+                                    </div>
+                                    <div class="parent">
+                                        <label class="title">WASTE TRANSFER NOTE</label>
+                                    </div>
+                                    <div class="ref">
+                                        <label>REF NO:
+                                            ZSL/PQC/FM/WTN/{{ substr(date('Y'), -2) }}/{{ $pickup->pickup_id }}</label>
+                                    </div>
                                     <table id="table">
                                         <tr>
                                             <td colspan="12">
@@ -145,7 +170,7 @@
                                                     {{ $pickup->wasteTransporter->transporter->name ?? '' }}
                                                 </td>
                                             @else
-                                                <td colspan="6"><b>Name of Transporter:</b> N/A</td>
+                                                <td colspan="6"><b>Name of Transporter:</b> Zoil Services Limited</td>
                                             @endif
 
                                             @if (isset($pickup->wasteTransporter->vehicle))
@@ -268,7 +293,7 @@
                                         <tr>
                                             <td colspan="12">
                                                 <span style="color:red">THIS SECTION IS ONLY TO BE COMPLETED IF WASTE IS
-                                                    DSIPOSED OFF AT THE
+                                                    DISPOSED OFF AT THE
                                                     LANDFILL</span>
                                             </td>
                                         </tr>
@@ -286,16 +311,76 @@
 
 
                                 <div class="mb-4 col-md-12">
-                                    <button type="submit" class="btn btn-primary"
-                                        style="width:200px;margin-top:50px;">Print</button>
+                                    <a href="{{ route('pickups.print-manifest', $pickup) }}" class="btn btn-primary"
+                                        style="width:200px;margin-top:50px;">Download</a>
                                 </div>
+                            </div>
                         </form>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-@endsection
+    @endsection
 
-@section('page-scripts')
-@endsection
+    @section('page-scripts')
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+
+        <script>
+            $(document).ready(function() {
+
+                $('.print').on('click', function(event) {
+                    event.preventDefault();
+
+                    printTable();
+                });
+
+                function printTable() {
+                    var pageTitle = 'Customer Manifest',
+                        win = window.open('', 'Print');
+
+                    win.document.write('<html><head><title>' + pageTitle + '</title>' +
+                        '<style type="text/css">' +
+                        '#table {' +
+                        'font-family: Arial, Helvetica, sans-serif;' +
+                        'border-collapse: collapse;' +
+                        'width: 100%;' +
+                        '}' +
+                        '#table td,' +
+                        '#table th {' +
+                        'border: 1px solid #080808;' +
+                        'padding: 8px;' +
+                        '}' +
+                        '#table tr: nth - child(even) {' +
+                        'background - color: #f2f2f2;' +
+                        '}' +
+                        '#table th {' +
+                        'padding-top: 12px;' +
+                        'padding-bottom: 12px;' +
+                        'text-align: left;' +
+                        'color: rgb(13, 13, 13);' +
+                        '}' +
+                        '.parent,' +
+                        '.logo {' +
+                        'display: flex; justify - content: center;' +
+                        '}' +
+                        '.parent label.title {' +
+                        'font - size: 30 px;' +
+                        'margin - bottom: 30 px;' +
+                        'margin - top: -50 px;' +
+                        '}' +
+                        '.ref {' +
+                        'margin - bottom: 10 px;' +
+                        '}' +
+                        '</style>' +
+                        '</head><body>' + $('#print_manifest')[0].outerHTML + '</body></html>');
+
+                    win.document.close();
+                    setTimeout(function() {
+                        win.print();
+                        win.close();
+                    }, 1000);
+                    return false;
+                }
+            });
+        </script>
+    @endsection

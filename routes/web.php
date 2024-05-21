@@ -157,6 +157,7 @@ Route::group(['prefix' => 'pickup', 'middleware' => 'auth:sanctum'], function ()
     Route::get('/edit/{pickup}', [Pickup\PickupController::class, 'edit'])->name('pickups.edit');
     Route::post('/create', [Pickup\PickupController::class, 'store'])->name('pickups.store');
     Route::post('/update/{pickup}', [Pickup\PickupController::class, 'update'])->name('pickups.update');
+    Route::get('/print/manifest/{pickup}', [Pickup\PickupController::class, 'printManifest'])->name('pickups.print-manifest');
 });
 
 Route::group(['prefix' => 'report', 'middleware' => 'auth:sanctum'], function () {

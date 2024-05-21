@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web\Pickup;
 use App\Http\Controllers\Controller;
 use App\Models\Pickup;
 use Illuminate\Http\Request;
+use Mpdf\Mpdf;
 
 class PickupController extends Controller
 {
@@ -86,5 +87,90 @@ class PickupController extends Controller
 
     public function update()
     {
+    }
+
+    public function printManifest(Pickup $pickup)
+    {
+        try {
+            // Create the mPDF document
+            $mpdf = new Mpdf(
+                [
+                    'mode' => 'c',
+                    'format' => 'A4',
+                    'margin_left' => 10,
+                    'margin_right' => 8,
+                    'margin_top' => 2,
+                    'margin_bottom' => 10,
+                    'margin_header' => 3,
+                    'margin_footer' => 2
+                ]
+            );
+
+            $data = [
+                'title' => 'Customer Manifest',
+                'fileName' => isset($pickup->pickup_id) ? $pickup->pickup_id . '_' . time() : 'customer_manifest' . time()
+            ];
+
+            $logoPath = public_path('assets/images/zoil.jpg');
+            $logoData = base64_encode(file_get_contents($logoPath));
+            $logoSrc = 'data: ' . mime_content_type($logoPath) . ';base64,' . $logoData;
+
+            $repPath = public_path('storage/images/companyRep/' . $pickup->companyRep->signature ?? '');
+            if (file_exists($repPath)) {
+                $repData = base64_encode(file_get_contents($repPath));
+                $repSrc = 'data: ' . mime_content_type($repPath) . ';base64,' . $repData;
+            } else {
+                $repSrc = null;
+            }
+
+            $transporterPath = public_path('storage/images/transporter/' . $pickup->wasteTransporter->signature ?? '');
+            if (file_exists($transporterPath)) {
+                $transporterData = base64_encode(file_get_contents($transporterPath));
+                $transporterSrc = 'data: ' . mime_content_type($transporterPath) . ';base64,' . $transporterData;
+            } else {
+                $transporterSrc = null;
+            }
+
+            $receiverPath = public_path('storage/images/receiver/' . $pickup->wasteReceiver->signature ?? '');
+            if (file_exists($receiverPath)) {
+                $receiverData = base64_encode(file_get_contents($receiverPath));
+                $receiverSrc = 'data: ' . mime_content_type($receiverPath) . ';base64,' . $receiverData;
+            } else {
+                $receiverSrc = null;
+            }
+
+            $disposalTreatmentPath = public_path('storage/images/disposalTreatment/' . $pickup->wasteDisposalTreatment->signature ?? '');
+            if (file_exists($disposalTreatmentPath)) {
+                $disposalTreatmentData = base64_encode(file_get_contents($disposalTreatmentPath));
+                $disposalTreatmentSrc = 'data: ' . mime_content_type($disposalTreatmentPath) . ';base64,' . $disposalTreatmentData;
+            } else {
+                $disposalTreatmentSrc  = null;
+            }
+
+            $imageSrc = [
+                'logoSrc' => isset($logoSrc) ? $logoSrc : '',
+                'repSrc' => $repSrc,
+                'transporterSrc' => $transporterSrc,
+                'receiverSrc' => $receiverSrc,
+                'disposalTreatmentSrc' => $disposalTreatmentSrc
+            ];
+
+            // Load the view content
+            $html = view('pickups.manifest', ['pickup' => $pickup, 'imageSrc' => $imageSrc])->render();
+
+            // Set document properties
+            $mpdf->SetProtection(['print']);
+            $mpdf->SetTitle($data['title']);
+            $mpdf->SetAuthor("Zoil Services Limited");
+            $mpdf->SetWatermarkText("Zoil Services Limited");
+            $mpdf->showWatermarkText = true;
+            $mpdf->watermark_font = 'DejaVuSansCondensed';
+            $mpdf->watermarkTextAlpha = 0.1;
+            $mpdf->WriteHTML($html);
+            $pdf_path = $data['fileName'];
+            $mpdf->Output($pdf_path . '.pdf', 'I');
+        } catch (\Exception $ex) {
+            return $ex->getMessage();
+        }
     }
 }
