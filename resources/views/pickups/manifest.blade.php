@@ -84,7 +84,11 @@
             <div class="row">
                 <div class="mb-4 col-md-12" id="print_manifest">
                     <div class="logo" align="center">
-                        <img src="{{ $imageSrc['logoSrc'] }}" height="200" />
+                        @if ($imageSrc['logoSrc'] !== null)
+                            <img src="{{ $imageSrc['logoSrc'] }}" height="200" />
+                        @else
+                            Image not found
+                        @endif
                     </div>
                     <div class="parent" align="center">
                         <label class="title">WASTE TRANSFER NOTE</label>

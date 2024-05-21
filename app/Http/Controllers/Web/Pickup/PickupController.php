@@ -112,8 +112,12 @@ class PickupController extends Controller
             ];
 
             $logoPath = public_path('assets/images/zoil.jpg');
-            $logoData = base64_encode(file_get_contents($logoPath));
-            $logoSrc = 'data: ' . mime_content_type($logoPath) . ';base64,' . $logoData;
+            if (file_exists($logoPath)) {
+                $logoData = base64_encode(file_get_contents($logoPath));
+                $logoSrc = 'data: ' . mime_content_type($logoPath) . ';base64,' . $logoData;
+            } else {
+                $logoSrc = null;
+            }
 
             $repPath = public_path('storage/images/companyRep/' . $pickup->companyRep->signature ?? '');
             if (file_exists($repPath)) {
