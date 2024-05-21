@@ -84,5 +84,5 @@
 @endsection
 
 @section('page-scripts')
-    <script src="{{ asset('assets/js/report/driver-report.js') }}"></script>
+    <script src="{{ asset('assets/js/report/driver-report.js?t=12345') }}"></script>
 @endsection

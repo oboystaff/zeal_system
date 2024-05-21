@@ -83,5 +83,5 @@
 @endsection
 
 @section('page-scripts')
-    <script src="{{ asset('assets/js/report/pickup-report.js') }}"></script>
+    <script src="{{ asset('assets/js/report/pickup-report.js?t=12345') }}"></script>
 @endsection
