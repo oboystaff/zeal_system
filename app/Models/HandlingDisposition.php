@@ -13,4 +13,9 @@ class HandlingDisposition extends Model
     protected $guarded = [
         'id',
     ];
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
 }

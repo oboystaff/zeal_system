@@ -41,6 +41,7 @@
                                         <tr>
                                             <th>S/N</th>
                                             <th>Location</th>
+                                            <th>Recorded By</th>
                                             <th>Recorded Date</th>
                                             <th>Action</th>
                                         </tr>
@@ -50,6 +51,7 @@
                                             <tr>
                                                 <td>{{ $index + 1 }}</td>
                                                 <td>{{ $locationType->name ?? '' }}</td>
+                                                <td>{{ $locationType->createdBy->name ?? '' }}</td>
                                                 <td>{{ $locationType->created_at }}</td>
                                                 <td>
                                                     <div class="d-flex">

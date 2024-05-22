@@ -152,7 +152,7 @@ class PickupController extends Controller
             }
 
             $imageSrc = [
-                'logoSrc' => isset($logoSrc) ? $logoSrc : '',
+                'logoSrc' => $logoSrc,
                 'repSrc' => $repSrc,
                 'transporterSrc' => $transporterSrc,
                 'receiverSrc' => $receiverSrc,

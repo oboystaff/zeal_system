@@ -41,6 +41,7 @@
                                         <tr>
                                             <th>S/N</th>
                                             <th>Handling Disposition</th>
+                                            <th>Recorded By</th>
                                             <th>Recorded Date</th>
                                             <th>Action</th>
                                         </tr>
@@ -50,6 +51,7 @@
                                             <tr>
                                                 <td>{{ $index + 1 }}</td>
                                                 <td>{{ $handlingDisposition->name ?? '' }}</td>
+                                                <td>{{ $handlingDisposition->createdBy->name ?? '' }}</td>
                                                 <td>{{ $handlingDisposition->created_at }}</td>
                                                 <td>
                                                     <div class="d-flex">

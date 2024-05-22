@@ -36,7 +36,10 @@ class HandlingDispositionController extends Controller
     public function store(CreateHandlingDispositionRequest $request)
     {
         try {
-            HandlingDisposition::create($request->validated());
+            $data = $request->validated();
+            $data['created_by'] = $request->user()->id;
+
+            HandlingDisposition::create($data);
 
             return redirect()->route('handling-dispositions.index')->with('status', 'Handling disposition created successfully.');
         } catch (\Exception $ex) {

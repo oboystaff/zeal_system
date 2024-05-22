@@ -35,7 +35,10 @@ class LocationTypeController extends Controller
     public function store(CreateLocationTypeRequest $request)
     {
         try {
-            LocationType::create($request->validated());
+            $data = $request->validated();
+            $data['created_by'] = $request->user()->id;
+
+            LocationType::create($data);
 
             return redirect()->route('location-types.index')->with('status', 'Location type created successfully.');
         } catch (\Exception $ex) {
