@@ -35,17 +35,6 @@ class ScheduleController extends Controller
             $data = $request->validated();
             $data['created_by'] = $request->user()->id;
 
-            $customerSchedule = Schedule::where('customer_id', $data['customer_id'])
-                ->where('status', 'Pending')
-                ->latest('created_at')
-                ->first();
-
-            if (!empty($customerSchedule)) {
-                return response()->json([
-                    'message' => 'You cannot scheule a waste pickup for a pending request'
-                ], 422);
-            }
-
             $schedule = Schedule::create($data);
 
             return response()->json([

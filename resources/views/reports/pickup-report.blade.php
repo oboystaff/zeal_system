@@ -14,6 +14,7 @@
                 </div>
 
                 <input type="hidden" name="pickup-report_url" url="{{ route('pickup-reports.index') }}">
+                <input type="hidden" name="pickup-graph_url" url="{{ route('pickup-reports.graph') }}">
 
                 <div class="card-body">
                     <div class="basic-form">
@@ -26,6 +27,15 @@
                             <div class="mb-4 col-md-6">
                                 <label class="form-label">To Date</label>
                                 <input type="date" name="to_date" class="form-control">
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">Report Type</label>
+                                <select class="form-select @error('report_type') is-invalid @enderror" id="report_type"
+                                    name="report_type">
+                                    <option value="1">Pickup Report</option>
+                                    <option value="2">Summary Report</option>
+                                </select>
                             </div>
 
                             <center>
@@ -72,6 +82,44 @@
                                         <tfoot>
                                         </tfoot>
                                     </table>
+                                </div>
+
+                                <div style="display:none" id="summary">
+                                    <table id="example5" class="display table" style="width: 100%">
+                                        <thead>
+                                            <tr>
+                                                <th>S/N</th>
+                                                <th>Waste Type</th>
+                                                <th>Waste Picked (kg)</th>
+                                                <th>Waste Picked (m3)</th>
+                                                <th>Waste Picked (pcs)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th></th>
+                                                <th id='title'></th>
+                                                <th id='waste_picked_kg'></th>
+                                                <th id='waste_picked_m3'></th>
+                                                <th id='waste_picked_pcs'></th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+
+                                <hr />
+                                <div style="display:none" id="graph">
+                                    <div class="row">
+                                        <div class="mb-4 col-md-6 pie-chart">
+                                            <canvas id="pie-chart" width="400" height="400"></canvas>
+                                        </div>
+
+                                        <div class="mb-4 col-md-6 bar-chart">
+                                            <canvas id="bar-chart" width="400" height="400"></canvas>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

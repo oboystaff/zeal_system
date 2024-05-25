@@ -61,13 +61,13 @@
 
                             <div class="row">
                                 <div class="mb-4 col-md-6">
-                                    <label class="form-label">Customer ID</label>
+                                    <label class="form-label">Customer Name</label>
                                     <div class="autocomplete">
-                                        <input type="text" name="customer_id" id="customer_id"
-                                            class="form-control @error('customer_id') is-invalid @enderror"
-                                            placeholder="Customer ID">
+                                        <input type="text" name="name" id="name"
+                                            class="form-control @error('name') is-invalid @enderror"
+                                            placeholder="Customer Name">
 
-                                        @error('customer_id')
+                                        @error('name')
                                             <span class="invalid-feedback" role="alert">
                                                 {{ $message }}
                                             </span>
@@ -76,12 +76,12 @@
                                 </div>
 
                                 <div class="mb-4 col-md-6">
-                                    <label class="form-label">Customer Name</label>
-                                    <input type="text" name="name"
-                                        class="form-control @error('name') is-invalid @enderror" placeholder="Customer Name"
-                                        readonly>
+                                    <label class="form-label">Customer ID</label>
+                                    <input type="text" name="customer_id" id="customer_id"
+                                        class="form-control @error('customer_id') is-invalid @enderror"
+                                        placeholder="Customer ID" readonly>
 
-                                    @error('name')
+                                    @error('customer_id')
                                         <span class="invalid-feedback" role="alert">
                                             {{ $message }}
                                         </span>
@@ -94,7 +94,8 @@
                                         id="site_id" name="site_id">
                                         <option disabled selected>Select Site Name</option>
                                         @foreach ($sites as $site)
-                                            <option value="{{ $site->id }}">{{ $site->name }}</option>
+                                            <option value="{{ $site->id }}">{{ $site->name }} |
+                                                {{ $site->company->name ?? '' }}</option>
                                         @endforeach
                                     </select>
 
@@ -259,19 +260,22 @@
                     /*for each item in the array...*/
                     for (i = 0; i < arr.length; i++) {
                         /*check if the item starts with the same letters as the text field value:*/
-                        if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+                        if (arr[i].name.substr(0, val.length).toUpperCase() == val.toUpperCase()) {
                             /*create a DIV element for each matching element:*/
                             b = document.createElement("DIV");
                             /*make the matching letters bold:*/
-                            b.innerHTML = "<strong>" + arr[i].substr(0, val.length) + "</strong>";
-                            b.innerHTML += arr[i].substr(val.length);
+                            b.innerHTML = "<strong>" + arr[i].name.substr(0, val.length) + "</strong>";
+                            b.innerHTML += arr[i].name.substr(val.length);
                             /*insert a input field that will hold the current array item's value:*/
-                            b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
+                            b.innerHTML += "<input type='hidden' value='" + arr[i].name + "'>";
+                            b.innerHTML += "<input type='hidden' value='" + arr[i].customer_id + "'>";
                             /*execute a function when someone clicks on the item value (DIV element):*/
                             b.addEventListener("click", function(e) {
                                 /*insert the value for the autocomplete text field:*/
                                 inp.value = this.getElementsByTagName("input")[0].value;
-                                fetchCustomerName(inp.value);
+                                var customerId = this.getElementsByTagName("input")[1].value;
+
+                                document.getElementById('customer_id').value = customerId;
                                 /*close the list of autocompleted values,
                                 (or any other open lists of autocompleted values:*/
                                 closeAllLists();
@@ -336,27 +340,6 @@
                     }
                 }
 
-                function fetchCustomerName(customer_id) {
-                    var url = $("input[name='customer_url']").attr("url");
-                    var formData = new FormData();
-                    formData.append("customer_id", customer_id);
-
-                    $.ajax({
-                        url: url,
-                        type: "POST",
-                        data: formData,
-                        contentType: false,
-                        processData: false,
-                        success: function(response) {
-                            $('input[name="name"]').val("");
-                            $('input[name="name"]').val(response.message.name);
-                        },
-                        error: function(error) {
-                            alert(error.statusText + error.responseText);
-                        },
-                    });
-                }
-
                 /*execute a function when someone clicks in the document:*/
                 document.addEventListener("click", function(e) {
                     closeAllLists(e.target);
@@ -366,7 +349,7 @@
             /*An array containing all the customer ids in the customer table:*/
             var customers = @json($customers);
 
-            autocomplete(document.getElementById("customer_id"), customers);
+            autocomplete(document.getElementById("name"), customers);
 
         });
     </script>
