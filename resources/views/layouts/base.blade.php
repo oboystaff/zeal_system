@@ -16,7 +16,7 @@
     <!-- PAGE TITLE HERE -->
     <title>Zoil Waste Management System</title>
     <!-- FAVICONS ICON -->
-    {{-- <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}"> --}}
+    <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
 
     <link href="{{ asset('assets/vendor/bootstrap-select/dist/css/bootstrap-select.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/vendor/swiper/css/swiper-bundle.min.css') }}" rel="stylesheet">
@@ -71,7 +71,7 @@
         ***********************************-->
 
         <!--**********************************
-        
+
         ***********************************-->
 
         <!--**********************************

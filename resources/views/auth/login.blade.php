@@ -8,9 +8,9 @@
     <meta name="author" content="">
     <meta name="robots" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Carbon Credit System">
-    <meta property="og:title" content="Carbon Credit System">
-    <meta property="og:description" content="Carbon Credit System">
+    <meta name="description" content="Zoil Services">
+    <meta property="og:title" content="Zoil Services">
+    <meta property="og:description" content="Zoil Services">
     <meta name="format-detection" content="telephone=no">
 
     <!-- PAGE TITLE HERE -->
@@ -26,23 +26,24 @@
     <div class="authincation h-100">
         <div class="container h-100">
             <div class="row justify-content-center h-100 align-items-center">
-                <div class="col-md-6">
+                <div class="col-md-5">
                     <div class="authincation-content">
                         <div class="row no-gutters">
                             <div class="col-xl-12">
                                 <div class="auth-form">
-                                    <div class="text-center mb-3">
-                                        <h2 class="text-color-primary">Zoil Waste Management System</h2>
+                                    <div class="text-center mb-0">
+                                        {{-- <h2 class="text-color-primary">Zoil Waste Management System</h2> --}}
+                                        <h2 class="text-blue">Welcome !</h2>
                                     </div>
-                                    <h4 class="text-center mb-4">Sign into your account</h4>
+                                    <h6 class="text-center fs-14 fw-lighter mb-4">please sign in with your credentials</h6>
                                     <form method="POST" action="{{ route('auth.login') }}">
                                         @csrf
 
                                         <div class="mb-4">
-                                            <label class="mb-1"><strong>Phone Number</strong></label>
+                                            <label class="mb-1 fw-light  text-light">Phone Number</label>
                                             <input type="text" name="username"
                                                 class="form-control @error('username') is-invalid @enderror"
-                                                placeholder="Phone Number">
+                                                placeholder="enter your phone number here">
 
                                             @error('username')
                                                 <span class="invalid-feedback" role="alert">
@@ -51,10 +52,10 @@
                                             @enderror
                                         </div>
                                         <div class="mb-4">
-                                            <label class="mb-1"><strong>Password</strong></label>
+                                            <label class="mb-1 fw-light text-light">Password</label>
                                             <input type="password" name="password"
                                                 class="form-control @error('password') is-invalid @enderror"
-                                                placeholder="Password">
+                                                placeholder="enter your password here">
 
                                             @error('password')
                                                 <span class="invalid-feedback" role="alert">
@@ -62,8 +63,8 @@
                                                 </span>
                                             @enderror
                                         </div>
-                                        <div class="text-center mt-4">
-                                            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                                        <div class="text-center   mt-4">
+                                            <button type="submit" class="btn btn-primary fw-light btn-block">Sign In</button>
                                         </div>
                                     </form>
                                 </div>
