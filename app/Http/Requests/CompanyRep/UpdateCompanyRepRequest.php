@@ -23,6 +23,8 @@ class UpdateCompanyRepRequest extends FormRequest
     {
         return [
             'pickup_id' => ['nullable', 'string', 'exists:pickups,pickup_id'],
+            'name' => ['nullable', 'string'],
+            'phone' => ['nullable', 'string'],
             'signature' => ['nullable', 'mimes:jpeg,jpg,png,gif']
         ];
     }

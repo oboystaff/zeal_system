@@ -53,7 +53,7 @@ class ScheduleController extends Controller
         $wasteTypes = WasteType::get();
         $drivers = Driver::get();
         $vehicles = Vehicle::get();
-        $customers = Customer::pluck('customer_id');
+        $customers = Customer::select('name', 'customer_id')->get();
 
         return view('schedules.create')->with([
             'sites' => $sites,

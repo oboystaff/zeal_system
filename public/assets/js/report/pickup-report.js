@@ -25,8 +25,8 @@ $(document).ready(function () {
             $('#graph').show();
             $('#example5').DataTable().destroy();
             load_summary(from_date, to_date, status, report_type);
-            loadPieChart(from_date, to_date, status);
-            loadBarChart(from_date, to_date, status);
+            loadPieChartKg(from_date, to_date, status);
+            loadPieChartM3(from_date, to_date, status);
         }
     });
 
@@ -197,6 +197,123 @@ $(document).ready(function () {
         }
     }
 
+    function loadPieChartKg(from_date = '', to_date = '', status = '') {
+        var url = $("input[name='pickup-graph_url']").attr("url");
+        var formData = new FormData();
+        formData.append('from_date', from_date);
+        formData.append('to_date', to_date);
+        formData.append('status', status);
+
+        $.ajax({
+            url: url,
+            type: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function(response) {
+                // Process the response data
+                var labels = response.labels;
+                var data = response.data;
+                var color = [];
+
+                var dynamicColors = function() {
+                    var r = Math.floor(Math.random() * 255);
+                    var g = Math.floor(Math.random() * 255);
+                    var b = Math.floor(Math.random() * 255);
+                    return "rgb(" + r + "," + g + "," + b + ")";
+                };
+
+                for (var i = 1; i <= data.length; i++) {
+                    color.push(dynamicColors());
+                }
+
+                // Create the pie chart
+                $("canvas#pie-chart").remove();
+                $("div.pie-chart").append('<canvas id="pie-chart" width="400" height="400"></canvas>');
+                var ctx = document.getElementById('pie-chart').getContext('2d');
+                var myPieChart = new Chart(ctx, {
+                    type: 'pie',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: data,
+                            backgroundColor: color,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: false,
+                        title: {
+                            display: true,
+                            text: 'Waste Pickup Summary (kg)'
+                        }
+                    }
+                });
+            },
+            error: function(xhr, status, error) {
+                //alert(error);
+            }
+        });
+    }
+
+    function loadPieChartM3(from_date = '', to_date = '', status = '') {
+        var url = $("input[name='pickup-graph_url']").attr("url");
+        var formData = new FormData();
+        formData.append('from_date', from_date);
+        formData.append('to_date', to_date);
+        formData.append('status', status);
+
+        $.ajax({
+            url: url,
+            type: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function(response) {
+                // Process the response data
+                var labels = response.labels2;
+                var data = response.data2;
+                var color = [];
+
+                var dynamicColors = function() {
+                    var r = Math.floor(Math.random() * 255);
+                    var g = Math.floor(Math.random() * 255);
+                    var b = Math.floor(Math.random() * 255);
+                    return "rgb(" + r + "," + g + "," + b + ")";
+                };
+
+                for (var i = 1; i <= data.length; i++) {
+                    color.push(dynamicColors());
+                }
+
+                // Create the pie chart
+                $("canvas#bar-chart").remove();
+                $("div.bar-chart").append('<canvas id="bar-chart" width="400" height="400"></canvas>');
+                var ctx = document.getElementById('bar-chart').getContext('2d');
+                var myPieChart = new Chart(ctx, {
+                    type: 'pie',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: data,
+                            backgroundColor: color,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: false,
+                        title: {
+                            display: true,
+                            text: 'Waste Pickup Summary (M3)'
+                        }
+                    }
+                });
+            },
+            error: function(xhr, status, error) {
+                //alert(error);
+            }
+        });
+    }
 
     function format_money(num) {
         var p = num.toFixed(2).split(".");

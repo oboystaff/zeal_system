@@ -14,7 +14,7 @@ class CompanyRepController extends Controller
     public function index()
     {
         try {
-            $data = CompanyRep::with(['pickup.schedule', 'rep'])->get();
+            $data = CompanyRep::with(['pickup.schedule'])->get();
 
             return response()->json([
                 'message' => 'Get all waste company rep confirmations',
@@ -45,7 +45,6 @@ class CompanyRepController extends Controller
             }
 
             $data = $request->validated();
-            $data['rep_id'] = $request->user()->id;
             $data['signature'] = $image_name ?? null;
 
             $companyRep = CompanyRep::create($data);
@@ -62,7 +61,7 @@ class CompanyRepController extends Controller
     public function show($id)
     {
         try {
-            $companyRep = CompanyRep::with(['pickup.schedule', 'rep'])
+            $companyRep = CompanyRep::with(['pickup.schedule'])
                 ->where('id', $id)
                 ->orwhere('pickup_id', $id)
                 ->first();

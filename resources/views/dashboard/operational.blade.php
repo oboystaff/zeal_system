@@ -9,7 +9,6 @@
 
         .label label {
             font-weight: bold;
-
         }
     </style>
 @endsection
@@ -234,40 +233,34 @@
                             <div class="tab-content">
                                 <div id="navpills22-1" class="tab-pane active">
                                     <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="label">
-                                                <label class="form-label">Waste Picked (kg)</label>
-                                            </div>
-                                            <div style="width: 120%; margin: auto;">
-                                                <canvas id="dailyPieChartKg"></canvas>
-                                            </div>
+                                        <div class="mb-4 col-md-6">
+                                            <canvas id="dailyPieChartKg" width="400" height="400"></canvas>
                                         </div>
 
-                                        <div class="col-md-6">
-                                            <div class="label">
-                                                <label class="form-label">Waste Picked (m3)</label>
-                                            </div>
-                                            <div style="width: 120%; margin: auto;">
-                                                <canvas id="dailyPieChartM3"></canvas>
-                                            </div>
+                                        <div class="mb-4 col-md-6">
+                                            <canvas id="dailyPieChartM3" width="400" height="400"></canvas>
                                         </div>
                                     </div>
                                 </div>
                                 <div id="navpills22-2" class="tab-pane">
                                     <div class="row">
-                                        <div class="col-md-12">
-                                            <div style="width: 80%; margin: auto;">
-                                                <canvas id="monthlyPieChart"></canvas>
-                                            </div>
+                                        <div class="mb-4 col-md-6">
+                                            <canvas id="monthlyPieChartKg" width="400" height="400"></canvas>
+                                        </div>
+
+                                        <div class="mb-4 col-md-6">
+                                            <canvas id="monthlyPieChartM3" width="400" height="400"></canvas>
                                         </div>
                                     </div>
                                 </div>
                                 <div id="navpills22-3" class="tab-pane">
                                     <div class="row">
-                                        <div class="col-md-12">
-                                            <div style="width: 80%; margin: auto;">
-                                                <canvas id="yearlyPieChart"></canvas>
-                                            </div>
+                                        <div class="mb-4 col-md-6">
+                                            <canvas id="yearlyPieChartKg" width="400" height="400"></canvas>
+                                        </div>
+
+                                        <div class="mb-4 col-md-6">
+                                            <canvas id="yearlyPieChartM3" width="400" height="400"></canvas>
                                         </div>
                                     </div>
                                 </div>
@@ -302,10 +295,43 @@
                 chartTitle: 'Daily Waste Picked (m3)'
             };
 
+            const monthlyChartDataKg = {
+                labels: @json($data['wasteReceivedKgMonthly']->pluck('waste_type')),
+                data: @json($data['wasteReceivedKgMonthly']->pluck('percentage')),
+                elementId: 'monthlyPieChartKg',
+                chartTitle: 'Monthly Waste Picked (kg)'
+            };
+
+            const monthlyChartDataM3 = {
+                labels: @json($data['wasteReceivedM3Monthly']->pluck('waste_type')),
+                data: @json($data['wasteReceivedM3Monthly']->pluck('percentage')),
+                elementId: 'monthlyPieChartM3',
+                chartTitle: 'Monthly Waste Picked (m3)'
+            };
+
+            const yearlyChartDataKg = {
+                labels: @json($data['wasteReceivedKgYearly']->pluck('waste_type')),
+                data: @json($data['wasteReceivedKgYearly']->pluck('percentage')),
+                elementId: 'yearlyPieChartKg',
+                chartTitle: 'Yearly Waste Picked (kg)'
+            };
+
+            const yearlyChartDataM3 = {
+                labels: @json($data['wasteReceivedM3Yearly']->pluck('waste_type')),
+                data: @json($data['wasteReceivedM3Yearly']->pluck('percentage')),
+                elementId: 'yearlyPieChartM3',
+                chartTitle: 'Yearly Waste Picked (m3)'
+            };
+
+
             dailyChart();
             monthlyChart();
-            dailyPieChart(dailyChartDataKg);
-            dailyPieChart(dailyChartDataM3);
+            pieChart(dailyChartDataKg);
+            pieChart(dailyChartDataM3);
+            pieChart(monthlyChartDataKg);
+            pieChart(monthlyChartDataM3);
+            pieChart(yearlyChartDataKg);
+            pieChart(yearlyChartDataM3);
 
             function dailyChart() {
                 var ctx = document.getElementById('dailyPickupChart').getContext('2d');
@@ -389,7 +415,7 @@
                 });
             }
 
-            function dailyPieChart({
+            function pieChart({
                 labels,
                 data,
                 elementId,
@@ -423,7 +449,14 @@
                 };
 
                 var options = {
-                    responsive: true,
+                    responsive: false,
+                    title: {
+                        display: true,
+                        text: chartTitle,
+                        font: {
+                            size: 20
+                        }
+                    },
                     plugins: {
                         legend: {
                             position: 'top',
@@ -440,14 +473,6 @@
                                 }
                             }
                         },
-                        title: {
-                            display: true,
-                            text: chartTitle,
-                            font: {
-                                size: 20
-                            }
-                        }
-
                     }
                 };
 

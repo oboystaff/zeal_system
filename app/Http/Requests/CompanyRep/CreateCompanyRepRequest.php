@@ -23,6 +23,8 @@ class CreateCompanyRepRequest extends FormRequest
     {
         return [
             'pickup_id' => ['required', 'string', 'exists:pickups,pickup_id'],
+            'name' => ['required', 'string'],
+            'phone' => ['required', 'string'],
             'signature' => ['required', 'mimes:jpeg,jpg,png,gif']
         ];
     }
