@@ -23,6 +23,9 @@
     <link href="{{ asset('assets/vendor/swiper/css/swiper-bundle.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/14.6.4/nouislider.min.css">
     <link href="{{ asset('assets/vendor/datatables/css/jquery.dataTables.min.css') }}" rel="stylesheet">
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
     <link href="https://cdn.datatables.net/buttons/1.6.4/css/buttons.dataTables.min.css" rel="stylesheet">
     <link href="{{ asset('assets/vendor/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css') }}"
         rel="stylesheet">
@@ -62,7 +65,8 @@
         <div class="nav-header" style="background: white;">
             <a href="javascript:void(0);" class="brand-logo">
                 <span style="color: blue">
-                    <i class="fa-solid fa-trash-can" style="margin-right: 5px"></i>Zoil W.M System
+                    {{-- <i class="fa-solid fa-trash-can" style="margin-right: 5px"></i>Zoil W.Ms System --}}
+                    <img src="{{ asset('assets/images/zoil-logo.png') }}" class="h-100" alt="ZOIL ">
                 </span>
             </a>
         </div>

@@ -43597,12 +43597,12 @@ table.dataTable tbody td {
 }
 
 table.dataTable thead th {
-    color: #374557;
-    white-space: nowrap;
-    font-size: 1rem;
-    text-transform: capitalize;
-    font-weight: 500;
-    padding: 1.25rem 0.9375rem;
+   	color: #f4f6f9;
+	white-space: nowrap;
+	font-size: 1rem;
+	text-transform: capitalize;
+	font-weight: 450;
+	background-color: #033a75;
 }
 [data-theme-version="dark"] table.dataTable thead th {
     color: #fff;
@@ -43614,9 +43614,8 @@ table.dataTable thead th {
 }
 
 table.dataTable tbody td {
-    padding: 1.25rem 0.9375rem;
-    font-size: 15px;
-    font-weight: 400;
+    font-size: 14px;
+    font-weight: 120;
     border-bottom: 0;
     background: transparent !important;
 }
@@ -53719,9 +53718,9 @@ html[dir="rtl"]
     /* top: -44px; */
     right: 20px;
     font-size: 13px !important;
-    color: #ffffff;
+    color: #424242;
     font-weight: 400;
     padding: 6px 12px;
     border-radius: 0.25rem;
-    background: var(--primary) !important;
+    background: #f3f2f7 !important;
 }
