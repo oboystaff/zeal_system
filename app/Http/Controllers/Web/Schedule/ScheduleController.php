@@ -12,16 +12,31 @@ use App\Models\WasteType;
 use App\Models\Driver;
 use App\Models\Vehicle;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
+
 
 class ScheduleController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         if (!auth()->user()->can('schedules.view')) {
             abort(403, 'Unauthorized action.');
         }
 
-        $schedules = Schedule::orderBy('created_at', 'DESC')->get();
+        $schedules = Schedule::orderBy('created_at', 'DESC')
+            ->when($request->display == 'weekly', function ($query) {
+                $query->whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
+                    ->whereIn('status', ['Pending', 'Picked']);
+            })
+            ->when($request->display == 'monthly', function ($query) {
+                $query->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
+                    ->whereIn('status', ['Pending', 'Picked']);
+            })
+            ->when($request->display == 'yearly', function ($query) {
+                $query->whereBetween('created_at', [Carbon::now()->startOfYear(), Carbon::now()->endOfYear()])
+                    ->whereIn('status', ['Pending', 'Picked']);
+            })
+            ->get();
 
         return view('schedules.index')->with([
             'schedules' => $schedules

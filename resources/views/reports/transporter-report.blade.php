@@ -14,6 +14,7 @@
                 </div>
 
                 <input type="hidden" name="transporter-report_url" url="{{ route('transporter-reports.index') }}">
+                <input type="hidden" name="transporter-graph_url" url="{{ route('transporter-reports.graph') }}">
 
                 <div class="card-body">
                     <div class="basic-form">
@@ -35,6 +36,15 @@
                                     <option disabled selected>Select Status</option>
                                     <option value="Active">Active</option>
                                     <option value="InActive">In Active</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">Report Type</label>
+                                <select class="form-select @error('report_type') is-invalid @enderror" id="report_type"
+                                    name="report_type">
+                                    <option value="1">Transporter Report</option>
+                                    <option value="2">Summary Report</option>
                                 </select>
                             </div>
 
@@ -75,6 +85,36 @@
                                         <tfoot>
                                         </tfoot>
                                     </table>
+                                </div>
+
+                                <div style="display:none" id="summary">
+                                    <table id="example5" class="display table" style="width: 100%">
+                                        <thead>
+                                            <tr>
+                                                <th>S/N</th>
+                                                <th>Transporter Status</th>
+                                                <th>Number of transporters</th>
+                                                <th>Percentage (%)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                        <tfoot>
+                                        </tfoot>
+                                    </table>
+                                </div>
+
+                                <hr />
+                                <div style="display:none" id="graph">
+                                    <div class="row">
+                                        <div class="mb-4 col-md-6 pie-chart">
+                                            <canvas id="pie-chart" width="400" height="400"></canvas>
+                                        </div>
+
+                                        <div class="mb-4 col-md-6 bar-chart">
+                                            <canvas id="bar-chart" width="400" height="400"></canvas>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>

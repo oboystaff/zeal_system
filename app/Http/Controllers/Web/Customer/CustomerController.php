@@ -10,13 +10,20 @@ use Illuminate\Http\Request;
 
 class CustomerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         if (!auth()->user()->can('customers.view')) {
             abort(403, 'Unauthorized action.');
         }
 
-        $customers = Customer::orderBy('created_at', 'DESC')->get();
+        $customers = Customer::orderBy('created_at', 'DESC')
+            ->when($request->display == "active", function ($query) {
+                $query->where('status', 'Active');
+            })
+            ->when($request->display == "inactive", function ($query) {
+                $query->where('status', 'InActive');
+            })
+            ->get();
 
         return view('customers.index')->with([
             'customers' => $customers

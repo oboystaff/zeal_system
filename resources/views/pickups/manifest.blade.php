@@ -121,11 +121,11 @@
                             <th>Ghana EPA Waste Code</th>
                             <th>Hazard Class (H/NH)</th>
                             <th>Quantity Received</th>
-                            <th>Units (kh/m3)</th>
+                            <th>Units (kg/m3)</th>
                             <th>PCS</th>
                             <th>Container Number</th>
                             <th>Quantity Received</th>
-                            <th>Units (kh/m3)</th>
+                            <th>Units (kg/m3)</th>
                             <th>PCS</th>
                             <th>Handling Disposition</th>
                         </tr>
