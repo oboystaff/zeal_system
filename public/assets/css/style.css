@@ -20915,7 +20915,7 @@ Fixing Order => Base + Typography >> General Layout + Grid >> Page Layout + Comp
 .sidebar-right-trigger {
     position: absolute;
     z-index: 9;
-    top: 7.75rem;
+    bottom: 0;
     right: 100%;
     background-color: var(--primary);
     color: #fff;
