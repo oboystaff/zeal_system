@@ -422,16 +422,7 @@ let dataSet = [];
 
 	// table row
 	var table = $('#example4').DataTable({
-		// language: {
-		// 	paginate: {
-		// 	  next: '<i class="fa-solid fa-angle-right"></i>',
-		// 	  previous: '<i class="fa-solid fa-angle-left"></i>'
-		// 	}
-		//   },
-		//   	dom: 'lBfrtip',
-		// 	buttons: [
-		// 		'copyHtml5', 'excelHtml5', 'pdfHtml5', 'csvHtml5'
-		// 	]
+
         'dom': "<'row'<'col-sm-12 col-md-4'l><'col-sm-12 col-md-4'B><'col-sm-12 col-md-4'f>>" +
         "t" +
         "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
@@ -472,16 +463,43 @@ let dataSet = [];
 	});
 
 	var table = $('#example5').DataTable({
+
+        'dom': "<'row'<'col-sm-12 col-md-4'l><'col-sm-12 col-md-4'B><'col-sm-12 col-md-4'f>>" +
+        "t" +
+        "<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+
+
+		buttons: [
+
+			{ extend: 'excelHtml5', text: '<i class="fa-solid fa-file-excel"></i> Excel',
+              className: 'btn btn-sm border-0'
+			},
+			{ extend: 'csvHtml5', text: '<i class="fa-solid fa-file-text"></i> CSV',
+              className: 'btn btn-sm border-0'
+			},
+			{ extend: 'pdfHtml5', text: '<i class="fa fa-file-pdf"></i> PDF',
+              className: 'btn btn-sm border-0',
+              exportOptions: {
+                columns: function (idx, data, node) {
+                    return true;  // Export all columns
+                }
+            }
+			},
+			{ extend: 'copyHtml5', text: '<i class="fa-solid fa-print"></i> Copy',
+              className: 'btn btn-sm border-0'
+			}
+        ],
+		searching: true,
+		pageLength:10,
+		select: true,
+        lengthChange:true ,
 		language: {
 			paginate: {
-			  next: '<i class="fa-solid fa-angle-right"></i>',
-			  previous: '<i class="fa-solid fa-angle-left"></i>'
+				next: '<i class="fa-solid fa-angle-right"></i>',
+				previous: '<i class="fa-solid fa-angle-left"></i>'
 			}
-		  },
-		  	dom: 'lBfrtip',
-			buttons: [
-				'copyHtml5', 'excelHtml5', 'pdfHtml5', 'csvHtml5'
-			]
+
+		},
 	});
 
 

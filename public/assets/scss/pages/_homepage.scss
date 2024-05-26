@@ -53,8 +53,8 @@
 			&::placeholder{
 				color:var(--bs-card-color);
 			}
-		}	
-	}	
+		}
+	}
 }
 .finance{
 	h4{
@@ -111,7 +111,7 @@
 
 /* new-scss-start */
 .heading{
-	font-size:1rem;	
+	font-size:1rem;
 }
 .dz-scroll{
 	overflow-y:scroll;
@@ -122,7 +122,7 @@
 .same-card{
 	.depostit-card-media{
 		padding:18px 20px;
-	}	
+	}
 }
 .depostit-card{
 	overflow:hidden;
@@ -130,7 +130,7 @@
 	.depostit-card-media{
 		position: relative;
 		z-index: 2;
-		
+
 		h3{
 			font-weight:600;
 			margin:0;
@@ -152,7 +152,7 @@
 			background-color: #E6EAEE;
 		}
 	}
-}	
+}
 .chart-grd{
 	position:relative;
 	&:after{
@@ -181,7 +181,7 @@
 		margin: 0;
 		margin-bottom: 2px;
 		white-space:nowrap;
-		
+
 	}
 }
 .icon-box{
@@ -233,7 +233,7 @@
 	i{
 		transform: scale(2.1);
 	}
-	
+
 }
 
 .avatar{
@@ -265,7 +265,7 @@
 			&:hover{
 				z-index:1;
 			}
-		
+
 		}
 	}
 	span{
@@ -306,11 +306,11 @@
 			}
 		}
 	}
-	
+
 	@include respond ('phone'){
 		display:none;
 	}
-	
+
 }
 .cs-settiong{
 	.custome-select{
@@ -356,7 +356,7 @@
 			.icon-box{
 				cursor:pointer;
 			}
-			
+
 		}
 		&:last-child{
 			border-bottom:0;
@@ -374,7 +374,7 @@
 		position: absolute;
 		left: 0;
 		top: 2px;
-		
+
 	}
 	label{
 		font-size: 14px;
@@ -426,7 +426,7 @@
 				&:first-child{
 					padding-right:0;
 				}
-				
+
 			}
 			/* .sorting,
 			.sorting_asc,
@@ -487,11 +487,11 @@
 			tr{
 				td{
 					border-bottom:1px solid $border;
-				
+
 				}
 			}
-				
-		}		
+
+		}
 	}
 	&.style-1{
 		.tbl-caption{
@@ -508,22 +508,22 @@
 			@include respond ('phone-land'){
 				display:none;
 			}
-			
+
 		}
 		tbody{
 			tr{
 				td{
 					border-bottom:1px solid $border;
-				
+
 				}
 			}
-				
+
 		}
 		.heading{
 			@include respond ('phone'){
 				margin-bottom: 10px!important;
 			}
-		}	
+		}
 	}
 	&.attendance-tbl{
 		.dt-buttons{
@@ -536,9 +536,9 @@
 				font-size:13px;
 				margin-bottom: 0;
 				color:var(--secondary);
-				
+
 			}
-			
+
 			p{
 				font-size:10px;
 				color:var(--primary);
@@ -546,7 +546,7 @@
 			}
 			tr{
 				th{
-					&:not(:first-child){	
+					&:not(:first-child){
 						padding: 15px 5px;
 					}
 					vertical-align: middle;
@@ -554,12 +554,12 @@
 						padding-left:25px;
 					}
 				}
-			}	
+			}
 		}
 		tbody{
 			tr{
 				td{
-					&:not(:first-child){	
+					&:not(:first-child){
 						padding: 15px 7px;
 					}
 					color:var(--secondary);
@@ -571,7 +571,7 @@
 						padding-left:25px;
 					}
 				}
-			}	
+			}
 		}
 	}
 	&.task-table{
@@ -589,9 +589,9 @@
 					padding: 1.125rem 1.25rem;
 					&:last-child{
 						text-align:right;
-					}	
-				}	
-				
+					}
+				}
+
 			}
 		}
 		thead{
@@ -599,9 +599,9 @@
 				th{
 					&:last-child{
 						text-align:right;
-					}	
-				}	
-				
+					}
+				}
+
 			}
 		}
 	}
@@ -670,7 +670,7 @@
 	position:relative;
 	height: 350px;
 	padding-right: 1.25rem;
-	
+
 	.country-list{
 		padding: 9px 0;
 		display:flex;
@@ -728,7 +728,7 @@
 			flex-direction: column;
 			align-items: end;
 		p{
-			background:#f3f0ec;
+			background:#e5e5e582;
 			padding: 10px 15px;
 			border-radius:10px 10px 0px 10px;
 			color:var(--primary);
@@ -759,7 +759,7 @@
 			font-size:14px;
 			color:#888888;
 		 }
-	}	
+	}
 	.btn {
 		position:absolute;
 		right:34px;
@@ -777,11 +777,11 @@
 	align-items:center;
 	justify-content:space-between;
 	border-radius:$radius;
-	
+
 }
 .custome-tooltip{
     .apexcharts-tooltip.apexcharts-theme-light{
-          
+
             font-size: 1.125rem;
             background-color: var(--primary);
             border-radius: $radius-sm;
@@ -835,7 +835,7 @@
 			width: 28px;
 		}
 	}
-}	
+}
 .media-data{
 	h4{
 		font-size: 15px;
@@ -844,7 +844,7 @@
 		a{
 			color:black;
 		}
-       
+
 
 	}
 	span{
@@ -934,8 +934,8 @@
 			width: 34px;
 			line-height: 20px;
 			position: relative;
-			
-			
+
+
 		}
 		.active,
 		.today{
@@ -959,7 +959,7 @@
 				margin-top: -20px;
 				margin-left: -20px;
 			}
-			
+
 		}
 	}
 	.bootstrap-datetimepicker-widget a[data-action]{
@@ -967,7 +967,7 @@
 	}
 }
 .events{
-	position: relative;	
+	position: relative;
 	h6{
 		font-size:14px;
 		text-transform: uppercase;
@@ -1004,7 +1004,7 @@
 		}
 		@include respond ('tab-land'){
 			h5{
-				font-size: 12px;	
+				font-size: 12px;
 			}
 		}
 	}
@@ -1067,8 +1067,8 @@
 		}
 		.dropdown-toggle{
 			//padding: 0.825rem 0.9rem 0.625rem 1rem;
-			padding:7px 10px; 
-			
+			padding:7px 10px;
+
 			@include respond ('laptop'){
 				padding:6px 10px;
 			}
@@ -1083,7 +1083,7 @@
 		}
 		.dropdown-menu{
 			.dropdown-item{
-				padding: 0.625rem 0.9375rem 0.625rem 0.9375rem;				
+				padding: 0.625rem 0.9375rem 0.625rem 0.9375rem;
 				text-align: left;
 			}
 		}
@@ -1093,14 +1093,14 @@
 				color:$secondary;
 			}
 		}
-		
+
 	}
 	&.custom-image-select-2{
 			//width:95%!important;
 		.dropdown-toggle::after{
 			color:var(--primary);
 		}
-		
+
 		background:var(--rgba-primary-1);
 		border-radius: 0.5rem;
 		margin-bottom: 0.625rem;
@@ -1123,7 +1123,7 @@
 		}
 		.dropdown-menu{
 			.dropdown-item{
-				padding: 0.625rem 0.9375rem 0.625rem 0.9375rem;				
+				padding: 0.625rem 0.9375rem 0.625rem 0.9375rem;
 				text-align: left;
 			}
 		}
@@ -1156,7 +1156,7 @@
 				width: 1.75rem;
 				margin-right: 1.125rem;
 			}
-		}		
+		}
 	}
 }
 // -------bootstrap-page-----
@@ -1168,7 +1168,7 @@
         width: calc(100% - 270px);
 		@include custommq($max:100rem){
 			width: calc(100% - 236px);
-		}	
+		}
         @include respond("tab-land"){
             width: calc(100% - 224px)
         }
@@ -1180,8 +1180,8 @@
 			.container-sm{
 				padding:0;
 			}
-		}   
-		
+		}
+
     }
     .demo-right{
             width: 16.875rem;
@@ -1199,8 +1199,8 @@
           display: none;
         }
         @include respond('phone-land') {
-            display: none;    
-        }      
+            display: none;
+        }
     }
     .demo-right.sticky{
         top: 100px;
@@ -1227,8 +1227,8 @@
 			padding: 0.5rem 1rem;
 			font-size: 14px;
 			line-height: 1.5;
-			
-			
+
+
         }
 		&:after{
 				content:"";
@@ -1239,7 +1239,7 @@
 				border-radius:100%;
 				top:18px;
 				left:-10px;
-				
+
 			}
     }
 }
@@ -1261,9 +1261,9 @@
 		&:after{
 			background-color:var(--primary);
 		}
-		
-			
-		
+
+
+
 	}
 }
 .recent-app{
@@ -1403,7 +1403,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 			font-size:13px;
 		}
 	}
-	
+
 	@include respond ('phone-land'){
 		display: none;
 
@@ -1460,12 +1460,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 	}
 }
 
-  
+
 @include custommq($max: 1600px , $min:1199px) {
 	.respo{
 		order: 1;
 	}
-	
+
 	.event-scroll{
 		height: 114px;
 	}
