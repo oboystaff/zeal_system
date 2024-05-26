@@ -7,6 +7,8 @@ use App\Http\Requests\Web\Customer\CreateCustomerRequest;
 use App\Http\Requests\Web\Customer\UpdateCustomerRequest;
 use App\Models\Customer;
 use Illuminate\Http\Request;
+use App\Jobs\Customer\SendCustomerSMS;
+
 
 class CustomerController extends Controller
 {
@@ -45,7 +47,8 @@ class CustomerController extends Controller
             $data = $request->validated();
             $data['created_by'] = $request->user()->id;
 
-            Customer::create($data);
+            $customer = Customer::create($data);
+            dispatch(new SendCustomerSMS($customer));
 
             return redirect()->route('customers.index')->with('status', 'Customer created successfully.');
         } catch (\Exception $ex) {
