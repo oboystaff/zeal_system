@@ -16,13 +16,16 @@
     <!-- PAGE TITLE HERE -->
     <title>Zoil Waste Management System</title>
     <!-- FAVICONS ICON -->
-    {{-- <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}"> --}}
+    <link rel="shortcut icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
 
     <link href="{{ asset('assets/vendor/bootstrap-select/dist/css/bootstrap-select.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/vendor/swiper/css/swiper-bundle.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/vendor/swiper/css/swiper-bundle.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/14.6.4/nouislider.min.css">
     <link href="{{ asset('assets/vendor/datatables/css/jquery.dataTables.min.css') }}" rel="stylesheet">
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
     <link href="https://cdn.datatables.net/buttons/1.6.4/css/buttons.dataTables.min.css" rel="stylesheet">
     <link href="{{ asset('assets/vendor/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css') }}"
         rel="stylesheet">
@@ -62,7 +65,8 @@
         <div class="nav-header" style="background: white;">
             <a href="javascript:void(0);" class="brand-logo">
                 <span style="color: blue">
-                    <i class="fa-solid fa-trash-can" style="margin-right: 5px"></i>Zoil W.M System
+                    {{-- <i class="fa-solid fa-trash-can" style="margin-right: 5px"></i>Zoil W.Ms System --}}
+                    <img src="{{ asset('assets/images/zoil-logo.png') }}" class="h-100" alt="ZOIL ">
                 </span>
             </a>
         </div>
@@ -71,7 +75,7 @@
         ***********************************-->
 
         <!--**********************************
-        
+
         ***********************************-->
 
         <!--**********************************
@@ -120,7 +124,7 @@
                                             data-bs-toggle="dropdown" aria-expanded="false">
                                             <div class="header-info2 d-flex align-items-center">
                                                 <div class="header-media">
-                                                    <img src="{{ asset('assets/images/user.jpg') }}" alt="">
+                                                    <img src="{{ asset('assets/images/users.jpg') }}" alt="">
                                                 </div>
                                             </div>
                                         </a>
@@ -128,7 +132,7 @@
                                             <div class="card border-0 mb-0">
                                                 <div class="card-header py-2">
                                                     <div class="products">
-                                                        <img src="{{ asset('assets/images/user.jpg') }}"
+                                                        <img src="{{ asset('assets/images/users.jpg') }}"
                                                             class="avatar avatar-md" alt="">
                                                         <div>
                                                             <h6>{{ request()->user()->name }}</h6>
@@ -207,50 +211,22 @@
                     @canany(['companies.view', 'sites.view', 'customers.view'])
                         <li><a href="javascript:void(0);" class="has-arrow " aria-expanded="false">
                                 <div class="menu-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <g opacity="0.5">
-                                            <path opacity="0.4" d="M2.00018 11.0785C2.05018 13.4165 2.19018 17.4155 2.21018
-                                                                            17.8565C2.28118 18.7995 2.64218 19.7525 3.20418 20.4245C3.98618
-                                                                            21.3675 4.94918 21.7885 6.29218 21.7885C8.14818 21.7985 10.1942
-                                                                            21.7985 12.1812 21.7985C14.1762 21.7985 16.1122 21.7985 17.7472
-                                                                            21.7885C19.0712 21.7885 20.0642 21.3565 20.8362 20.4245C21.3982
-                                                                            19.7525 21.7592 18.7895 21.8102 17.8565C21.8302 17.4855 21.9302
-                                                                            13.1445 21.9902 11.0785H2.00018Z"
-                                                fill="white" />
-                                            <path d="M11.2454 15.3842V16.6782C11.2454 17.0922 11.5814 17.4282 11.9954
-                                                                            17.4282C12.4094 17.4282 12.7454 17.0922 12.7454 16.6782V15.3842C12.7454
-                                                                            14.9702 12.4094 14.6342 11.9954 14.6342C11.5814 14.6342 11.2454 14.9702
-                                                                            11.2454 15.3842Z" fill="white" />
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.2113 14.5564C10.1113 14.9194 9.7623 15.1514 9.38431 15.1014C6.8333
-                                                                            14.7454 4.39531 13.8404 2.33731 12.4814C2.12631 12.3434 2.00031 12.1074 2.00031
-                                                                            11.8554V8.3894C2.00031 6.2894 3.71231 4.5814 5.81731 4.5814H7.78431C7.97231 3.1294
-                                                                            9.20231 2.0004 10.7043 2.0004H13.2863C14.7873 2.0004 16.0183 3.1294 16.2063
-                                                                            4.5814H18.1833C20.2823 4.5814 21.9903 6.2894 21.9903 8.3894V11.8554C21.9903
-                                                                            12.1074 21.8633 12.3424 21.6543 12.4814C19.5923 13.8464 17.1443 14.7554
-                                                                            14.5763 15.1104C14.5413 15.1154 14.5073 15.1174 14.4733 15.1174C14.1343
-                                                                            15.1174 13.8313 14.8884 13.7463 14.5524C13.5443 13.7564 12.8213 13.1994
-                                                                            11.9903 13.1994C11.1483 13.1994 10.4333 13.7444 10.2113 14.5564ZM13.2863
-                                                                            3.5004H10.7043C10.0313 3.5004 9.46931 3.9604 9.30131 4.5814H14.6883C14.5203
-                                                                            3.9604 13.9583 3.5004 13.2863 3.5004Z"
-                                                fill="white" />
-                                        </g>
-                                    </svg>
+                                  <i class="fs-20 fa-solid fa-sitemap">  </i>
                                 </div>
-                                <span class="nav-text">Customer Mgnt</span>
+                                <span class="nav-text mx-2">Clientele</span>
                             </a>
                             <ul aria-expanded="false">
 
                                 @can('companies.view')
-                                    <li><a href="{{ route('companies.index') }}">View Companies</a></li>
+                                    <li><a href="{{ route('companies.index') }}">Companies</a></li>
                                 @endcan
 
                                 @can('sites.view')
-                                    <li><a href="{{ route('sites.index') }}">View Sites</a></li>
+                                    <li><a href="{{ route('sites.index') }}">Sites</a></li>
                                 @endcan
 
                                 @can('customers.view')
-                                    <li><a href="{{ route('customers.index') }}">View Customers</a></li>
+                                    <li><a href="{{ route('customers.index') }}">Customers</a></li>
                                 @endcan
                             </ul>
                         </li>
@@ -259,48 +235,21 @@
                     @canany(['drivers.view', 'vehicles.view', 'transporters.view'])
                         <li><a href="javascript:void(0);" class="has-arrow " aria-expanded="false">
                                 <div class="menu-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <g opacity="0.5">
-                                            <path opacity="0.4" d="M2.00018 11.0785C2.05018 13.4165 2.19018 17.4155 2.21018
-                                                                    17.8565C2.28118 18.7995 2.64218 19.7525 3.20418 20.4245C3.98618
-                                                                    21.3675 4.94918 21.7885 6.29218 21.7885C8.14818 21.7985 10.1942
-                                                                    21.7985 12.1812 21.7985C14.1762 21.7985 16.1122 21.7985 17.7472
-                                                                    21.7885C19.0712 21.7885 20.0642 21.3565 20.8362 20.4245C21.3982
-                                                                    19.7525 21.7592 18.7895 21.8102 17.8565C21.8302 17.4855 21.9302
-                                                                    13.1445 21.9902 11.0785H2.00018Z" fill="white" />
-                                            <path d="M11.2454 15.3842V16.6782C11.2454 17.0922 11.5814 17.4282 11.9954
-                                                                    17.4282C12.4094 17.4282 12.7454 17.0922 12.7454 16.6782V15.3842C12.7454
-                                                                    14.9702 12.4094 14.6342 11.9954 14.6342C11.5814 14.6342 11.2454 14.9702
-                                                                    11.2454 15.3842Z" fill="white" />
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.2113 14.5564C10.1113 14.9194 9.7623 15.1514 9.38431 15.1014C6.8333
-                                                                    14.7454 4.39531 13.8404 2.33731 12.4814C2.12631 12.3434 2.00031 12.1074 2.00031
-                                                                    11.8554V8.3894C2.00031 6.2894 3.71231 4.5814 5.81731 4.5814H7.78431C7.97231 3.1294
-                                                                    9.20231 2.0004 10.7043 2.0004H13.2863C14.7873 2.0004 16.0183 3.1294 16.2063
-                                                                    4.5814H18.1833C20.2823 4.5814 21.9903 6.2894 21.9903 8.3894V11.8554C21.9903
-                                                                    12.1074 21.8633 12.3424 21.6543 12.4814C19.5923 13.8464 17.1443 14.7554
-                                                                    14.5763 15.1104C14.5413 15.1154 14.5073 15.1174 14.4733 15.1174C14.1343
-                                                                    15.1174 13.8313 14.8884 13.7463 14.5524C13.5443 13.7564 12.8213 13.1994
-                                                                    11.9903 13.1994C11.1483 13.1994 10.4333 13.7444 10.2113 14.5564ZM13.2863
-                                                                    3.5004H10.7043C10.0313 3.5004 9.46931 3.9604 9.30131 4.5814H14.6883C14.5203
-                                                                    3.9604 13.9583 3.5004 13.2863 3.5004Z"
-                                                fill="white" />
-                                        </g>
-                                    </svg>
+                                     <i class="fs-20 mx-2 fa-solid fa-users">  </i>
                                 </div>
-                                <span class="nav-text">Personnel Mgnt</span>
+                                <span class="nav-text">Personnel</span>
                             </a>
                             <ul aria-expanded="false">
                                 @can('drivers.view')
-                                    <li><a href="{{ route('drivers.index') }}">View Drivers</a></li>
+                                    <li><a href="{{ route('drivers.index') }}">Drivers</a></li>
                                 @endcan
 
                                 @can('vehicles.view')
-                                    <li><a href="{{ route('vehicles.index') }}">View Vehicles</a></li>
+                                    <li><a href="{{ route('vehicles.index') }}">Vehicles</a></li>
                                 @endcan
 
                                 @can('transporters.view')
-                                    <li><a href="{{ route('transporters.index') }}">View Transporters</a>
+                                    <li><a href="{{ route('transporters.index') }}">Transporters</a>
                                     </li>
                                 @endcan
 
@@ -312,61 +261,35 @@
                         'location-types.view', 'schedules.view', 'pickups.view'])
                         <li><a href="javascript:void(0);" class="has-arrow " aria-expanded="false">
                                 <div class="menu-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <g opacity="0.5">
-                                            <path opacity="0.4" d="M2.00018 11.0785C2.05018 13.4165 2.19018 17.4155 2.21018
-                                                                17.8565C2.28118 18.7995 2.64218 19.7525 3.20418 20.4245C3.98618
-                                                                21.3675 4.94918 21.7885 6.29218 21.7885C8.14818 21.7985 10.1942
-                                                                21.7985 12.1812 21.7985C14.1762 21.7985 16.1122 21.7985 17.7472
-                                                                21.7885C19.0712 21.7885 20.0642 21.3565 20.8362 20.4245C21.3982
-                                                        19.7525 21.7592 18.7895 21.8102 17.8565C21.8302 17.4855 21.9302
-                                                                13.1445 21.9902 11.0785H2.00018Z" fill="white" />
-                                            <path d="M11.2454 15.3842V16.6782C11.2454 17.0922 11.5814 17.4282 11.9954
-                                                                17.4282C12.4094 17.4282 12.7454 17.0922 12.7454 16.6782V15.3842C12.7454
-                                                                14.9702 12.4094 14.6342 11.9954 14.6342C11.5814 14.6342 11.2454 14.9702
-                                                                11.2454 15.3842Z" fill="white" />
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.2113 14.5564C10.1113 14.9194 9.7623 15.1514 9.38431 15.1014C6.8333
-                                                                14.7454 4.39531 13.8404 2.33731 12.4814C2.12631 12.3434 2.00031 12.1074 2.00031
-                                                                11.8554V8.3894C2.00031 6.2894 3.71231 4.5814 5.81731 4.5814H7.78431C7.97231 3.1294
-                                                                9.20231 2.0004 10.7043 2.0004H13.2863C14.7873 2.0004 16.0183 3.1294 16.2063
-                                                                4.5814H18.1833C20.2823 4.5814 21.9903 6.2894 21.9903 8.3894V11.8554C21.9903
-                                                                12.1074 21.8633 12.3424 21.6543 12.4814C19.5923 13.8464 17.1443 14.7554
-                                                                14.5763 15.1104C14.5413 15.1154 14.5073 15.1174 14.4733 15.1174C14.1343
-                                                                15.1174 13.8313 14.8884 13.7463 14.5524C13.5443 13.7564 12.8213 13.1994
-                                                                11.9903 13.1994C11.1483 13.1994 10.4333 13.7444 10.2113 14.5564ZM13.2863
-                                                                3.5004H10.7043C10.0313 3.5004 9.46931 3.9604 9.30131 4.5814H14.6883C14.5203
-                                                                3.9604 13.9583 3.5004 13.2863 3.5004Z" fill="white" />
-                                        </g>
-                                    </svg>
+                                    <i class="fs-20 mx-2 fa-solid fa-trash">  </i>
                                 </div>
-                                <span class="nav-text">Waste Pickup Mgnt</span>
+                                <span class="nav-text"> Waste </span>
                             </a>
                             <ul aria-expanded="false">
                                 @can('waste-types.view')
-                                    <li><a href="{{ route('waste-types.index') }}">View Waste Types</a></li>
+                                    <li><a href="{{ route('waste-types.index') }}">Waste Types</a></li>
                                 @endcan
 
                                 @can('hazard-classes.view')
-                                    <li><a href="{{ route('hazard-classes.index') }}">View Hazard Class</a></li>
+                                    <li><a href="{{ route('hazard-classes.index') }}">Hazard Class</a></li>
                                 @endcan
 
                                 @can('handling-dispositions.view')
-                                    <li><a href="{{ route('handling-dispositions.index') }}">View Handling Dispositions</a>
+                                    <li><a href="{{ route('handling-dispositions.index') }}">Handling Dispositions</a>
                                     </li>
                                 @endcan
 
                                 @can('location-types.view')
-                                    <li><a href="{{ route('location-types.index') }}">View Location Types</a>
+                                    <li><a href="{{ route('location-types.index') }}"> Location Types</a>
                                     </li>
                                 @endcan
 
                                 @can('schedules.view')
-                                    <li><a href="{{ route('schedules.index') }}">View Schedules</a></li>
+                                    <li><a href="{{ route('schedules.index') }}"> Schedules</a></li>
                                 @endcan
 
                                 @can('pickups.view')
-                                    <li><a href="{{ route('pickups.index') }}">View Pickups</a></li>
+                                    <li><a href="{{ route('pickups.index') }}"> Pickups</a></li>
                                 @endcan
                             </ul>
                         </li>
@@ -376,33 +299,7 @@
                     @canany(['reports.view'])
                         <li><a href="javascript:void(0);" class="has-arrow " aria-expanded="false">
                                 <div class="menu-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <g opacity="0.5">
-                                            <path opacity="0.4" d="M2.00018 11.0785C2.05018 13.4165 2.19018 17.4155 2.21018
-                                                            17.8565C2.28118 18.7995 2.64218 19.7525 3.20418 20.4245C3.98618
-                                                            21.3675 4.94918 21.7885 6.29218 21.7885C8.14818 21.7985 10.1942
-                                                            21.7985 12.1812 21.7985C14.1762 21.7985 16.1122 21.7985 17.7472
-                                                            21.7885C19.0712 21.7885 20.0642 21.3565 20.8362 20.4245C21.3982
-                                                    19.7525 21.7592 18.7895 21.8102 17.8565C21.8302 17.4855 21.9302
-                                                            13.1445 21.9902 11.0785H2.00018Z" fill="white" />
-                                            <path d="M11.2454 15.3842V16.6782C11.2454 17.0922 11.5814 17.4282 11.9954
-                                                        17.4282C12.4094 17.4282 12.7454 17.0922 12.7454 16.6782V15.3842C12.7454
-                                                        14.9702 12.4094 14.6342 11.9954 14.6342C11.5814 14.6342 11.2454 14.9702
-                                                        11.2454 15.3842Z" fill="white" />
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.2113 14.5564C10.1113 14.9194 9.7623 15.1514 9.38431 15.1014C6.8333
-                                                    14.7454 4.39531 13.8404 2.33731 12.4814C2.12631 12.3434 2.00031 12.1074 2.00031
-                                                    11.8554V8.3894C2.00031 6.2894 3.71231 4.5814 5.81731 4.5814H7.78431C7.97231 3.1294
-                                                    9.20231 2.0004 10.7043 2.0004H13.2863C14.7873 2.0004 16.0183 3.1294 16.2063
-                                                    4.5814H18.1833C20.2823 4.5814 21.9903 6.2894 21.9903 8.3894V11.8554C21.9903
-                                                    12.1074 21.8633 12.3424 21.6543 12.4814C19.5923 13.8464 17.1443 14.7554
-                                                    14.5763 15.1104C14.5413 15.1154 14.5073 15.1174 14.4733 15.1174C14.1343
-                                                    15.1174 13.8313 14.8884 13.7463 14.5524C13.5443 13.7564 12.8213 13.1994
-                                                    11.9903 13.1994C11.1483 13.1994 10.4333 13.7444 10.2113 14.5564ZM13.2863
-                                                    3.5004H10.7043C10.0313 3.5004 9.46931 3.9604 9.30131 4.5814H14.6883C14.5203
-                                                    3.9604 13.9583 3.5004 13.2863 3.5004Z" fill="white" />
-                                        </g>
-                                    </svg>
+                                    <i class="fs-20 mx-2 fa-solid fa-file-invoice"></i>
                                 </div>
                                 <span class="nav-text">Reports</span>
                             </a>
@@ -424,47 +321,21 @@
                     @canany(['users.view', 'roles.view', 'permissions.view'])
                         <li><a href="javascript:void(0);" class="has-arrow " aria-expanded="false">
                                 <div class="menu-icon">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <g opacity="0.5">
-                                            <path opacity="0.4" d="M2.00018 11.0785C2.05018 13.4165 2.19018 17.4155 2.21018
-                                                        17.8565C2.28118 18.7995 2.64218 19.7525 3.20418 20.4245C3.98618
-                                                        21.3675 4.94918 21.7885 6.29218 21.7885C8.14818 21.7985 10.1942
-                                                        21.7985 12.1812 21.7985C14.1762 21.7985 16.1122 21.7985 17.7472
-                                                        21.7885C19.0712 21.7885 20.0642 21.3565 20.8362 20.4245C21.3982
-                                                        19.7525 21.7592 18.7895 21.8102 17.8565C21.8302 17.4855 21.9302
-                                                        13.1445 21.9902 11.0785H2.00018Z" fill="white" />
-                                            <path d="M11.2454 15.3842V16.6782C11.2454 17.0922 11.5814 17.4282 11.9954
-                                                    17.4282C12.4094 17.4282 12.7454 17.0922 12.7454 16.6782V15.3842C12.7454
-                                                    14.9702 12.4094 14.6342 11.9954 14.6342C11.5814 14.6342 11.2454 14.9702
-                                                    11.2454 15.3842Z" fill="white" />
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.2113 14.5564C10.1113 14.9194 9.7623 15.1514 9.38431 15.1014C6.8333
-                                                    14.7454 4.39531 13.8404 2.33731 12.4814C2.12631 12.3434 2.00031 12.1074 2.00031
-                                                    11.8554V8.3894C2.00031 6.2894 3.71231 4.5814 5.81731 4.5814H7.78431C7.97231 3.1294
-                                                    9.20231 2.0004 10.7043 2.0004H13.2863C14.7873 2.0004 16.0183 3.1294 16.2063
-                                                    4.5814H18.1833C20.2823 4.5814 21.9903 6.2894 21.9903 8.3894V11.8554C21.9903
-                                                    12.1074 21.8633 12.3424 21.6543 12.4814C19.5923 13.8464 17.1443 14.7554
-                                                    14.5763 15.1104C14.5413 15.1154 14.5073 15.1174 14.4733 15.1174C14.1343
-                                                    15.1174 13.8313 14.8884 13.7463 14.5524C13.5443 13.7564 12.8213 13.1994
-                                                    11.9903 13.1994C11.1483 13.1994 10.4333 13.7444 10.2113 14.5564ZM13.2863
-                                                    3.5004H10.7043C10.0313 3.5004 9.46931 3.9604 9.30131 4.5814H14.6883C14.5203
-                                                    3.9604 13.9583 3.5004 13.2863 3.5004Z" fill="white" />
-                                        </g>
-                                    </svg>
+                                    <i class="fs-20 mx-2 fa-solid fa-gears"></i>
                                 </div>
                                 <span class="nav-text">Settings</span>
                             </a>
                             <ul aria-expanded="false">
                                 @can('users.view')
-                                    <li><a href="{{ route('users.index') }}">View Users</a></li>
+                                    <li><a href="{{ route('users.index') }}"> Users</a></li>
                                 @endcan
 
                                 @can('roles.view')
-                                    <li><a href="{{ route('roles.index') }}">View Roles</a></li>
+                                    <li><a href="{{ route('roles.index') }}"> Roles</a></li>
                                 @endcan
 
                                 @can('permissions.view')
-                                    <li><a href="{{ route('permissions.index') }}">View Permissions</a></li>
+                                    <li><a href="{{ route('permissions.index') }}"> Permissions</a></li>
                                 @endcan
                             </ul>
                         </li>

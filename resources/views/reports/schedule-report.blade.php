@@ -69,7 +69,7 @@
                         <div class="card-body pt-0">
                             <div class="table-responsive">
                                 <div id="details">
-                                    <table id="example4" class="display table" style="width: 100%">
+                                    <table id="example4" class="display table table-striped" style="width: 100%">
                                         <thead>
                                             <tr>
                                                 <th>S/N</th>
@@ -93,7 +93,7 @@
                                 </div>
 
                                 <div style="display:none" id="summary">
-                                    <table id="example5" class="display table" style="width: 100%">
+                                    <table id="example5" class="display table table-striped" style="width: 100%">
                                         <thead>
                                             <tr>
                                                 <th>S/N</th>

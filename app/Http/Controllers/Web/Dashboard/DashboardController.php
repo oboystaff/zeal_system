@@ -18,6 +18,9 @@ class DashboardController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
+        $schedules = Schedule::orderBy('created_at', 'DESC')->whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
+                ->whereIn('status', ['Pending', 'Picked'])->get();
+
         $weeklyPickup = Pickup::orderBy('created_at', 'DESC')
             ->when(!empty($request->user()->site_id), function ($query) use ($request) {
                 $query->where('site_id', $request->user()->site_id);
@@ -228,7 +231,8 @@ class DashboardController extends Controller
         ];
 
         return view('dashboard.operational')->with([
-            'data' => $data
+            'data' => $data,
+            'schedules'=>$schedules
         ]);
     }
 

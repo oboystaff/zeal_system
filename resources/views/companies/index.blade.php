@@ -35,7 +35,7 @@
                     <div class="tab-pane fade show active" id="withoutBorder" role="tabpanel" aria-labelledby="home-tab-3">
                         <div class="card-body pt-0">
                             <div class="table-responsive">
-                                <table id="example4" class="display table" style="width: 100%">
+                                <table id="example4" class="display table table-striped table-striped" style="width: 100%">
                                     <thead>
                                         <tr>
                                             <th>S/N</th>

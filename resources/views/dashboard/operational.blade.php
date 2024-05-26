@@ -1,192 +1,106 @@
 @extends('layouts.base')
 
 @section('page-styles')
-    <style>
-        .label {
-            display: flex;
-            justify-content: center;
-        }
+<style>
+    .label {
+        display: flex;
+        justify-content: center;
+    }
 
-        .label label {
-            font-weight: bold;
-        }
-    </style>
+    .label label {
+        font-weight: bold;
+    }
+
+</style>
 @endsection
 
 @section('page-content')
-    <div class="row">
+<div class="row">
+    <div class="col-xl-12 ms-auto mt-xl-0 mt-4">
+        <div class="row mt-4 ms-auto">
+            <div class="row col-xl-9 ">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body ">
+                            <div class="icon-box text-muted float-end">
+                                <i class="fs-18 fa fa-users"></i>
+                            </div>
+                            <a href="{{ route('customers.index', ['display' => 'all']) }}">
+                                <span class="fw-normal text-orange  mt-n2"><span class="fs-46">{{ $data['registeredCustomer'] }}</span> <span class="fs-14 fw-lighter ms-1">Customers</span></span>
+                            </a>
+                            <a href="{{ route('customers.index', ['display' => 'active']) }}">
+                                <p class="mb-0 fs-12 fw-light text-green text-end"><span class="fs-16 fw-lighter ms-n2">{{ $data['activeCustomer'] }}</span> - active</p>
+                            </a>
+                            <a href="{{ route('customers.index', ['display' => 'inactive']) }}">
+                                <p class="fs-12 fw-light text-muted text-end"><span class="fs-16 fw-lighter ms-n2">{{ $data['inActiveCustomer'] }}</span> - inactive</p>
+                            </a>
 
-        <div class="col-xl-2 col-xxl-4 col-sm-6">
-            <div class="card crm-cart bg-default border-0">
-                <div class="card-header border-0 pb-0">
-                    <span class="text-success fs-16">Registered Customers<i class="fa-solid fa-chevron-up ms-1"></i></span>
-                </div>
-                <div class="card-body">
-                    <div class="crm-cart-data">
-                        <p class="text-success">{{ $data['registeredCustomer'] }}</p>
-                        <span class="d-block mb-3 text-success">Total Registered Customers</span>
-                        <a href="{{ route('customers.index', ['display' => 'all']) }}"
-                            class="badge bg-primary text-white border-0">View</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <div class="col-xl-2 col-xxl-4 col-sm-4">
-            <div class="card crm-cart bg-default border-0">
-                <div class="card-header border-0 pb-0">
-                    <span class="text-success fs-16">Registered Customers<i class="fa-solid fa-chevron-up ms-1"></i></span>
-                </div>
-                <div class="card-body">
-                    <div class="crm-cart-data">
-                        <p class="text-success">{{ $data['activeCustomer'] }}</p>
-                        <span class="d-block mb-3 text-success">Total Active Customers</span>
-                        <a href="{{ route('customers.index', ['display' => 'active']) }}"
-                            class="badge bg-purple text-white border-0">View</a>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body ">
+                            <div class="icon-box text-muted float-end">
+                                <i class="fs-18 fa fa-shopping-cart"></i>
+                            </div>
+                            <a href="{{ route('dashboard.summary', ['display' => 'weekly']) }}">
+                                <span class="fw-normal text-green  mt-n2"><span class="fs-46">{{ $data['weeklyPickup'] }}</span> <span class="fs-14 fw-lighter ms-1">this week PickUps</span>
+                                </span>
+                            </a>
+                            <a href="{{ route('dashboard.summary', ['display' => 'monthly']) }}">
+                                <p class="mb-0 fs-12 fw-light text-black text-end"><span class="fs-16 fw-semibold ms-n2">{{ $data['monthlyPickup'] }}</span> - month pickups</p>
+                            </a>
+                            <a href="{{ route('dashboard.summary', ['display' => 'yearly']) }}">
+                                <p class="fs-12 fw-light text-black text-end"><span class="fs-16 fw-semibold ms-n2">{{ $data['yearlyPickup'] }} </span> - year pickups</p>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <div class="col-xl-2 col-xxl-4 col-sm-4">
-            <div class="card crm-cart bg-default border-0">
-                <div class="card-header border-0 pb-0">
-                    <span class="text-success fs-16">Registered Customers<i class="fa-solid fa-chevron-up ms-1"></i></span>
-                </div>
-                <div class="card-body">
-                    <div class="crm-cart-data">
-                        <p class="text-success">{{ $data['inActiveCustomer'] }}</p>
-                        <span class="d-block mb-3 text-success">Total Inactive Customers</span>
-                        <a href="{{ route('customers.index', ['display' => 'inactive']) }}"
-                            class="badge bg-danger text-white border-0">View</a>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body ">
+                            <div class="icon-box text-muted float-end">
+                                <i class="fs-18 fa fa-clock"></i>
+                            </div>
+                            <a href="{{ route('schedules.index', ['display' => 'weekly']) }}">
+                                <span class="fw-normal text-red  mt-n2"><span class="fs-46">{{ $data['weeklyPendingPickup'] }}</span> <span class="fs-14 fw-lighter ms-1">pending this week</span>
+                                </span>
+                            </a>
+                            <a href="{{ route('schedules.index', ['display' => 'monthly']) }}">
+                                <p class="mb-0 fs-12 fw-light text-black text-end"><span class="fs-16 fw-semibold ms-n2">{{ $data['monthlyPendingPickup'] }}</span> - month pending</p>
+                            </a>
+                            <a href="{{ route('schedules.index', ['display' => 'yearly']) }}">
+                                <p class="fs-12 fw-light text-black text-end"><span class="fs-16 fw-semibold ms-n2">{{ $data['yearlyPendingPickup'] }} </span> - year pending</p>
+                            </a>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </div>
+               </div>
 
-
-        <div class="col-xl-2 col-xxl-4 col-sm-6">
-            <div class="card crm-cart bg-default border-0">
-                <div class="card-header border-0 pb-0">
-                    <span class="text-success fs-16">Pickups<i class="fa-solid fa-chevron-up ms-1"></i></span>
-                </div>
-                <div class="card-body">
-                    <div class="crm-cart-data">
-                        <p class="text-success">{{ $data['weeklyPickup'] }}</p>
-                        <span class="d-block mb-3 text-success">Total Pickup Count This Week</span>
-                        <a href="{{ route('dashboard.summary', ['display' => 'weekly']) }}"
-                            class="badge bg-primary text-white border-0">View</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-2 col-xxl-4 col-sm-4">
-            <div class="card crm-cart bg-default border-0">
-                <div class="card-header border-0 pb-0">
-                    <span class="text-success fs-16">Pickups<i class="fa-solid fa-chevron-up ms-1"></i></span>
-                </div>
-                <div class="card-body">
-                    <div class="crm-cart-data">
-                        <p class="text-success">{{ $data['monthlyPickup'] }}</p>
-                        <span class="d-block mb-3 text-success">Total Pickup Count This Month</span>
-                        <a href="{{ route('dashboard.summary', ['display' => 'monthly']) }}"
-                            class="badge bg-purple text-white border-0">View</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-2 col-xxl-4 col-sm-4">
-            <div class="card crm-cart bg-default border-0">
-                <div class="card-header border-0 pb-0">
-                    <span class="text-success fs-16">Pickups<i class="fa-solid fa-chevron-up ms-1"></i></span>
-                </div>
-                <div class="card-body">
-                    <div class="crm-cart-data">
-                        <p class="text-success">{{ $data['yearlyPickup'] }}</p>
-                        <span class="d-block mb-3 text-success">Total Pickup Count This Year</span>
-                        <a href="{{ route('dashboard.summary', ['display' => 'yearly']) }}"
-                            class="badge bg-danger text-white border-0">View</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-        <div class="col-xl-2 col-xxl-4 col-sm-6">
-            <div class="card crm-cart bg-default border-0">
-                <div class="card-header border-0 pb-0">
-                    <span class="text-success fs-16">Pending Pickups<i class="fa-solid fa-chevron-up ms-1"></i></span>
-                </div>
-                <div class="card-body">
-                    <div class="crm-cart-data">
-                        <p class="text-success">{{ $data['weeklyPendingPickup'] }}</p>
-                        <span class="d-block mb-3 text-success">Total Pending Pickup Count This Week</span>
-                        <a href="{{ route('schedules.index', ['display' => 'weekly']) }}"
-                            class="badge bg-primary text-white border-0">View</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-2 col-xxl-4 col-sm-4">
-            <div class="card crm-cart bg-default border-0">
-                <div class="card-header border-0 pb-0">
-                    <span class="text-success fs-16">Pending Pickups<i class="fa-solid fa-chevron-up ms-1"></i></span>
-                </div>
-                <div class="card-body">
-                    <div class="crm-cart-data">
-                        <p class="text-success">{{ $data['monthlyPendingPickup'] }}</p>
-                        <span class="d-block mb-3 text-success">Total Pending Pickup Count This Month</span>
-                        <a href="{{ route('schedules.index', ['display' => 'monthly']) }}"
-                            class="badge bg-purple text-white border-0">View</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-2 col-xxl-4 col-sm-4">
-            <div class="card crm-cart bg-default border-0">
-                <div class="card-header border-0 pb-0">
-                    <span class="text-success fs-16">Pending Pickups<i class="fa-solid fa-chevron-up ms-1"></i></span>
-                </div>
-                <div class="card-body">
-                    <div class="crm-cart-data">
-                        <p class="text-success">{{ $data['yearlyPendingPickup'] }}</p>
-                        <span class="d-block mb-3 text-success">Total Pending Pickup Count This Year</span>
-                        <a href="{{ route('schedules.index', ['display' => 'yearly']) }}"
-                            class="badge bg-danger text-white border-0">View</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+         <div class=" ">
         <div class="col-xl-12">
             <div class="card dz-card" id="nav-pills-tabs">
                 <div class="card-header flex-wrap border-0">
                     <h4 class="card-title">Pickup Trends</h4>
-                </div>
-                <div class="tab-content" id="myTabContent4">
-                    <div class="tab-pane fade show active" id="NavPillsTabs" role="tabpanel"
-                        aria-labelledby="home-tab4">
-                        <div class="card-body pt-0">
-                            <ul class="nav nav-pills justify-content-end mb-4">
+
+                            <ul class="nav nav-pills justify-content-end mt-n3">
                                 <li class=" nav-item">
-                                    <a href="#navpills2-1" class="nav-link active" data-bs-toggle="tab"
-                                        aria-expanded="false">Daily</a>
+                                    <a href="#navpills2-1" class="nav-link active" data-bs-toggle="tab" aria-expanded="false">Daily</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="#navpills2-2" class="nav-link" data-bs-toggle="tab"
-                                        aria-expanded="false">Monthly</a>
+                                    <a href="#navpills2-2" class="nav-link" data-bs-toggle="tab" aria-expanded="false">Monthly</a>
                                 </li>
                             </ul>
+                </div>
+                <div class="tab-content" id="myTabContent4">
+                    <div class="tab-pane fade show active" id="NavPillsTabs" role="tabpanel" aria-labelledby="home-tab4">
+                        <div class="card-body pt-0">
                             <div class="tab-content">
                                 <div id="navpills2-1" class="tab-pane active">
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <div style="width: 100%; margin: auto;">
-                                                <canvas id="dailyPickupChart"></canvas>
+                                            <div style="width: 100%; ">
+                                                <canvas id="dailyPickupChart" height="78"></canvas>
                                             </div>
                                         </div>
                                     </div>
@@ -194,8 +108,8 @@
                                 <div id="navpills2-2" class="tab-pane">
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <div style="width: 100%; margin: auto;">
-                                                <canvas id="monthlyPickupChart"></canvas>
+                                            <div style="width: 100%; ">
+                                                <canvas id="monthlyPickupChart" height="78"></canvas>
                                             </div>
                                         </div>
                                     </div>
@@ -207,60 +121,96 @@
             </div>
         </div>
 
+
+                </div>
+            </div>
+
+            <div class="card col-xl-3 ms-2 bg-gradient-info">
+                <div class=" mt-md-0 mt-4 ">
+                        <div class="card-body text-center ">
+                            <h4 class="text-primary"><span>Schedule this Week</span> <i class="fs-18 fa fa-bell"></i></h4>
+                        </div>
+                        <div class="table-responsive " style="height: 480px; overflow-y: auto;">
+                            <table class="table  ">
+                                <thead class="bg-gradient-info sticky-top">
+                                    <tr class="text-info ">
+                                        <th class="">
+                                            Customer
+                                        </th>
+                                        <th class="text-right">
+                                            Date
+                                        </th>
+                                        <th class="text-right">
+                                             Status
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                        @foreach ($schedules as $schedule )
+                                            <tr>
+                                                <td>{{ $schedule->customer->name}}</td>
+                                                <td>{{ $schedule->schedule_date}}</td>
+                                                <td>{{ $schedule->status}}</td>
+                                            </tr>
+                                        @endforeach
+                                </tbody>
+                            </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="col-xl-12">
             <div class="card dz-card" id="nav-pills-tabs">
                 <div class="card-header flex-wrap border-0">
-                    <h4 class="card-title">Waste Composition</h4>
-                </div>
-                <div class="tab-content" id="myTabContent4">
-                    <div class="tab-pane fade show active" id="NavPillsTabs" role="tabpanel"
-                        aria-labelledby="home-tab4">
-                        <div class="card-body pt-0">
-                            <ul class="nav nav-pills justify-content-end mb-4">
+                    <h4 class="text-Primary">Waste Composition</h4>
+
+                            <ul class="nav nav-pills justify-content-end mb-4 float-end">
                                 <li class=" nav-item">
-                                    <a href="#navpills22-1" class="nav-link active" data-bs-toggle="tab"
-                                        aria-expanded="false">Daily</a>
+                                    <a href="#navpills22-1" class="nav-link active" data-bs-toggle="tab" aria-expanded="false">Daily</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="#navpills22-2" class="nav-link" data-bs-toggle="tab"
-                                        aria-expanded="false">Monthly</a>
+                                    <a href="#navpills22-2" class="nav-link" data-bs-toggle="tab" aria-expanded="false">Monthly</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="#navpills22-3" class="nav-link" data-bs-toggle="tab"
-                                        aria-expanded="false">Yearly</a>
+                                    <a href="#navpills22-3" class="nav-link" data-bs-toggle="tab" aria-expanded="false">Yearly</a>
                                 </li>
                             </ul>
+                </div>
+                <div class="tab-content" id="myTabContent4">
+                    <div class="tab-pane fade show active" id="NavPillsTabs" role="tabpanel" aria-labelledby="home-tab4">
+                        <div class="card-body pt-0 mt-n4">
                             <div class="tab-content">
                                 <div id="navpills22-1" class="tab-pane active">
                                     <div class="row">
                                         <div class="mb-4 col-md-6">
-                                            <canvas id="dailyPieChartKg" width="400" height="400"></canvas>
+                                            <canvas id="dailyPieChartKg" width="300" height="300"></canvas>
                                         </div>
 
                                         <div class="mb-4 col-md-6">
-                                            <canvas id="dailyPieChartM3" width="400" height="400"></canvas>
+                                            <canvas id="dailyPieChartM3" width="300" height="300"></canvas>
                                         </div>
                                     </div>
                                 </div>
                                 <div id="navpills22-2" class="tab-pane">
                                     <div class="row">
                                         <div class="mb-4 col-md-6">
-                                            <canvas id="monthlyPieChartKg" width="400" height="400"></canvas>
+                                            <canvas id="monthlyPieChartKg" width="300" height="300"></canvas>
                                         </div>
 
                                         <div class="mb-4 col-md-6">
-                                            <canvas id="monthlyPieChartM3" width="400" height="400"></canvas>
+                                            <canvas id="monthlyPieChartM3" width="300" height="300"></canvas>
                                         </div>
                                     </div>
                                 </div>
                                 <div id="navpills22-3" class="tab-pane">
                                     <div class="row">
                                         <div class="mb-4 col-md-6">
-                                            <canvas id="yearlyPieChartKg" width="400" height="400"></canvas>
+                                            <canvas id="yearlyPieChartKg" width="300" height="300"></canvas>
                                         </div>
 
                                         <div class="mb-4 col-md-6">
-                                            <canvas id="yearlyPieChartM3" width="400" height="400"></canvas>
+                                            <canvas id="yearlyPieChartM3" width="300" height="300"></canvas>
                                         </div>
                                     </div>
                                 </div>
@@ -272,14 +222,14 @@
         </div>
 
     </div>
-@endsection
+    @endsection
 
-@section('page-scripts')
+    @section('page-scripts')
     <script src="{{ asset('assets/js/dashboard/dashboard.js') }}"></script>
     <script src="{{ asset('assets/js/dashboard/crm.js') }}"></script>
 
     <script>
-        $(document).ready(function() {
+   $(document).ready(function() {
 
             const dailyChartDataKg = {
                 labels: @json($data['wasteReceivedKg']->pluck('waste_type')),
@@ -486,4 +436,4 @@
 
         });
     </script>
-@endsection
+    @endsection

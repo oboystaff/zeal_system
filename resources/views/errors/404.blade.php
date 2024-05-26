@@ -8,13 +8,13 @@
     <meta name="author" content="">
     <meta name="robots" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Carbon Credit System">
-    <meta property="og:title" content="Carbon Credit System">
-    <meta property="og:description" content="Carbon Credit System">
+    <meta name="description" content="Zoil Services">
+    <meta property="og:title" content="Zoil Services">
+    <meta property="og:description" content="Zoil Services">
     <meta name="format-detection" content="telephone=no">
 
     <!-- PAGE TITLE HERE -->
-    <title>Carbon Credit System</title>
+    <title>Zoil Services</title>
 
     <!-- FAVICONS ICON -->
     <link rel="shortcut icon" type="image/png" href="images/favicon.png">
