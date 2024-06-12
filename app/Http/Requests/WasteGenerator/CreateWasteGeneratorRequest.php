@@ -26,8 +26,8 @@ class CreateWasteGeneratorRequest extends FormRequest
             'waste_type_id' => ['required', 'array'],
             'waste_type_id.*' => ['required', 'string', 'exists:waste_types,id'],
 
-            'container_number' => ['required', 'array'],
-            'container_number.*' => ['required', 'string'],
+            'container_number' => ['nullable', 'array'],
+            'container_number.*' => ['nullable', 'string'],
 
             'epa_waste_code' => ['required', 'array'],
             'epa_waste_code.*' => ['required', 'string', 'exists:waste_types,epa_waste_code'],
@@ -44,8 +44,8 @@ class CreateWasteGeneratorRequest extends FormRequest
             'waste_received_pcs' => ['nullable', 'array'],
             'waste_received_pcs.*' => ['nullable', 'numeric'],
 
-            'op_container_number' => ['required', 'array'],
-            'op_container_number.*' => ['required', 'string'],
+            'op_container_number' => ['nullable', 'array'],
+            'op_container_number.*' => ['nullable', 'string'],
 
             'op_waste_received' => ['required', 'array'],
             'op_waste_received.*' => ['required', 'numeric'],

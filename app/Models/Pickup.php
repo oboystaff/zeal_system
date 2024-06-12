@@ -38,7 +38,13 @@ class Pickup extends Model
     public function customWasteGenerator()
     {
         return $this->wasteGenerator()
-            ->select('pickup_id', 'waste_received_unit', \DB::raw('SUM(waste_received) as total_waste'))
+            ->select(
+                'pickup_id',
+                'waste_received_unit',
+                'handling_dispositions.name as disposition',
+                \DB::raw('SUM(waste_received) as total_waste')
+            )
+            ->leftJoin('handling_dispositions', 'waste_generators.handling_disposition_id', 'handling_dispositions.id')
             ->groupBy('pickup_id', 'waste_received_unit')
             ->get();
     }

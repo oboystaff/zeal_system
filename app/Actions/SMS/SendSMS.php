@@ -2,13 +2,17 @@
 
 namespace App\Actions\SMS;
 
+use Illuminate\Support\Facades\Log;
+
 class SendSMS
 {
 
     public static function sendSMS($phone, $msg)
     {
         try {
-            $url = 'https://apps.mnotify.net/smsapi?key=HdtmmlE3XEu1XUJocrtfLWMi5&to=' . $phone . '&msg=' . $msg . '&sender_id=MediWaste';
+            $encodedMsg = urlencode($msg);
+
+            $url = 'https://apps.mnotify.net/smsapi?key=HdtmmlE3XEu1XUJocrtfLWMi5&to=' . $phone . '&msg=' . $encodedMsg . '&sender_id=MediWaste';
 
             return self::fireSMS($url);
         } catch (\Exception $ex) {

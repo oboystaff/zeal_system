@@ -80,8 +80,11 @@
                                                             class="btn btn-primary shadow btn-xs sharp me-1"><i
                                                                 class="fa fa-eye"></i></a>
                                                         <a href="{{ route('customers.edit', $customer) }}" title="Edit"
-                                                            class="btn btn-warning shadow btn-xs sharp"><i
+                                                            class="btn btn-warning shadow btn-xs sharp me-1"><i
                                                                 class="fa fa-pencil"></i></a>
+                                                        <a href="{{ route('customers.statement', $customer) }}"
+                                                            title="Statement" class="btn btn-success shadow btn-xs sharp"><i
+                                                                class="fa-solid fa-book"></i></a>
                                                     </div>
                                                 </td>
                                             </tr>

@@ -104,10 +104,8 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2"><b>Name of Company</b></td>
-                            <td colspan="4">{{ $pickup->customer->name ?? '' }}</td>
-                            <td colspan="2"><b>Site Location</b></td>
-                            <td colspan="4">{{ $pickup->schedule->site->name ?? '' }}</td>
+                            <td colspan="6"><b>Name of Company:</b> {{ $pickup->customer->name ?? '' }}</td>
+                            <td colspan="6"><b>Site Location:</b> {{ $pickup->schedule->site->name ?? '' }}</td>
                         </tr>
                         <tr>
                             <td colspan="7"></td>
@@ -151,7 +149,7 @@
                         </tr>
                         <tr>
                             <td colspan="6"><b>Name of Company Rep.:</b>
-                                {{ $pickup->companyRep->rep->name ?? '' }}</td>
+                                {{ $pickup->companyRep->name ?? '' }}</td>
 
                             @if (isset($pickup->companyRep->signature))
                                 <td colspan="6"><b>Signature:</b>
@@ -167,7 +165,7 @@
                         </tr>
                         <tr>
                             <td colspan="6"><b>Telephone:</b>
-                                {{ $pickup->companyRep->rep->phone ?? '' }}
+                                {{ $pickup->companyRep->phone ?? '' }}
                             </td>
                             <td colspan="6"><b>Date:</b> {{ $pickup->companyRep->created_at ?? '' }}
                             </td>

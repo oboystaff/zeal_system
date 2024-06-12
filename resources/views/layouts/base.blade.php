@@ -23,9 +23,9 @@
     <link href="{{ asset('assets/vendor/swiper/css/swiper-bundle.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/14.6.4/nouislider.min.css">
     <link href="{{ asset('assets/vendor/datatables/css/jquery.dataTables.min.css') }}" rel="stylesheet">
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
     <link href="https://cdn.datatables.net/buttons/1.6.4/css/buttons.dataTables.min.css" rel="stylesheet">
     <link href="{{ asset('assets/vendor/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css') }}"
         rel="stylesheet">
@@ -189,12 +189,12 @@
                                         xmlns="http://www.w3.org/2000/svg">
                                         <path
                                             d="M9.13478 20.7733V17.7156C9.13478 16.9351 9.77217 16.3023 10.5584 16.3023H13.4326C13.8102 16.3023 14.1723 16.4512 14.4393 16.7163C14.7063 16.9813
-                                                                            14.8563 17.3408 14.8563 17.7156V20.7733C14.8539 21.0978 14.9821 21.4099 15.2124
-                                                                            21.6402C15.4427 21.8705 15.756 22 16.0829 22H18.0438C18.9596 22.0024 19.8388 21.6428
-                                                                            20.4872 21.0008C21.1356 20.3588 21.5 19.487 21.5 18.5778V9.86686C21.5 9.13246 21.1721
-                                                                            8.43584 20.6046 7.96467L13.934 2.67587C12.7737 1.74856 11.1111 1.7785 9.98539 2.74698L3.46701
-                                                                            7.96467C2.87274 8.42195 2.51755 9.12064 2.5 9.86686V18.5689C2.5 20.4639 4.04738 22 5.95617
-                                                                            22H7.87229C8.55123 22 9.103 21.4562 9.10792 20.7822L9.13478 20.7733Z"
+                                                                                14.8563 17.3408 14.8563 17.7156V20.7733C14.8539 21.0978 14.9821 21.4099 15.2124
+                                                                                21.6402C15.4427 21.8705 15.756 22 16.0829 22H18.0438C18.9596 22.0024 19.8388 21.6428
+                                                                                20.4872 21.0008C21.1356 20.3588 21.5 19.487 21.5 18.5778V9.86686C21.5 9.13246 21.1721
+                                                                                8.43584 20.6046 7.96467L13.934 2.67587C12.7737 1.74856 11.1111 1.7785 9.98539 2.74698L3.46701
+                                                                                7.96467C2.87274 8.42195 2.51755 9.12064 2.5 9.86686V18.5689C2.5 20.4639 4.04738 22 5.95617
+                                                                                22H7.87229C8.55123 22 9.103 21.4562 9.10792 20.7822L9.13478 20.7733Z"
                                             fill="#90959F" />
                                     </svg>
                                 </div>
@@ -211,7 +211,7 @@
                     @canany(['companies.view', 'sites.view', 'customers.view'])
                         <li><a href="javascript:void(0);" class="has-arrow " aria-expanded="false">
                                 <div class="menu-icon">
-                                  <i class="fs-20 fa-solid fa-sitemap">  </i>
+                                    <i class="fs-20 fa-solid fa-sitemap"> </i>
                                 </div>
                                 <span class="nav-text mx-2">Clientele</span>
                             </a>
@@ -235,7 +235,7 @@
                     @canany(['drivers.view', 'vehicles.view', 'transporters.view'])
                         <li><a href="javascript:void(0);" class="has-arrow " aria-expanded="false">
                                 <div class="menu-icon">
-                                     <i class="fs-20 mx-2 fa-solid fa-users">  </i>
+                                    <i class="fs-20 mx-2 fa-solid fa-users"> </i>
                                 </div>
                                 <span class="nav-text">Personnel</span>
                             </a>
@@ -261,7 +261,7 @@
                         'location-types.view', 'schedules.view', 'pickups.view'])
                         <li><a href="javascript:void(0);" class="has-arrow " aria-expanded="false">
                                 <div class="menu-icon">
-                                    <i class="fs-20 mx-2 fa-solid fa-trash">  </i>
+                                    <i class="fs-20 mx-2 fa-solid fa-trash"> </i>
                                 </div>
                                 <span class="nav-text"> Waste </span>
                             </a>
@@ -311,8 +311,8 @@
                                     <li><a href="{{ route('transporter-reports.index') }}">Transporter Report</a></li>
                                     <li><a href="{{ route('schedule-reports.index') }}">Schedule Report</a></li>
                                     <li><a href="{{ route('pickup-reports.index') }}">Pickup Report</a></li>
-                                    {{-- <li><a href="{{ route('compost-reports.index') }}">Compost</a></li>
-                                    <li><a href="{{ route('reject-reports.index') }}">Rejects</a></li> --}}
+                                    <li><a href="{{ route('waste-management-reports.index') }}">Waste Management</a></li>
+                                    {{-- <li><a href="{{ route('reject-reports.index') }}">Rejects</a></li> --}}
                                 @endcan
                             </ul>
                         </li>

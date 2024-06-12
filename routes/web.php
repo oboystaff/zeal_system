@@ -55,6 +55,7 @@ Route::group(['prefix' => 'customer', 'middleware' => 'auth:sanctum'], function 
     Route::get('/create', [Customer\CustomerController::class, 'create'])->name('customers.create');
     Route::get('/show/{customer}', [Customer\CustomerController::class, 'show'])->name('customers.show');
     Route::get('/edit/{customer}', [Customer\CustomerController::class, 'edit'])->name('customers.edit');
+    Route::get('/statement/{customer}', [Customer\CustomerController::class, 'statement'])->name('customers.statement');
     Route::post('/create', [Customer\CustomerController::class, 'store'])->name('customers.store');
     Route::post('/update/{customer}', [Customer\CustomerController::class, 'update'])->name('customers.update');
 });
@@ -167,12 +168,14 @@ Route::group(['prefix' => 'report', 'middleware' => 'auth:sanctum'], function ()
     Route::get('/transporter-report', [Report\TransporterReportController::class, 'index'])->name('transporter-reports.index');
     Route::get('/schedule-report', [Report\ScheduleReportController::class, 'index'])->name('schedule-reports.index');
     Route::get('/pickup-report', [Report\PickupReportController::class, 'index'])->name('pickup-reports.index');
+    Route::get('/waste-management-report', [Report\WasteManagementReportController::class, 'index'])->name('waste-management-reports.index');
     Route::post('/customer-graph', [Report\CustomerReportController::class, 'graph'])->name('customer-reports.graph');
     Route::post('/vehicle-graph', [Report\VehicleReportController::class, 'graph'])->name('vehicle-reports.graph');
     Route::post('/driver-graph', [Report\DriverReportController::class, 'graph'])->name('driver-reports.graph');
     Route::post('/transporter-graph', [Report\TransporterReportController::class, 'graph'])->name('transporter-reports.graph');
     Route::post('/schedule-graph', [Report\ScheduleReportController::class, 'graph'])->name('schedule-reports.graph');
     Route::post('/pickup-graph', [Report\PickupReportController::class, 'graph'])->name('pickup-reports.graph');
+    Route::post('/waste-management-graph', [Report\WasteManagementReportController::class, 'graph'])->name('waste-management-reports.graph');
 });
 
 Route::group(['prefix' => 'role', 'middleware' => 'auth:sanctum'], function () {

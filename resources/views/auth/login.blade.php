@@ -27,7 +27,8 @@
         <div class="col-12">
 
             <!-- Navbar -->
-            <nav class="navbar navbar-expand-lg  border-radius-lg top-0 z-index-3 shadow position-absolute mt-4 py-2 start-0 end-0 mx-4">
+            <nav
+                class="navbar navbar-expand-lg  border-radius-lg top-0 z-index-3 shadow position-absolute mt-4 py-2 start-0 end-0 mx-4">
                 <div class="container ps-2 pe-0">
                     <a class="navbar-brand m-0 d-flex align-items-center text-wrap" href="https://www.nerasolgh.com">
                         <img src="{{ asset('assets/images/logo.png') }}" class="navbar-brand-img h-100" alt="Nerasol">
@@ -38,45 +39,53 @@
             </nav>
             <!-- End Navbar -->
 
-        <div class="container h-100">
-            <div class="row justify-content-center h-100 align-items-center">
-                <div class="col-md-4">
-                    <div class="authincation-content">
-                        <div class="row no-gutters">
-                            <div class="col-xl-12">
-                                <div class="auth-form">
-                                    <div class="text-center mb-2">
-                        <img src="{{ asset('assets/images/zoil.png') }}" class="h-100" alt="ZOIL ">
-                                        {{-- <h2 class="text-blue">Welcome !</h2> --}}
+            <div class="container h-100">
+                <div class="row justify-content-center h-100 align-items-center">
+                    <div class="col-md-4">
+                        <div class="authincation-content">
+                            <div class="row no-gutters">
+                                <div class="col-xl-12">
+                                    <div class="auth-form">
+                                        <div class="text-center mb-2">
+                                            <img src="{{ asset('assets/images/zoil.png') }}" class="h-100"
+                                                alt="ZOIL ">
+                                            {{-- <h2 class="text-blue">Welcome !</h2> --}}
+                                        </div>
+                                        <h6 class="text-center fs-14 fw-lighter text-blue mb-4 ">Please sign in with
+                                            your credentials</h6>
+                                        <form method="POST" action="{{ route('auth.login') }}">
+                                            @csrf
+
+                                            <div class="mb-2">
+                                                <label class="mb-1 fs-12  fw-lighter">Phone Number</label>
+                                                <input type="text" name="username"
+                                                    class="form-control @error('username') is-invalid @enderror"
+                                                    placeholder="Phone Number">
+
+                                                @error('username')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        {{ $message }}
+                                                    </span>
+                                                @enderror
+                                            </div>
+                                            <div class="mb-4">
+                                                <label class="mb-1 fs-12 fw-lighter">Password</label>
+                                                <input type="password" name="password"
+                                                    class="form-control @error('password') is-invalid @enderror"
+                                                    placeholder="Password">
+
+                                                @error('password')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        {{ $message }}
+                                                    </span>
+                                                @enderror
+                                            </div>
+                                            <div class="text-center   mt-4">
+                                                <button type="submit" class="btn btn-primary fw-light btn-block">Sign
+                                                    In</button>
+                                            </div>
+                                        </form>
                                     </div>
-                                    <h6 class="text-center fs-14 fw-lighter text-blue mb-4 ">please sign in with your credentials</h6>
-                                    <form method="POST" action="{{ route('auth.login') }}">
-                                        @csrf
-
-                                        <div class="mb-2">
-                                            <label class="mb-1 fs-12  fw-lighter">Phone Number</label>
-                                            <input type="text" name="username" class="form-control @error('username') is-invalid @enderror" placeholder="enter your phone number here">
-
-                                            @error('username')
-                                            <span class="invalid-feedback" role="alert">
-                                                {{ $message }}
-                                            </span>
-                                            @enderror
-                                        </div>
-                                        <div class="mb-4">
-                                            <label class="mb-1 fs-12 fw-lighter">Password</label>
-                                            <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="enter your password here">
-
-                                            @error('password')
-                                            <span class="invalid-feedback" role="alert">
-                                                {{ $message }}
-                                            </span>
-                                            @enderror
-                                        </div>
-                                        <div class="text-center   mt-4">
-                                            <button type="submit" class="btn btn-primary fw-light btn-block">Sign In</button>
-                                        </div>
-                                    </form>
                                 </div>
                             </div>
                         </div>
@@ -84,7 +93,6 @@
                 </div>
             </div>
         </div>
-    </div>
     </div>
 
     <!--**********************************

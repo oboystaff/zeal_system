@@ -90,10 +90,10 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="2"><b>Name of Company</b></td>
-                                            <td colspan="4">{{ $pickup->customer->name ?? '' }}</td>
-                                            <td colspan="2"><b>Site Location</b></td>
-                                            <td colspan="4">{{ $pickup->schedule->site->name ?? '' }}</td>
+                                            <td colspan="6"><b>Name of Company:</b> {{ $pickup->customer->name ?? '' }}
+                                            </td>
+                                            <td colspan="6"><b>Site Location:</b>
+                                                {{ $pickup->schedule->site->name ?? '' }}</td>
                                         </tr>
                                         <tr>
                                             <td colspan="7"></td>
@@ -118,13 +118,13 @@
                                         @foreach ($pickup->wasteGenerator as $index => $pw)
                                             <tr>
                                                 <td>{{ $index + 1 . '. ' . $pw->wasteType->name ?? '' }}</td>
-                                                <td>{{ $pw->container_number ?? '' }}</td>
+                                                <td>{{ $pw->container_number ?? 'N/A' }}</td>
                                                 <td>{{ $pw->wasteType->epa_waste_code ?? '' }}</td>
                                                 <td>{{ $pw->hazardClass->name ?? '' }}</td>
                                                 <td>{{ $pw->waste_received ?? '' }}</td>
                                                 <td>{{ $pw->waste_received_unit ?? '' }}</td>
                                                 <td>{{ $pw->waste_received_pcs ?? '' }}</td>
-                                                <td>{{ $pw->op_container_number ?? '' }}</td>
+                                                <td>{{ $pw->op_container_number ?? 'N/A' }}</td>
                                                 <td>{{ $pw->op_waste_received ?? '' }}</td>
                                                 <td>{{ $pw->op_waste_received_unit ?? '' }}</td>
                                                 <td>{{ $pw->op_waste_received_pcs ?? '' }}</td>
@@ -137,7 +137,7 @@
                                         </tr>
                                         <tr>
                                             <td colspan="6"><b>Name of Company Rep.:</b>
-                                                {{ $pickup->companyRep->rep->name ?? '' }}</td>
+                                                {{ $pickup->companyRep->name ?? '' }}</td>
 
                                             @if (isset($pickup->companyRep->signature))
                                                 <td colspan="6"><b>Signature:</b> <img
@@ -150,7 +150,7 @@
                                         </tr>
                                         <tr>
                                             <td colspan="6"><b>Telephone:</b>
-                                                {{ $pickup->companyRep->rep->phone ?? '' }}
+                                                {{ $pickup->companyRep->phone ?? '' }}
                                             </td>
                                             <td colspan="6"><b>Date:</b> {{ $pickup->companyRep->created_at ?? '' }}
                                             </td>
@@ -311,8 +311,15 @@
 
 
                                 <div class="mb-4 col-md-12">
-                                    <a href="{{ route('pickups.print-manifest', $pickup) }}" class="btn btn-primary"
-                                        style="width:200px;margin-top:50px;">Download</a>
+
+                                    @if (
+                                        $pickup->companyRep->signature != null &&
+                                            $pickup->wasteTransporter->signature != null &&
+                                            $pickup->wasteReceiver->signature != null &&
+                                            $pickup->wasteDisposalTreatment->signature != null)
+                                        <a href="{{ route('pickups.print-manifest', $pickup) }}" class="btn btn-primary"
+                                            style="width:200px;margin-top:50px;">Download</a>
+                                    @endif
                                 </div>
                             </div>
                         </form>
@@ -324,63 +331,4 @@
 
     @section('page-scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
-
-        <script>
-            $(document).ready(function() {
-
-                $('.print').on('click', function(event) {
-                    event.preventDefault();
-
-                    printTable();
-                });
-
-                function printTable() {
-                    var pageTitle = 'Customer Manifest',
-                        win = window.open('', 'Print');
-
-                    win.document.write('<html><head><title>' + pageTitle + '</title>' +
-                        '<style type="text/css">' +
-                        '#table {' +
-                        'font-family: Arial, Helvetica, sans-serif;' +
-                        'border-collapse: collapse;' +
-                        'width: 100%;' +
-                        '}' +
-                        '#table td,' +
-                        '#table th {' +
-                        'border: 1px solid #080808;' +
-                        'padding: 8px;' +
-                        '}' +
-                        '#table tr: nth - child(even) {' +
-                        'background - color: #f2f2f2;' +
-                        '}' +
-                        '#table th {' +
-                        'padding-top: 12px;' +
-                        'padding-bottom: 12px;' +
-                        'text-align: left;' +
-                        'color: rgb(13, 13, 13);' +
-                        '}' +
-                        '.parent,' +
-                        '.logo {' +
-                        'display: flex; justify - content: center;' +
-                        '}' +
-                        '.parent label.title {' +
-                        'font - size: 30 px;' +
-                        'margin - bottom: 30 px;' +
-                        'margin - top: -50 px;' +
-                        '}' +
-                        '.ref {' +
-                        'margin - bottom: 10 px;' +
-                        '}' +
-                        '</style>' +
-                        '</head><body>' + $('#print_manifest')[0].outerHTML + '</body></html>');
-
-                    win.document.close();
-                    setTimeout(function() {
-                        win.print();
-                        win.close();
-                    }, 1000);
-                    return false;
-                }
-            });
-        </script>
     @endsection

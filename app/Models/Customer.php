@@ -19,6 +19,11 @@ class Customer extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
+    public function pickup()
+    {
+        return $this->hasMany(Pickup::class, 'customer_id', 'customer_id');
+    }
+
     protected static function boot()
     {
         parent::boot();
