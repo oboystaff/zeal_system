@@ -8,6 +8,7 @@ use App\Models\Site;
 use App\Models\Company;
 use App\Http\Requests\Web\Site\CreateSiteRequest;
 use App\Http\Requests\Web\Site\UpdateSiteRequest;
+use App\Models\Customer;
 
 class SiteController extends Controller
 {
@@ -30,7 +31,7 @@ class SiteController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
-        $companies = Company::get();
+        $companies = Customer::get();
 
         return view('sites.create')->with([
             'companies' => $companies
@@ -64,7 +65,7 @@ class SiteController extends Controller
             abort(403, 'Unauthorized action.');
         }
 
-        $companies = Company::get();
+        $companies = Customer::get();
 
         return view('sites.edit')->with([
             'site' => $site,

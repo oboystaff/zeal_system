@@ -9,11 +9,11 @@
             <div class="card dz-card" id="accordion-four">
                 <div class="card-header flex-wrap d-flex justify-content-between">
                     <div>
-                        <h4 class="card-title">View Customers</h4>
+                        <h4 class="card-title">View Companies</h4>
                     </div>
 
                     <div>
-                        <a href="{{ route('customers.create') }}" class="btn btn-primary btn-sm ms-2">+ Add Customer</a>
+                        <a href="{{ route('customers.create') }}" class="btn btn-primary btn-sm ms-2">+ Add Company</a>
                     </div>
                 </div>
 
@@ -39,7 +39,7 @@
                                     <thead>
                                         <tr>
                                             <th>S/N</th>
-                                            <th>Customer ID</th>
+                                            <th>Company ID</th>
                                             <th>Name</th>
                                             <th>Email</th>
                                             <th>Phone</th>

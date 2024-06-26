@@ -9,7 +9,7 @@
             <div class="card">
                 <div class="card-header flex-wrap d-flex justify-content-between">
                     <div>
-                        <h4 class="card-title">Edit Customer</h4>
+                        <h4 class="card-title">Edit Company</h4>
                     </div>
 
                     <div>

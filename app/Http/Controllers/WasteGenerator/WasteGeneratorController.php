@@ -57,6 +57,7 @@ class WasteGeneratorController extends Controller
                         'op_waste_received_unit' => $data['op_waste_received_unit'][$i],
                         'op_waste_received_pcs' => $data['op_waste_received_pcs'][$i],
                         'handling_disposition_id' => $data['handling_disposition_id'][$i],
+                        'disposition_location_id' => $data['disposition_location_id'][$i]
                     ]);
                 }
             }

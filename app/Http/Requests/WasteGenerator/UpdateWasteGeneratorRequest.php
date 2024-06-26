@@ -35,6 +35,7 @@ class UpdateWasteGeneratorRequest extends FormRequest
             'op_waste_received_unit' => ['nullable', 'string'],
             'op_waste_received_pcs' => ['nullable', 'numeric'],
             'handling_disposition_id' => ['nullable', 'string', 'exists:handling_dispositions,id'],
+            'disposition_location_id' => ['nullable', 'string', 'exists:location_types,id'],
             'signature' => ['nullable', 'mimes:jpeg,jpg,png,gif']
         ];
     }

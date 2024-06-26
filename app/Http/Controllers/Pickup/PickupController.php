@@ -87,6 +87,32 @@ class PickupController extends Controller
         }
     }
 
+    public function pickupDetails($id)
+    {
+        try {
+            $pickup = Pickup::with([
+                'customer', 'schedule', 'createdBy',
+                'wasteGenerator', 'wasteTransporter', 'wasteReceiver',
+                'wasteDisposalTreatment', 'companyRep'
+            ])->where('id', $id)
+                ->orwhere('pickup_id', $id)
+                ->get();
+
+            if (count($pickup) == 0) {
+                return response()->json([
+                    'message' => 'Pickup not found'
+                ], 422);
+            }
+
+            return response()->json([
+                'message' => 'Get pickup details',
+                'data' => $pickup
+            ]);
+        } catch (\Exception $ex) {
+            return $ex->getMessage();
+        }
+    }
+
     public function update(UpdatePickupRequest $request, $id)
     {
         try {

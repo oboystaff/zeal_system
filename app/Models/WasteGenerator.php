@@ -35,6 +35,11 @@ class WasteGenerator extends Model
         return $this->belongsTo(HandlingDisposition::class, 'handling_disposition_id');
     }
 
+    public function location()
+    {
+        return $this->belongsTo(LocationType::class, 'disposition_location_id');
+    }
+
     public static function generateImageFileName()
     {
         $fileName = Str::random();

@@ -23,7 +23,7 @@ class UpdateSiteRequest extends FormRequest
     {
         return [
             'name' => ['nullable', 'string'],
-            'company_id' => ['nullable', 'string', 'exists:companies,id']
+            'company_id' => ['nullable', 'string', 'exists:customers,id']
         ];
     }
 }

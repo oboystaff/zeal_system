@@ -41,7 +41,7 @@
                                         <option disabled selected>Select Company Name</option>
                                         @foreach ($companies as $company)
                                             <option value="{{ $company->id }}">
-                                                {{ $company->name }}
+                                                {{ $company->name }} ({{ $company->customer_id }})
                                             </option>
                                         @endforeach
                                     </select>

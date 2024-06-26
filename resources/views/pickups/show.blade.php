@@ -85,19 +85,19 @@
                                     </div>
                                     <table id="table">
                                         <tr>
-                                            <td colspan="12">
+                                            <td colspan="13">
                                                 <label class="form-label"><strong>PART A: WASTE GENERATOR</strong></label>
                                             </td>
                                         </tr>
                                         <tr>
                                             <td colspan="6"><b>Name of Company:</b> {{ $pickup->customer->name ?? '' }}
                                             </td>
-                                            <td colspan="6"><b>Site Location:</b>
+                                            <td colspan="7"><b>Site Location:</b>
                                                 {{ $pickup->schedule->site->name ?? '' }}</td>
                                         </tr>
                                         <tr>
                                             <td colspan="7"></td>
-                                            <td colspan="5"><span style="color:red;font-weight:bold">Receiver use only
+                                            <td colspan="6"><span style="color:red;font-weight:bold">Receiver use only
                                                     (PART C)</span>
                                             </td>
                                         </tr>
@@ -114,6 +114,7 @@
                                             <th>Units (kg/m3)</th>
                                             <th>PCS</th>
                                             <th>Handling Disposition</th>
+                                            <th>Location</th>
                                         </tr>
                                         @foreach ($pickup->wasteGenerator as $index => $pw)
                                             <tr>
@@ -129,10 +130,11 @@
                                                 <td>{{ $pw->op_waste_received_unit ?? '' }}</td>
                                                 <td>{{ $pw->op_waste_received_pcs ?? '' }}</td>
                                                 <td>{{ $pw->handlingDisposition->name ?? '' }}</td>
+                                                <td>{{ $pw->location->name ?? '' }}</td>
                                             </tr>
                                         @endforeach
                                         <tr>
-                                            <td colspan="12">I declare that the information provided in <span
+                                            <td colspan="13">I declare that the information provided in <span
                                                     style="font-weight:bold">(PART A)</span> is correct and complete</td>
                                         </tr>
                                         <tr>
@@ -140,26 +142,26 @@
                                                 {{ $pickup->companyRep->name ?? '' }}</td>
 
                                             @if (isset($pickup->companyRep->signature))
-                                                <td colspan="6"><b>Signature:</b> <img
+                                                <td colspan="7"><b>Signature:</b> <img
                                                         src="{{ asset('storage/images/companyRep/' . $pickup->companyRep->signature) }}"
                                                         height="50" width="150">
                                                 </td>
                                             @else
-                                                <td colspan="6"><b>Signature:</b> N/A</td>
+                                                <td colspan="7"><b>Signature:</b> N/A</td>
                                             @endif
                                         </tr>
                                         <tr>
                                             <td colspan="6"><b>Telephone:</b>
                                                 {{ $pickup->companyRep->phone ?? '' }}
                                             </td>
-                                            <td colspan="6"><b>Date:</b> {{ $pickup->companyRep->created_at ?? '' }}
+                                            <td colspan="7"><b>Date:</b> {{ $pickup->companyRep->created_at ?? '' }}
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="12" style="height:40px"></td>
+                                            <td colspan="13" style="height:40px"></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="12">
+                                            <td colspan="13">
                                                 <label class="form-label"><strong>PART B: WASTE TRANSPORTER</strong></label>
                                             </td>
                                         </tr>
@@ -189,12 +191,12 @@
                                             @endif
 
                                             @if (isset($pickup->wasteTransporter->signature))
-                                                <td colspan="6"><b>Signature:</b> <img
+                                                <td colspan="7"><b>Signature:</b> <img
                                                         src="{{ asset('storage/images/transporter/' . $pickup->wasteTransporter->signature) }}"
                                                         height="50" width="150">
                                                 </td>
                                             @else
-                                                <td colspan="6"><b>Signature:</b> N/A</td>
+                                                <td colspan="7"><b>Signature:</b> N/A</td>
                                             @endif
                                         </tr>
                                         <tr>
@@ -207,11 +209,11 @@
                                             @else
                                                 <td colspan="6"><b>Telephone:</b> N/A</td>
                                             @endif
-                                            <td colspan="6"><b>Date:</b>
+                                            <td colspan="7"><b>Date:</b>
                                                 {{ $pickup->wasteTransporter->created_at ?? '' }}</td>
                                         </tr>
                                         <tr>
-                                            <td colspan="12">
+                                            <td colspan="13">
                                                 I declare that I have received the specified waste and quantities described
                                                 in <span style="font-weight:bold">PART A</span> for delivery to the intended
                                                 receiver and have verified that the information in <span
@@ -221,15 +223,15 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="12" style="height:40px"></td>
+                                            <td colspan="13" style="height:40px"></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="12">
+                                            <td colspan="13">
                                                 <label class="form-label"><strong>PART C: WASTE RECEIVER</strong></label>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="12">
+                                            <td colspan="13">
                                                 <b>Receiving location (Site Name and Address):</b>
                                                 {{ $pickup->wasteReceiver->locationType->name ?? '' }}
                                             </td>
@@ -240,22 +242,34 @@
                                             </td>
 
                                             @if (isset($pickup->wasteReceiver->signature))
-                                                <td colspan="6"><b>Signature:</b> <img
+                                                <td colspan="7"><b>Signature:</b> <img
                                                         src="{{ asset('storage/images/receiver/' . $pickup->wasteReceiver->signature) }}"
                                                         height="50" width="150">
                                                 </td>
                                             @else
-                                                <td colspan="6"><b>Signature:</b> N/A</td>
+                                                <td colspan="7"><b>Signature:</b> N/A</td>
                                             @endif
                                         </tr>
                                         <tr>
                                             <td colspan="6"><b>Telephone:</b>
                                                 {{ $pickup->wasteReceiver->receivedBy->phone ?? '' }}</td>
-                                            <td colspan="6"><b>Date:</b> {{ $pickup->wasteReceiver->created_at ?? '' }}
+                                            <td colspan="7"><b>Date:</b> {{ $pickup->wasteReceiver->created_at ?? '' }}
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="12">
+                                            <th colspan="4">Waste Type</th>
+                                            <th colspan="4">Quantity</th>
+                                            <th colspan="5">Handling Disposition Location</th>
+                                        </tr>
+                                        @foreach ($pickup->wasteGenerator as $index => $pw)
+                                            <tr>
+                                                <td colspan="4">{{ $pw->wasteType->name ?? '' }}</td>
+                                                <td colspan="4">{{ $pw->waste_received ?? '' }}</td>
+                                                <td colspan="5">{{ $pw->location->name ?? '' }}</td>
+                                            </tr>
+                                        @endforeach
+                                        <tr>
+                                            <td colspan="13">
                                                 I declare that I have received the specified waste and quantities described
                                                 in <span style="font-weight:bold">PART A</span> for delivery to the intended
                                                 receiver and have verified that the information in <span
@@ -264,16 +278,16 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="12" style="height:40px"></td>
+                                            <td colspan="13" style="height:40px"></td>
                                         </tr>
                                         <tr>
-                                            <td colspan="12">
+                                            <td colspan="13">
                                                 <label class="form-label"><strong>PART D: WASTE DISPOSAL/TREATMENT
                                                         LOCATION</strong></label>
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="12"><b>Location:
+                                            <td colspan="13"><b>Location:
                                                 </b>{{ $pickup->wasteDisposalTreatment->location->name ?? '' }}</td>
                                         </tr>
                                         <tr>
@@ -282,16 +296,28 @@
                                             </td>
 
                                             @if (isset($pickup->wasteDisposalTreatment->signature))
-                                                <td colspan="6"><b>Signature:</b> <img
+                                                <td colspan="7"><b>Signature:</b> <img
                                                         src="{{ asset('storage/images/disposalTreatment/' . $pickup->wasteDisposalTreatment->signature) }}"
                                                         height="50" width="150">
                                                 </td>
                                             @else
-                                                <td colspan="6"><b>Signature:</b> N/A</td>
+                                                <td colspan="7"><b>Signature:</b> N/A</td>
                                             @endif
                                         </tr>
                                         <tr>
-                                            <td colspan="12">
+                                            <th colspan="4">Waste Type</th>
+                                            <th colspan="4">Quantity</th>
+                                            <th colspan="5">Handling Disposition Location</th>
+                                        </tr>
+                                        @foreach ($pickup->wasteGenerator as $index => $pw)
+                                            <tr>
+                                                <td colspan="4">{{ $pw->wasteType->name ?? '' }}</td>
+                                                <td colspan="4">{{ $pw->waste_received ?? '' }}</td>
+                                                <td colspan="5">{{ $pw->location->name ?? '' }}</td>
+                                            </tr>
+                                        @endforeach
+                                        <tr>
+                                            <td colspan="13">
                                                 <span style="color:red">THIS SECTION IS ONLY TO BE COMPLETED IF WASTE IS
                                                     DISPOSED OFF AT THE
                                                     LANDFILL</span>
@@ -302,7 +328,7 @@
                                                     person:</b>
                                                 {{ $pickup->wasteDisposalTreatment->authorizedBy->name ?? 'N/A' }}
                                             </td>
-                                            <td colspan="6"><b>Quantity Disposed:</b>
+                                            <td colspan="7"><b>Quantity Disposed:</b>
                                                 {{ $pickup->wasteDisposalTreatment->quantity_disposed ?? '' }}
                                             </td>
                                         </tr>

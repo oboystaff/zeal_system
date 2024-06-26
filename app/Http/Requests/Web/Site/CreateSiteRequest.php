@@ -26,7 +26,7 @@ class CreateSiteRequest extends FormRequest
             'name' => ['required', 'string', Rule::unique('sites')->where(function ($query) {
                 return $query->where('company_id', $this->company_id);
             })],
-            'company_id' => ['required', 'string', 'exists:companies,id']
+            'company_id' => ['required', 'string', 'exists:customers,id']
         ];
     }
 }

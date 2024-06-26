@@ -59,6 +59,9 @@ class CreateWasteGeneratorRequest extends FormRequest
             'handling_disposition_id' => ['required', 'array'],
             'handling_disposition_id.*' => ['required', 'string', 'exists:handling_dispositions,id'],
 
+            'disposition_location_id' => ['required', 'array'],
+            'disposition_location_id.*' => ['required', 'string', 'exists:location_types,id'],
+
             'signature' => ['nullable', 'mimes:jpeg,jpg,png,gif']
         ];
     }

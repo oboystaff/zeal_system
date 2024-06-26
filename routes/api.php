@@ -118,6 +118,7 @@ Route::group(['prefix' => 'schedule', 'middleware' => 'auth:sanctum'], function 
 Route::group(['prefix' => 'pickup', 'middleware' => 'auth:sanctum'], function () {
     Route::get('/', [Pickup\PickupController::class, 'index']);
     Route::get('/show/{id}', [Pickup\PickupController::class, 'show']);
+    Route::get('/details/{id}', [Pickup\PickupController::class, 'pickupDetails']);
     Route::post('/create', [Pickup\PickupController::class, 'store']);
     Route::post('/update/{id}', [Pickup\PickupController::class, 'update']);
 });

@@ -16,7 +16,7 @@ class Site extends Model
 
     public function company()
     {
-        return $this->belongsTo(Company::class, 'company_id');
+        return $this->belongsTo(Customer::class, 'company_id');
     }
 
     public function createdBy()

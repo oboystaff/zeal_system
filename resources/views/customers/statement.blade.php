@@ -36,7 +36,7 @@
             <div class="card dz-card" id="accordion-four">
                 <div class="card-header flex-wrap d-flex justify-content-between">
                     <div>
-                        <h4 class="card-title">View Customer Statements</h4>
+                        <h4 class="card-title">View Company Statement</h4>
                     </div>
 
                     <div>
