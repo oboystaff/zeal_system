@@ -39,31 +39,47 @@ class WasteReceiverController extends Controller
                 $image->move($pictureDestinationPath, $image_name);
             }
 
+
             if (!empty($request->pickup_id)) {
+                $wasteTypeIds = $request->validated('waste_type_id');
+                $locationTypeIds = $request->validated('location_type_id');
+
+                if (is_array($wasteTypeIds) && is_array($locationTypeIds) && count($wasteTypeIds) !== count($locationTypeIds)) {
+                    return response()->json([
+                        'message' => 'Waste type IDs and location type IDs must have the same number of items'
+                    ], 422);
+                }
+
                 foreach ($request->pickup_id as $pickup) {
                     $pickupExist = WasteReceiver::where('pickup_id', $pickup)->first();
-
                     if (!empty($pickupExist)) {
                         return response()->json([
                             'message' => 'Pickup already exist for this schedule'
                         ], 422);
                     }
 
-                    $wasteReceiver = WasteReceiver::create([
-                        'pickup_id' => $pickup,
-                        'location_type_id' => $request->validated('location_type_id'),
-                        'accuracy_decleration' => $request->validated('accuracy_decleration'),
-                        'comments' => $request->validated('comments'),
-                        'received_by' => $request->user()->id,
-                        'signature' => $image_name ?? null
-                    ]);
-
                     $pickup = Pickup::where('pickup_id', $pickup)->first();
-
                     if (empty($pickup)) {
                         return response()->json([
                             'message' => 'No schedule found for this pickup'
                         ], 422);
+                    }
+
+                    $wasteCount = is_array($wasteTypeIds) ? count($wasteTypeIds) : 1;
+
+                    for ($i = 0; $i < $wasteCount; $i++) {
+                        $wasteTypeId = is_array($wasteTypeIds) ? $wasteTypeIds[$i] : $request->validated('waste_type_id');
+                        $locationTypeId = is_array($locationTypeIds) ? $locationTypeIds[$i] : $request->validated('location_type_id');
+
+                        $wasteReceiver = WasteReceiver::create([
+                            'pickup_id' => $pickup->pickup_id,
+                            'waste_type_id' => $wasteTypeId,
+                            'location_type_id' => $locationTypeId,
+                            'accuracy_decleration' => $request->validated('accuracy_decleration'),
+                            'comments' => $request->validated('comments'),
+                            'received_by' => $request->user()->id,
+                            'signature' => $image_name ?? null
+                        ]);
                     }
 
                     $customerSchedule = Schedule::where('schedule_id', $pickup->schedule_id)

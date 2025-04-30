@@ -64,7 +64,7 @@ class Pickup extends Model
 
     public function wasteReceiver()
     {
-        return $this->hasOne(WasteReceiver::class, 'pickup_id', 'pickup_id');
+        return $this->hasMany(WasteReceiver::class, 'pickup_id', 'pickup_id');
     }
 
     public function wasteDisposalTreatment()

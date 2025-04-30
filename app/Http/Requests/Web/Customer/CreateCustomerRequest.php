@@ -25,7 +25,7 @@ class CreateCustomerRequest extends FormRequest
         return [
             'name' => ['required', 'string'],
             'phone' => ['required', 'string', Rule::unique('customers', 'phone')],
-            'email' => ['required', 'string', Rule::unique('customers', 'email')],
+            'email' => ['nullable', 'string'],
             'contact_person_name' => ['nullable', 'string'],
             'contact_person_phone' => ['nullable', 'string'],
             'contact_person_email' => ['nullable', 'string']

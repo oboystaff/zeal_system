@@ -24,7 +24,13 @@ class CreateWasteReceiverRequest extends FormRequest
         return [
             'pickup_id' => ['required', 'array'],
             'pickup_id.*' => ['required', 'string', 'distinct', 'exists:pickups,pickup_id'],
-            'location_type_id' => ['required', 'string', 'exists:location_types,id'],
+
+            'waste_type_id' => ['required', 'array'],
+            'waste_type_id.*' => ['required', 'string', 'exists:waste_types,id'],
+
+            'location_type_id' => ['required', 'array'],
+            'location_type_id.*' => ['required', 'string', 'exists:location_types,id'],
+
             'accuracy_decleration' => ['nullable', 'string'],
             'comments' => ['nullable', 'string'],
             'signature' => ['required', 'mimes:jpeg,jpg,png,gif']

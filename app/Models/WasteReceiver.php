@@ -25,6 +25,11 @@ class WasteReceiver extends Model
         return $this->belongsTo(User::class, 'received_by');
     }
 
+    public function wasteType()
+    {
+        return $this->belongsTo(WasteType::class, 'waste_type_id');
+    }
+
     public function locationType()
     {
         return $this->belongsTo(LocationType::class, 'location_type_id');

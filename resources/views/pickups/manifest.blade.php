@@ -251,15 +251,24 @@
                         <tr>
                             <td colspan="13">
                                 <b>Receiving location (Site Name and Address):</b>
-                                {{ $pickup->wasteReceiver->locationType->name ?? '' }}
                             </td>
                         </tr>
                         <tr>
+                            <th colspan="7">Waste Type</th>
+                            <th colspan="6">Disposition Location</th>
+                        </tr>
+                        @foreach ($pickup->wasteReceiver as $index => $wr)
+                            <tr>
+                                <td colspan="7">{{ $wr->wasteType->name ?? 'N/A' }}</td>
+                                <td colspan="6">{{ $wr->locationType->name ?? 'N/A' }}</td>
+                            </tr>
+                        @endforeach
+                        <tr>
                             <td colspan="6"><b>Name:</b>
-                                {{ $pickup->wasteReceiver->receivedBy->name ?? '' }}
+                                {{ $pickup->wasteReceiver->first()?->receivedBy->name ?? '' }}
                             </td>
 
-                            @if (isset($pickup->wasteReceiver->signature))
+                            @if (isset($pickup->wasteReceiver->first()?->signature))
                                 <td colspan="7"><b>Signature:</b>
                                     @if ($imageSrc['receiverSrc'] !== null)
                                         <img src="{{ $imageSrc['receiverSrc'] }}" height="50" width="150">
@@ -273,8 +282,8 @@
                         </tr>
                         <tr>
                             <td colspan="6"><b>Telephone:</b>
-                                {{ $pickup->wasteReceiver->receivedBy->phone ?? '' }}</td>
-                            <td colspan="7"><b>Date:</b> {{ $pickup->wasteReceiver->created_at ?? '' }}
+                                {{ $pickup->wasteReceiver->first()?->receivedBy->phone ?? '' }}</td>
+                            <td colspan="7"><b>Date:</b> {{ $pickup->wasteReceiver->first()?->created_at ?? '' }}
                             </td>
                         </tr>
                         <tr>
@@ -295,7 +304,7 @@
                                 in <span style="font-weight:bold">PART A</span> for delivery to the intended
                                 receiver and have verified that the information in <span style="font-weight:bold">PART
                                     A</span> is accurate and
-                                complete. <b>{{ $pickup->wasteReceiver->accuracy_decleration ?? '' }}</b>
+                                complete. <b>{{ $pickup->wasteReceiver->first()?->accuracy_decleration ?? '' }}</b>
                             </td>
                         </tr>
                         <tr>

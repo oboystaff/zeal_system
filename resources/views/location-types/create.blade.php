@@ -9,7 +9,7 @@
             <div class="card">
                 <div class="card-header flex-wrap d-flex justify-content-between">
                     <div>
-                        <h4 class="card-title">Add Location Type</h4>
+                        <h4 class="card-title">Add Disposal/Treatment Location</h4>
                     </div>
 
                     <div>
@@ -23,10 +23,10 @@
 
                             <div class="row">
                                 <div class="mb-4 col-md-12">
-                                    <label class="form-label">Location Type Name</label>
+                                    <label class="form-label">Disposal/Treatment Location Name</label>
                                     <input type="text" name="name"
                                         class="form-control @error('name') is-invalid @enderror"
-                                        placeholder="Location Type Name">
+                                        placeholder="Disposal/Treatment Location Name">
 
                                     @error('name')
                                         <span class="invalid-feedback" role="alert">

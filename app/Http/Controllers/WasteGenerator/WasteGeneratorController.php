@@ -44,20 +44,20 @@ class WasteGeneratorController extends Controller
                     }
 
                     $wasteGenerator = WasteGenerator::create([
-                        'pickup_id' => $data['pickup_id'],
-                        'waste_type_id' => $data['waste_type_id'][$i],
-                        'container_number' => isset($data['container_number']) ? $data['container_number'][$i] : null,
-                        'epa_waste_code' => $data['epa_waste_code'][$i],
-                        'hazard_class_id' => $data['hazard_class_id'][$i],
-                        'waste_received' => $data['waste_received'][$i],
-                        'waste_received_unit' => $data['waste_received_unit'][$i],
-                        'waste_received_pcs' => $data['waste_received_pcs'][$i],
-                        'op_container_number' => isset($data['op_container_number']) ? $data['op_container_number'][$i] : null,
-                        'op_waste_received' => $data['op_waste_received'][$i],
-                        'op_waste_received_unit' => $data['op_waste_received_unit'][$i],
-                        'op_waste_received_pcs' => $data['op_waste_received_pcs'][$i],
-                        'handling_disposition_id' => $data['handling_disposition_id'][$i],
-                        'disposition_location_id' => $data['disposition_location_id'][$i]
+                        'pickup_id' => $data['pickup_id'] ?? null,
+                        'waste_type_id' => $data['waste_type_id'][$i] ?? null,
+                        'container_number' => $data['container_number'] ?? null,
+                        'epa_waste_code' => $data['epa_waste_code'][$i] ?? null,
+                        'hazard_class_id' => $data['hazard_class_id'][$i] ?? null,
+                        'waste_received' => $data['waste_received'][$i] ?? null,
+                        'waste_received_unit' => $data['waste_received_unit'][$i] ?? null,
+                        'waste_received_pcs' => $data['waste_received_pcs'][$i] ?? null,
+                        'op_container_number' => $data['op_container_number'] ?? null,
+                        'op_waste_received' => $data['op_waste_received'][$i] ?? null,
+                        'op_waste_received_unit' => $data['op_waste_received_unit'][$i] ?? null,
+                        'op_waste_received_pcs' => $data['op_waste_received_pcs'][$i] ?? null,
+                        'handling_disposition_id' => $data['handling_disposition_id'][$i] ?? null,
+                        'disposition_location_id' => $data['disposition_location_id'][$i] ?? null
                     ]);
                 }
             }

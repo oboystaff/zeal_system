@@ -67,12 +67,12 @@
                                                 <td>{{ $data['name'] }}</td>
                                                 <td>{{ $data['site'] }}</td>
 
-                                                <td>{{ $data['waste_received_kg'] }}</td>
+                                                <td>{{ $data['waste_received_kg'] ?? '0.0' }}</td>
 
 
-                                                <td>{{ $data['waste_received_m3'] }}</td>
+                                                <td>{{ $data['waste_received_m3'] ?? '0.0' }}</td>
 
-                                                <td>{{ $data['waste_received_pcs'] }}</td>
+                                                <td>{{ $data['waste_received_pcs'] ?? '0.0' }}</td>
 
                                                 <td>{{ $data['transporter'] }}</td>
 
@@ -95,6 +95,11 @@
                                                             title="View Pickup Details"
                                                             class="btn btn-primary shadow btn-xs sharp me-1"><i
                                                                 class="fa fa-eye"></i></a>
+
+                                                        <a href="{{ route('pickups.edit', $data['id']) }}"
+                                                            title="Edit Pickup Details"
+                                                            class="btn btn-warning shadow btn-xs sharp"><i
+                                                                class="fa fa-pencil"></i></a>
                                                     </div>
                                                 </td>
                                             </tr>

@@ -72,6 +72,7 @@
                                                         <a href="{{ route('schedules.show', $schedule) }}" title="View"
                                                             class="btn btn-primary shadow btn-xs sharp me-1"><i
                                                                 class="fa fa-eye"></i></a>
+
                                                         <a href="{{ route('schedules.edit', $schedule) }}" title="Edit"
                                                             class="btn btn-warning shadow btn-xs sharp"><i
                                                                 class="fa fa-pencil"></i></a>

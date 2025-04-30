@@ -122,14 +122,14 @@
                                                 <td>{{ $pw->container_number ?? 'N/A' }}</td>
                                                 <td>{{ $pw->wasteType->epa_waste_code ?? '' }}</td>
                                                 <td>{{ $pw->hazardClass->name ?? '' }}</td>
-                                                <td>{{ $pw->waste_received ?? '' }}</td>
-                                                <td>{{ $pw->waste_received_unit ?? '' }}</td>
-                                                <td>{{ $pw->waste_received_pcs ?? '' }}</td>
+                                                <td>{{ $pw->waste_received ?? '0.0' }}</td>
+                                                <td>{{ $pw->waste_received_unit ?? '0.0' }}</td>
+                                                <td>{{ $pw->waste_received_pcs ?? '0.0' }}</td>
                                                 <td>{{ $pw->op_container_number ?? 'N/A' }}</td>
-                                                <td>{{ $pw->op_waste_received ?? '' }}</td>
-                                                <td>{{ $pw->op_waste_received_unit ?? '' }}</td>
-                                                <td>{{ $pw->op_waste_received_pcs ?? '' }}</td>
-                                                <td>{{ $pw->handlingDisposition->name ?? '' }}</td>
+                                                <td>{{ $pw->op_waste_received ?? '0.0' }}</td>
+                                                <td>{{ $pw->op_waste_received_unit ?? '0.0' }}</td>
+                                                <td>{{ $pw->op_waste_received_pcs ?? '0.0' }}</td>
+                                                <td>{{ $pw->handlingDisposition->name ?? '0.0' }}</td>
                                                 <td>{{ $pw->location->name ?? '' }}</td>
                                             </tr>
                                         @endforeach
@@ -233,17 +233,26 @@
                                         <tr>
                                             <td colspan="13">
                                                 <b>Receiving location (Site Name and Address):</b>
-                                                {{ $pickup->wasteReceiver->locationType->name ?? '' }}
                                             </td>
                                         </tr>
                                         <tr>
+                                            <th colspan="7">Waste Type</th>
+                                            <th colspan="6">Disposition Location</th>
+                                        </tr>
+                                        @foreach ($pickup->wasteReceiver as $index => $wr)
+                                            <tr>
+                                                <td colspan="7">{{ $wr->wasteType->name ?? 'N/A' }}</td>
+                                                <td colspan="6">{{ $wr->locationType->name ?? 'N/A' }}</td>
+                                            </tr>
+                                        @endforeach
+                                        <tr>
                                             <td colspan="6"><b>Name:</b>
-                                                {{ $pickup->wasteReceiver->receivedBy->name ?? '' }}
+                                                {{ $pickup->wasteReceiver->first()?->receivedBy->name ?? '' }}
                                             </td>
 
-                                            @if (isset($pickup->wasteReceiver->signature))
+                                            @if (isset($pickup->wasteReceiver->first()?->signature))
                                                 <td colspan="7"><b>Signature:</b> <img
-                                                        src="{{ asset('storage/images/receiver/' . $pickup->wasteReceiver->signature) }}"
+                                                        src="{{ asset('storage/images/receiver/' . $pickup->wasteReceiver->first()?->signature) }}"
                                                         height="50" width="150">
                                                 </td>
                                             @else
@@ -252,8 +261,9 @@
                                         </tr>
                                         <tr>
                                             <td colspan="6"><b>Telephone:</b>
-                                                {{ $pickup->wasteReceiver->receivedBy->phone ?? '' }}</td>
-                                            <td colspan="7"><b>Date:</b> {{ $pickup->wasteReceiver->created_at ?? '' }}
+                                                {{ $pickup->wasteReceiver->first()?->receivedBy->phone ?? '' }}</td>
+                                            <td colspan="7"><b>Date:</b>
+                                                {{ $pickup->wasteReceiver->first()?->created_at ?? '' }}
                                             </td>
                                         </tr>
                                         <tr>
@@ -263,9 +273,9 @@
                                         </tr>
                                         @foreach ($pickup->wasteGenerator as $index => $pw)
                                             <tr>
-                                                <td colspan="4">{{ $pw->wasteType->name ?? '' }}</td>
-                                                <td colspan="4">{{ $pw->waste_received ?? '' }}</td>
-                                                <td colspan="5">{{ $pw->location->name ?? '' }}</td>
+                                                <td colspan="4">{{ $pw->wasteType->name ?? 'N/A' }}</td>
+                                                <td colspan="4">{{ $pw->waste_received ?? '0.0' }}</td>
+                                                <td colspan="5">{{ $pw->location->name ?? 'N/A' }}</td>
                                             </tr>
                                         @endforeach
                                         <tr>
@@ -274,7 +284,8 @@
                                                 in <span style="font-weight:bold">PART A</span> for delivery to the intended
                                                 receiver and have verified that the information in <span
                                                     style="font-weight:bold">PART A</span> is accurate and
-                                                complete. <b>{{ $pickup->wasteReceiver->accuracy_decleration ?? '' }}</b>
+                                                complete.
+                                                <b>{{ $pickup->wasteReceiver->first()?->accuracy_decleration ?? '' }}</b>
                                             </td>
                                         </tr>
                                         <tr>
@@ -311,9 +322,9 @@
                                         </tr>
                                         @foreach ($pickup->wasteGenerator as $index => $pw)
                                             <tr>
-                                                <td colspan="4">{{ $pw->wasteType->name ?? '' }}</td>
-                                                <td colspan="4">{{ $pw->waste_received ?? '' }}</td>
-                                                <td colspan="5">{{ $pw->location->name ?? '' }}</td>
+                                                <td colspan="4">{{ $pw->wasteType->name ?? 'N/A' }}</td>
+                                                <td colspan="4">{{ $pw->waste_received ?? '0.0' }}</td>
+                                                <td colspan="5">{{ $pw->location->name ?? 'N/A' }}</td>
                                             </tr>
                                         @endforeach
                                         <tr>
@@ -337,14 +348,23 @@
 
 
                                 <div class="mb-4 col-md-12">
+                                    @php
+                                        $companyRepSignature = $pickup->companyRep->signature ?? null;
+                                        $wasteTransporterSignature = $pickup->wasteTransporter->signature ?? null;
+                                        $wasteReceiverSignature = $pickup->wasteReceiver->first()?->signature ?? null;
+                                        $wasteDisposalTreatmentSignature =
+                                            $pickup->wasteDisposalTreatment->signature ?? null;
+                                    @endphp
 
                                     @if (
-                                        $pickup->companyRep->signature != null &&
-                                            $pickup->wasteTransporter->signature != null &&
-                                            $pickup->wasteReceiver->signature != null &&
-                                            $pickup->wasteDisposalTreatment->signature != null)
+                                        $companyRepSignature != null &&
+                                            $wasteTransporterSignature != null &&
+                                            $wasteReceiverSignature != null &&
+                                            $wasteDisposalTreatmentSignature != null)
                                         <a href="{{ route('pickups.print-manifest', $pickup) }}" class="btn btn-primary"
-                                            style="width:200px;margin-top:50px;">Download</a>
+                                            style="width:200px;margin-top:50px;" target="_blank">
+                                            Download
+                                        </a>
                                     @endif
                                 </div>
                             </div>

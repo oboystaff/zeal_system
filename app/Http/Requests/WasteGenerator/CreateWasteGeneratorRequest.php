@@ -23,6 +23,7 @@ class CreateWasteGeneratorRequest extends FormRequest
     {
         return [
             'pickup_id' => ['required', 'string', 'exists:pickups,pickup_id'],
+
             'waste_type_id' => ['required', 'array'],
             'waste_type_id.*' => ['required', 'string', 'exists:waste_types,id'],
 
@@ -35,11 +36,11 @@ class CreateWasteGeneratorRequest extends FormRequest
             'hazard_class_id' => ['required', 'array'],
             'hazard_class_id.*' => ['required', 'string', 'exists:hazard_classes,id'],
 
-            'waste_received' => ['required', 'array'],
-            'waste_received.*' => ['required', 'numeric'],
+            'waste_received' => ['nullable', 'array'],
+            'waste_received.*' => ['nullable', 'numeric'],
 
-            'waste_received_unit' => ['required', 'array'],
-            'waste_received_unit.*' => ['required', 'string'],
+            'waste_received_unit' => ['nullable', 'array'],
+            'waste_received_unit.*' => ['nullable', 'string'],
 
             'waste_received_pcs' => ['nullable', 'array'],
             'waste_received_pcs.*' => ['nullable', 'numeric'],
@@ -47,11 +48,11 @@ class CreateWasteGeneratorRequest extends FormRequest
             'op_container_number' => ['nullable', 'array'],
             'op_container_number.*' => ['nullable', 'string'],
 
-            'op_waste_received' => ['required', 'array'],
-            'op_waste_received.*' => ['required', 'numeric'],
+            'op_waste_received' => ['nullable', 'array'],
+            'op_waste_received.*' => ['nullable', 'numeric'],
 
-            'op_waste_received_unit' => ['required', 'array'],
-            'op_waste_received_unit.*' => ['required', 'string'],
+            'op_waste_received_unit' => ['nullable', 'array'],
+            'op_waste_received_unit.*' => ['nullable', 'string'],
 
             'op_waste_received_pcs' => ['nullable', 'array'],
             'op_waste_received_pcs.*' => ['nullable', 'numeric'],

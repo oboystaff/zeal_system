@@ -24,7 +24,7 @@ class CreateWasteTypeRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', Rule::unique('waste_types', 'name')],
-            'epa_waste_code' => ['required', 'string', Rule::unique('waste_types', 'epa_waste_code')]
+            'epa_waste_code' => ['required', 'string']
         ];
     }
 }

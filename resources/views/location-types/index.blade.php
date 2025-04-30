@@ -9,12 +9,12 @@
             <div class="card dz-card" id="accordion-four">
                 <div class="card-header flex-wrap d-flex justify-content-between">
                     <div>
-                        <h4 class="card-title">View Location Types</h4>
+                        <h4 class="card-title">View Disposal/Treatment Location</h4>
                     </div>
 
                     <div>
                         <a href="{{ route('location-types.create') }}" class="btn btn-primary btn-sm ms-2">+ Add
-                            Location Type</a>
+                            Disposal/Treatment Location</a>
                     </div>
                 </div>
 
