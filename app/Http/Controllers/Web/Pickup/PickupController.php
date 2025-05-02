@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\Pickup;
 use App\Models\WasteGenerator;
 use App\Models\WasteTransporter;
+use App\Models\WasteReceiver;
+use App\Models\CompanyRep;
+use App\Models\WasteDisposalTreatment;
 use Illuminate\Http\Request;
 use Mpdf\Mpdf;
 
@@ -38,8 +41,8 @@ class PickupController extends Controller
                 'transporter' => $pickup->wasteTransporter->transporter->name ?? '---',
                 'driver' => $pickup->wasteTransporter->driver->name ?? '---',
                 'vehicle' => $pickup->wasteTransporter->vehicle->vehicle_number ?? '---',
-                'received_by' => $pickup->wasteReceiver->receivedBy->name ?? 'N/A',
-                'receiving_location' => $pickup->wasteReceiver->locationType->name ?? 'N/A',
+                'received_by' => $pickup->wasteReceiver->first()?->receivedBy->name ?? 'N/A',
+                'receiving_location' => $pickup->wasteReceiver->first()?->locationType->name ?? 'N/A',
                 'treatment_location' => !isset($pickup->wasteDisposalTreatment->authorizedBy) ?
                     $pickup->wasteDisposalTreatment->location->name ?? '' : '---',
                 'disposal_location' => isset($pickup->wasteDisposalTreatment->authorizedBy) ?
@@ -196,30 +199,37 @@ class PickupController extends Controller
         }
 
         // Update waste receiver information
-        if ($pickup->wasteReceiver) {
-            // Update location type if exists
-            if ($pickup->wasteReceiver->locationType) {
-                $pickup->wasteReceiver->locationType->update([
-                    'name' => $request->receiving_location,
-                ]);
+        if ($pickup->wasteReceiver && $pickup->wasteReceiver->count() > 0) {
+            // Loop through each waste receiver
+            foreach ($pickup->wasteReceiver as $wasteReceiver) {
+                // Update location type if exists
+                if ($wasteReceiver->locationType) {
+                    $wasteReceiver->locationType->update([
+                        'name' => $request->receiving_location,
+                    ]);
+                }
+
+                // Update received by if exists
+                if ($wasteReceiver->receivedBy) {
+                    $wasteReceiver->receivedBy->update([
+                        'name' => $request->receiver_name,
+                        'phone' => $request->receiver_phone,
+                    ]);
+                }
             }
 
-            // Update received by if exists
-            if ($pickup->wasteReceiver->receivedBy) {
-                $pickup->wasteReceiver->receivedBy->update([
-                    'name' => $request->receiver_name,
-                    'phone' => $request->receiver_phone,
-                ]);
-            }
-
-            // Handle signature upload
+            // Handle signature upload - apply to all waste receivers for this pickup
             if ($request->hasFile('receiver_signature')) {
                 $image = $request->file('receiver_signature');
                 $image_name = WasteReceiver::generateImageFileName();
                 $image_name = $image_name . '.' . $image->getClientOriginalExtension();
                 $pictureDestinationPath = storage_path('app/public/images/receiver');
                 $image->move($pictureDestinationPath, $image_name);
-                $pickup->wasteReceiver->update(['signature' => $image_name]);
+
+                // Update signature for all waste receivers of this pickup
+                foreach ($pickup->wasteReceiver as $wasteReceiver) {
+                    $wasteReceiver->update(['signature' => $image_name]);
+                }
             }
         }
 

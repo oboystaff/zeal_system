@@ -301,19 +301,19 @@
                                             <td colspan="13">
                                                 <b>Receiving location (Site Name and Address):</b>
                                                 <input type="text" name="receiving_location" class="form-control"
-                                                    value="{{ $pickup->wasteReceiver->locationType->name ?? '' }}">
+                                                    value="{{ $pickup->wasteReceiver->first()?->locationType->name ?? '' }}">
                                             </td>
                                         </tr>
                                         <tr>
                                             <td colspan="6">
                                                 <b>Name:</b>
                                                 <input type="text" name="receiver_name" class="form-control"
-                                                    value="{{ $pickup->wasteReceiver->receivedBy->name ?? '' }}">
+                                                    value="{{ $pickup->wasteReceiver->first()?->receivedBy->name ?? '' }}">
                                             </td>
                                             <td colspan="7">
                                                 <b>Signature:</b>
-                                                @if (isset($pickup->wasteReceiver->signature))
-                                                    <img src="{{ asset('storage/images/receiver/' . $pickup->wasteReceiver->signature) }}"
+                                                @if (isset($pickup->wasteReceiver->first()?->signature))
+                                                    <img src="{{ asset('storage/images/receiver/' . $pickup->wasteReceiver->first()?->signature) }}"
                                                         height="50" width="150">
                                                 @else
                                                     N/A
@@ -326,12 +326,12 @@
                                             <td colspan="6">
                                                 <b>Telephone:</b>
                                                 <input type="text" name="receiver_phone" class="form-control"
-                                                    value="{{ $pickup->wasteReceiver->receivedBy->phone ?? '' }}">
+                                                    value="{{ $pickup->wasteReceiver->first()?->receivedBy->phone ?? '' }}">
                                             </td>
                                             <td colspan="7">
                                                 <b>Date:</b>
                                                 <input type="date" name="receiver_date" class="form-control"
-                                                    value="{{ optional($pickup->wasteReceiver)->created_at?->format('Y-m-d') }}">
+                                                    value="{{ optional($pickup->wasteReceiver->first())->created_at?->format('Y-m-d') }}">
                                             </td>
                                         </tr>
 
@@ -397,7 +397,7 @@
                                     @php
                                         $companyRepSignature = $pickup->companyRep->signature ?? null;
                                         $wasteTransporterSignature = $pickup->wasteTransporter->signature ?? null;
-                                        $wasteReceiverSignature = $pickup->wasteReceiver->signature ?? null;
+                                        $wasteReceiverSignature = $pickup->wasteReceiver->first()?->signature ?? null;
                                         $wasteDisposalTreatmentSignature =
                                             $pickup->wasteDisposalTreatment->signature ?? null;
                                     @endphp

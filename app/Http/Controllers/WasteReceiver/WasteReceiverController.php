@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\WasteReceiver\CreateWasteReceiverRequest;
 use App\Http\Requests\WasteReceiver\UpdateWasteReceiverRequest;
 use App\Models\WasteReceiver;
-use Illuminate\Http\Request;
+use App\Models\WasteGenerator;
 use App\Models\Pickup;
 use App\Models\Schedule;
 use Illuminate\Support\Facades\File as FileDelete;
@@ -39,10 +39,17 @@ class WasteReceiverController extends Controller
                 $image->move($pictureDestinationPath, $image_name);
             }
 
-
             if (!empty($request->pickup_id)) {
                 $wasteTypeIds = $request->validated('waste_type_id');
                 $locationTypeIds = $request->validated('location_type_id');
+
+                if (is_array($wasteTypeIds)) {
+                    $wasteTypeIds = array_values($wasteTypeIds);
+                }
+
+                if (is_array($locationTypeIds)) {
+                    $locationTypeIds = array_values($locationTypeIds);
+                }
 
                 if (is_array($wasteTypeIds) && is_array($locationTypeIds) && count($wasteTypeIds) !== count($locationTypeIds)) {
                     return response()->json([
@@ -51,13 +58,6 @@ class WasteReceiverController extends Controller
                 }
 
                 foreach ($request->pickup_id as $pickup) {
-                    $pickupExist = WasteReceiver::where('pickup_id', $pickup)->first();
-                    if (!empty($pickupExist)) {
-                        return response()->json([
-                            'message' => 'Pickup already exist for this schedule'
-                        ], 422);
-                    }
-
                     $pickup = Pickup::where('pickup_id', $pickup)->first();
                     if (empty($pickup)) {
                         return response()->json([
@@ -66,6 +66,22 @@ class WasteReceiverController extends Controller
                     }
 
                     $wasteCount = is_array($wasteTypeIds) ? count($wasteTypeIds) : 1;
+
+                    for ($i = 0; $i < $wasteCount; $i++) {
+                        $wasteTypeId = is_array($wasteTypeIds) ? $wasteTypeIds[$i] : $request->validated('waste_type_id');
+                        $locationTypeId = is_array($locationTypeIds) ? $locationTypeIds[$i] : $request->validated('location_type_id');
+
+                        $existingReceiver = WasteReceiver::where('pickup_id', $pickup->pickup_id)
+                            ->where('waste_type_id', $wasteTypeId)
+                            ->where('location_type_id', $locationTypeId)
+                            ->first();
+
+                        if (!empty($existingReceiver)) {
+                            return response()->json([
+                                'message' => 'Pickup already exists for this schedule with the same waste type and location type'
+                            ], 422);
+                        }
+                    }
 
                     for ($i = 0; $i < $wasteCount; $i++) {
                         $wasteTypeId = is_array($wasteTypeIds) ? $wasteTypeIds[$i] : $request->validated('waste_type_id');
@@ -82,16 +98,25 @@ class WasteReceiverController extends Controller
                         ]);
                     }
 
+                    $wasteGeneratorsCount = WasteGenerator::where('pickup_id', $pickup->pickup_id)
+                        ->distinct('waste_type_id')
+                        ->count('waste_type_id');
+
+                    $wasteReceiversCount = WasteReceiver::where('pickup_id', $pickup->pickup_id)
+                        ->distinct('waste_type_id')
+                        ->count('waste_type_id');
+
+                    $status = ($wasteReceiversCount >= $wasteGeneratorsCount) ? 'Received' : 'Partial Received';
+
                     $customerSchedule = Schedule::where('schedule_id', $pickup->schedule_id)
                         ->where('customer_id', $pickup->customer_id)
                         ->first();
 
                     $customerSchedule->update([
-                        'status' => 'Received'
+                        'status' => $status
                     ]);
                 }
             }
-
 
             return response()->json([
                 'message' => 'Waste receiver created successfully',
