@@ -356,16 +356,10 @@
                                             $pickup->wasteDisposalTreatment->signature ?? null;
                                     @endphp
 
-                                    @if (
-                                        $companyRepSignature != null &&
-                                            $wasteTransporterSignature != null &&
-                                            $wasteReceiverSignature != null &&
-                                            $wasteDisposalTreatmentSignature != null)
-                                        <a href="{{ route('pickups.print-manifest', $pickup) }}" class="btn btn-primary"
-                                            style="width:200px;margin-top:50px;" target="_blank">
-                                            Download
-                                        </a>
-                                    @endif
+                                    <a href="{{ route('pickups.print-manifest', $pickup) }}" class="btn btn-primary"
+                                        style="width:200px;margin-top:50px;" target="_blank">
+                                        Download
+                                    </a>
                                 </div>
                             </div>
                         </form>

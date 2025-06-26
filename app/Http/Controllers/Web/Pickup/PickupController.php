@@ -346,34 +346,52 @@ class PickupController extends Controller
                 $logoSrc = null;
             }
 
-            $repPath = public_path('storage/images/companyRep/' . $pickup->companyRep->signature ?? '');
-            if (file_exists($repPath)) {
-                $repData = base64_encode(file_get_contents($repPath));
-                $repSrc = 'data: ' . mime_content_type($repPath) . ';base64,' . $repData;
+            if (isset($pickup->companyRep) && $pickup->companyRep->signature) {
+                $repPath = public_path('storage/images/companyRep/' . $pickup->companyRep->signature);
+                if (file_exists($repPath)) {
+                    $repData = base64_encode(file_get_contents($repPath));
+                    $repSrc = 'data: ' . mime_content_type($repPath) . ';base64,' . $repData;
+                } else {
+                    $repSrc = null;
+                }
             } else {
                 $repSrc = null;
             }
 
-            $transporterPath = public_path('storage/images/transporter/' . $pickup->wasteTransporter->signature ?? '');
-            if (file_exists($transporterPath)) {
-                $transporterData = base64_encode(file_get_contents($transporterPath));
-                $transporterSrc = 'data: ' . mime_content_type($transporterPath) . ';base64,' . $transporterData;
+            if (isset($pickup->wasteTransporter) && $pickup->wasteTransporter->signature) {
+                $transporterPath = public_path('storage/images/transporter/' . $pickup->wasteTransporter->signature);
+                if (file_exists($transporterPath)) {
+                    $transporterData = base64_encode(file_get_contents($transporterPath));
+                    $transporterSrc = 'data: ' . mime_content_type($transporterPath) . ';base64,' . $transporterData;
+                } else {
+                    $transporterSrc = null;
+                }
             } else {
                 $transporterSrc = null;
             }
 
-            $receiverPath = public_path('storage/images/receiver/' . $pickup->wasteReceiver->first()?->signature ?? '');
-            if (file_exists($receiverPath)) {
-                $receiverData = base64_encode(file_get_contents($receiverPath));
-                $receiverSrc = 'data: ' . mime_content_type($receiverPath) . ';base64,' . $receiverData;
+
+            if (isset($pickup->wasteReceiver) &&  $pickup->wasteReceiver->first()?->signature) {
+                $receiverPath = public_path('storage/images/receiver/' . $pickup->wasteReceiver->first()?->signature);
+                if (file_exists($receiverPath)) {
+                    $receiverData = base64_encode(file_get_contents($receiverPath));
+                    $receiverSrc = 'data: ' . mime_content_type($receiverPath) . ';base64,' . $receiverData;
+                } else {
+                    $receiverSrc = null;
+                }
             } else {
                 $receiverSrc = null;
             }
 
-            $disposalTreatmentPath = public_path('storage/images/disposalTreatment/' . $pickup->wasteDisposalTreatment->signature ?? '');
-            if (file_exists($disposalTreatmentPath)) {
-                $disposalTreatmentData = base64_encode(file_get_contents($disposalTreatmentPath));
-                $disposalTreatmentSrc = 'data: ' . mime_content_type($disposalTreatmentPath) . ';base64,' . $disposalTreatmentData;
+
+            if (isset($pickup->wasteDisposalTreatment) && $pickup->wasteDisposalTreatment->signature) {
+                $disposalTreatmentPath = public_path('storage/images/disposalTreatment/' . $pickup->wasteDisposalTreatment->signature);
+                if (file_exists($disposalTreatmentPath)) {
+                    $disposalTreatmentData = base64_encode(file_get_contents($disposalTreatmentPath));
+                    $disposalTreatmentSrc = 'data: ' . mime_content_type($disposalTreatmentPath) . ';base64,' . $disposalTreatmentData;
+                } else {
+                    $disposalTreatmentSrc  = null;
+                }
             } else {
                 $disposalTreatmentSrc  = null;
             }

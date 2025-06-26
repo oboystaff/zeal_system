@@ -17,7 +17,8 @@ class WasteTransporterController extends Controller
     public function index()
     {
         try {
-            $data = WasteTransporter::with(['pickup.schedule', 'vehicle', 'driver'])->get();
+            $data = WasteTransporter::with(['pickup.schedule', 'vehicle', 'driver', 'pickup.customer'])
+                ->get();
 
             return response()->json([
                 'message' => 'Get all waste transporters',

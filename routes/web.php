@@ -169,6 +169,7 @@ Route::group(['prefix' => 'report', 'middleware' => 'auth:sanctum'], function ()
     Route::get('/schedule-report', [Report\ScheduleReportController::class, 'index'])->name('schedule-reports.index');
     Route::get('/pickup-report', [Report\PickupReportController::class, 'index'])->name('pickup-reports.index');
     Route::get('/waste-management-report', [Report\WasteManagementReportController::class, 'index'])->name('waste-management-reports.index');
+    Route::get('/waste-tracking-report', [Report\WasteTrackingLogReportController::class, 'index'])->name('waste-tracking-reports.index');
     Route::post('/customer-graph', [Report\CustomerReportController::class, 'graph'])->name('customer-reports.graph');
     Route::post('/vehicle-graph', [Report\VehicleReportController::class, 'graph'])->name('vehicle-reports.graph');
     Route::post('/driver-graph', [Report\DriverReportController::class, 'graph'])->name('driver-reports.graph');

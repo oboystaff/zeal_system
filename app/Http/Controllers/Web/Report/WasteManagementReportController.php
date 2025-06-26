@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\HandlingDisposition;
 use Illuminate\Http\Request;
 use App\Models\Pickup;
-use Psr\Log\NullLogger;
 
 class WasteManagementReportController extends Controller
 {
@@ -65,8 +64,8 @@ class WasteManagementReportController extends Controller
                             'transporter' => $pickup->wasteTransporter->transporter->name ?? '---',
                             'driver' => $pickup->wasteTransporter->driver->name ?? '---',
                             'vehicle' => $pickup->wasteTransporter->vehicle->vehicle_number ?? '---',
-                            'received_by' => $pickup->wasteReceiver->receivedBy->name ?? 'N/A',
-                            'receiving_location' => $pickup->wasteReceiver->locationType->name ?? 'N/A',
+                            'received_by' => $pickup->wasteReceiver->first()?->receivedBy->name ?? 'N/A',
+                            'receiving_location' => $pickup->wasteReceiver->first()?->locationType->name ?? 'N/A',
                             'treatment_location' => !isset($pickup->wasteDisposalTreatment->authorizedBy) ?
                                 $pickup->wasteDisposalTreatment->location->name ?? '' : '---',
                             'disposal_location' => isset($pickup->wasteDisposalTreatment->authorizedBy) ?

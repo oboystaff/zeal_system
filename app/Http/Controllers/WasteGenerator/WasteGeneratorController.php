@@ -31,28 +31,34 @@ class WasteGeneratorController extends Controller
             if (!empty($request->waste_type_id)) {
                 $data = $request->validated();
                 $count = count($data['waste_type_id']);
-
                 for ($i = 0; $i < $count; $i++) {
                     $pickupExist = WasteGenerator::where('pickup_id', $data['pickup_id'])
                         ->where('waste_type_id', $data['waste_type_id'][$i])
                         ->first();
-
                     if (!empty($pickupExist)) {
                         return response()->json([
                             'message' => 'Pickup already exist for this schedule'
                         ], 422);
                     }
 
+                    $containerNumber = is_array($data['container_number'])
+                        ? ($data['container_number'][$i] ?? null)
+                        : $data['container_number'] ?? null;
+
+                    $opContainerNumber = is_array($data['op_container_number'])
+                        ? ($data['op_container_number'][$i] ?? null)
+                        : $data['op_container_number'] ?? null;
+
                     $wasteGenerator = WasteGenerator::create([
                         'pickup_id' => $data['pickup_id'] ?? null,
                         'waste_type_id' => $data['waste_type_id'][$i] ?? null,
-                        'container_number' => $data['container_number'] ?? null,
+                        'container_number' => $containerNumber,
                         'epa_waste_code' => $data['epa_waste_code'][$i] ?? null,
                         'hazard_class_id' => $data['hazard_class_id'][$i] ?? null,
                         'waste_received' => $data['waste_received'][$i] ?? null,
                         'waste_received_unit' => $data['waste_received_unit'][$i] ?? null,
                         'waste_received_pcs' => $data['waste_received_pcs'][$i] ?? null,
-                        'op_container_number' => $data['op_container_number'] ?? null,
+                        'op_container_number' => $opContainerNumber,
                         'op_waste_received' => $data['op_waste_received'][$i] ?? null,
                         'op_waste_received_unit' => $data['op_waste_received_unit'][$i] ?? null,
                         'op_waste_received_pcs' => $data['op_waste_received_pcs'][$i] ?? null,
@@ -61,13 +67,14 @@ class WasteGeneratorController extends Controller
                     ]);
                 }
             }
-
             return response()->json([
                 'message' => 'Waste generator created successfully',
-                'data' => 'Number of waste generators pushed ' . $count
+                'data' => 'Number of waste generators pushed ' . ($count ?? 0)
             ]);
         } catch (\Exception $ex) {
-            return $ex->getMessage();
+            return response()->json([
+                'message' => 'An error occurred: ' . $ex->getMessage()
+            ], 500);
         }
     }
 

@@ -25,6 +25,16 @@ class WasteGenerator extends Model
         return $this->belongsTo(WasteType::class, 'waste_type_id');
     }
 
+    public function wasteTransporter()
+    {
+        return $this->belongsTo(WasteTransporter::class, 'pickup_id', 'pickup_id');
+    }
+
+    public function wasteReceivers()
+    {
+        return $this->hasMany(WasteReceiver::class, 'pickup_id', 'pickup_id');
+    }
+
     public function hazardClass()
     {
         return $this->belongsTo(HazardClass::class, 'hazard_class_id');

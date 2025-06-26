@@ -32,7 +32,8 @@ class CompanyRepController extends Controller
 
             if (!empty($pickupExist)) {
                 return response()->json([
-                    'message' => 'Pickup confirmation already exist for this schedule'
+                    'message' => 'Pickup confirmation already exist for this schedule',
+                    'company_rep_id' => $pickupExist->id ?? ''
                 ], 422);
             }
 

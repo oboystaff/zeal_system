@@ -153,7 +153,7 @@
                             <td colspan="6"><b>Name of Company Rep.:</b>
                                 {{ $pickup->companyRep->name ?? '' }}</td>
 
-                            @if (isset($pickup->companyRep->signature))
+                            @if (isset($pickup->companyRep) && isset($pickup->companyRep->signature))
                                 <td colspan="7"><b>Signature:</b>
                                     @if ($imageSrc['repSrc'] !== null)
                                         <img src="{{ $imageSrc['repSrc'] }}" height="50" width="150">
@@ -181,7 +181,7 @@
                             </td>
                         </tr>
                         <tr>
-                            @if (isset($pickup->wasteTransporter->transporter))
+                            @if (isset($pickup->wasteTransporter) && isset($pickup->wasteTransporter->transporter))
                                 <td colspan="6"><b>Name of
                                         Transporter:</b>
                                     {{ $pickup->wasteTransporter->transporter->name ?? '' }}
@@ -190,7 +190,7 @@
                                 <td colspan="7"><b>Name of Transporter:</b> Zoil Services Limited</td>
                             @endif
 
-                            @if (isset($pickup->wasteTransporter->vehicle))
+                            @if (isset($pickup->wasteTransporter) && isset($pickup->wasteTransporter->vehicle))
                                 <td colspan="12"><b>Vehicle No.:</b>
                                     {{ $pickup->wasteTransporter->vehicle->vehicle_number ?? '' }}</td>
                             @else
@@ -198,14 +198,14 @@
                             @endif
                         </tr>
                         <tr>
-                            @if (isset($pickup->wasteTransporter->driver))
+                            @if (isset($pickup->wasteTransporter) && isset($pickup->wasteTransporter->driver))
                                 <td colspan="6"><b>Driver Name:</b>
                                     {{ $pickup->wasteTransporter->driver->name ?? '' }}</td>
                             @else
                                 <td colspan="6"><b>Driver Name:</b> N/A</td>
                             @endif
 
-                            @if (isset($pickup->wasteTransporter->signature))
+                            @if (isset($pickup->wasteTransporter) && isset($pickup->wasteTransporter->signature))
                                 <td colspan="7"><b>Signature:</b>
                                     @if ($imageSrc['transporterSrc'] !== null)
                                         <img src="{{ $imageSrc['transporterSrc'] }}" height="50" width="150">
@@ -218,10 +218,10 @@
                             @endif
                         </tr>
                         <tr>
-                            @if (isset($pickup->wasteTransporter->driver))
+                            @if (isset($pickup->wasteTransporter) && isset($pickup->wasteTransporter->driver))
                                 <td colspan="6"><b>Telephone:</b>
                                     {{ $pickup->wasteTransporter->driver->phone ?? '' }}</td>
-                            @elseif (isset($pickup->wasteTransporter->transporter))
+                            @elseif (isset($pickup->wasteTransporter) && isset($pickup->wasteTransporter->transporter))
                                 <td colspan="6"><b>Telephone:</b>
                                     {{ $pickup->wasteTransporter->transporter->phone ?? '' }}</td>
                             @else
@@ -268,7 +268,10 @@
                                 {{ $pickup->wasteReceiver->first()?->receivedBy->name ?? '' }}
                             </td>
 
-                            @if (isset($pickup->wasteReceiver->first()?->signature))
+                            @php
+                                $wasteReceiverFirst = $pickup->wasteReceiver->first();
+                            @endphp
+                            @if (isset($wasteReceiverFirst) && isset($wasteReceiverFirst->signature))
                                 <td colspan="7"><b>Signature:</b>
                                     @if ($imageSrc['receiverSrc'] !== null)
                                         <img src="{{ $imageSrc['receiverSrc'] }}" height="50" width="150">
@@ -325,7 +328,7 @@
                                 </b>{{ $pickup->wasteDisposalTreatment->created_at ?? '' }}
                             </td>
 
-                            @if (isset($pickup->wasteDisposalTreatment->signature))
+                            @if (isset($pickup->wasteDisposalTreatment) && isset($pickup->wasteDisposalTreatment->signature))
                                 <td colspan="7"><b>Signature:</b>
                                     @if ($imageSrc['disposalTreatmentSrc'] !== null)
                                         <img src="{{ $imageSrc['disposalTreatmentSrc'] }}" height="50"
