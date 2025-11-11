@@ -19,6 +19,7 @@ use App\Http\Controllers\Web\Pickup;
 use App\Http\Controllers\Web\Report;
 use App\Http\Controllers\Web\Role;
 use App\Http\Controllers\Web\Permission;
+use App\Http\Controllers\Web\Certificate;
 
 
 /*
@@ -195,4 +196,9 @@ Route::group(['prefix' => 'permission', 'middleware' => 'auth:sanctum'], functio
     Route::get('/edit/{permission}', [Permission\PermissionController::class, 'edit'])->name('permissions.edit');
     Route::post('/create', [Permission\PermissionController::class, 'store'])->name('permissions.store');
     Route::post('/update/{permission}', [Permission\PermissionController::class, 'update'])->name('permissions.update');
+});
+
+Route::group(['prefix' => 'certificate', 'middleware' => 'auth:sanctum'], function () {
+    Route::get('/', [Certificate\CertificateController::class, 'index'])->name('certificates.index');
+    Route::get('/data', [Certificate\CertificateController::class, 'getCertificates'])->name('certificates.data');
 });

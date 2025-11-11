@@ -8,7 +8,17 @@ use App\Models\WasteGenerator;
 use App\Models\WasteTransporter;
 use App\Models\WasteReceiver;
 use App\Models\CompanyRep;
+use App\Models\Customer;
+use App\Models\Driver;
+use App\Models\HandlingDisposition;
+use App\Models\HazardClass;
+use App\Models\LocationType;
+use App\Models\Site;
+use App\Models\Transporter;
+use App\Models\User;
+use App\Models\Vehicle;
 use App\Models\WasteDisposalTreatment;
+use App\Models\WasteType;
 use Illuminate\Http\Request;
 use Mpdf\Mpdf;
 
@@ -85,7 +95,30 @@ class PickupController extends Controller
 
     public function edit(Pickup $pickup)
     {
-        return view('pickups.edit', compact('pickup'));
+        $wasteTypes = WasteType::orderBy('name', 'ASC')->get();
+        $hazardClasses = HazardClass::orderBy('name', 'ASC')->get();
+        $handlingDispositions = HandlingDisposition::orderBy('name', 'ASC')->get();
+        $dispositionLocations = LocationType::orderBy('name', 'ASC')->get();
+        $companies = Customer::orderBy('name', 'ASC')->get();
+        $sites = Site::orderBy('name', 'ASC')->get();
+        $transporters = Transporter::orderBy('name', 'ASC')->get();
+        $vehicles = Vehicle::orderBy('vehicle_number', 'ASC')->get();
+        $drivers = Driver::orderBy('name', 'ASC')->get();
+        $users = User::orderBy('name', 'ASC')->get();
+
+        return view('pickups.edit', compact(
+            'pickup',
+            'wasteTypes',
+            'hazardClasses',
+            'handlingDispositions',
+            'dispositionLocations',
+            'companies',
+            'sites',
+            'transporters',
+            'vehicles',
+            'drivers',
+            'users'
+        ));
     }
 
     public function update(Request $request, Pickup $pickup)
@@ -128,24 +161,27 @@ class PickupController extends Controller
 
         // Update customer information if exists
         if ($pickup->customer) {
-            $pickup->customer->update([
-                'name' => $request->customer_name,
+            $pickup->update([
+                'customer_id' => $request->customer_name,
             ]);
         }
 
         // Update site information if exists
         if ($pickup->schedule && $pickup->schedule->site) {
-            $pickup->schedule->site->update([
-                'name' => $request->site_name,
+            $pickup->schedule->update([
+                'site_id' => $request->site_name,
             ]);
         }
 
         // Update company rep information
         if ($pickup->companyRep) {
-            $pickup->companyRep->update([
+            $companyRepData = [
                 'name' => $request->company_rep_name,
                 'phone' => $request->company_rep_phone,
-            ]);
+                'created_at' => $request->company_rep_date
+            ];
+
+            $pickup->companyRep->update($companyRepData);
 
             // Handle signature upload
             if ($request->hasFile('company_rep_signature')) {
@@ -161,31 +197,15 @@ class PickupController extends Controller
         // Update waste transporter information
         if ($pickup->wasteTransporter) {
             // Update transporter if exists
-            if ($pickup->wasteTransporter->transporter) {
-                $pickup->wasteTransporter->transporter->update([
-                    'name' => $request->transporter_name,
-                    'phone' => $request->transporter_phone,
-                ]);
-            }
-
-            // Update vehicle if exists
-            if ($pickup->wasteTransporter->vehicle) {
-                $pickup->wasteTransporter->vehicle->update([
-                    'vehicle_number' => $request->vehicle_number,
-                ]);
-            }
-
-            // Update driver if exists
-            if ($pickup->wasteTransporter->driver) {
-                $pickup->wasteTransporter->driver->update([
-                    'name' => $request->driver_name,
-                    'phone' => $request->transporter_phone,
-                ]);
-            }
-
-            $pickup->wasteTransporter->update([
+            $wasteTransporterData = [
+                'transporter_id' => $request->transporter_name,
+                'vehicle_id' => $request->vehicle_number,
+                'driver_id' => $request->driver_name,
                 'accuracy_decleration' => $request->transporter_accuracy_declaration,
-            ]);
+                'created_at' => $request->transporter_date
+            ];
+
+            $pickup->wasteTransporter->update($wasteTransporterData);
 
             // Handle signature upload
             if ($request->hasFile('transporter_signature')) {
@@ -202,20 +222,14 @@ class PickupController extends Controller
         if ($pickup->wasteReceiver && $pickup->wasteReceiver->count() > 0) {
             // Loop through each waste receiver
             foreach ($pickup->wasteReceiver as $wasteReceiver) {
-                // Update location type if exists
-                if ($wasteReceiver->locationType) {
-                    $wasteReceiver->locationType->update([
-                        'name' => $request->receiving_location,
-                    ]);
-                }
+                $wasteReceiverData = [
+                    'location_type_id' => $request->receiving_location,
+                    'received_by' => $request->receiver_name,
+                    'accuracy_decleration' => $request->accuracy_declaration,
+                    'created_at' => $request->receiver_date
+                ];
 
-                // Update received by if exists
-                if ($wasteReceiver->receivedBy) {
-                    $wasteReceiver->receivedBy->update([
-                        'name' => $request->receiver_name,
-                        'phone' => $request->receiver_phone,
-                    ]);
-                }
+                $wasteReceiver->update($wasteReceiverData);
             }
 
             // Handle signature upload - apply to all waste receivers for this pickup
@@ -232,26 +246,17 @@ class PickupController extends Controller
                 }
             }
         }
-
+        $data = [];
         // Update waste disposal treatment information
         if ($pickup->wasteDisposalTreatment) {
-            // Update location if exists
-            if ($pickup->wasteDisposalTreatment->location) {
-                $pickup->wasteDisposalTreatment->location->update([
-                    'name' => $request->disposal_location,
-                ]);
-            }
-
-            // Update authorized by if exists
-            if ($pickup->wasteDisposalTreatment->authorizedBy) {
-                $pickup->wasteDisposalTreatment->authorizedBy->update([
-                    'name' => $request->authorized_person,
-                ]);
-            }
-
-            $pickup->wasteDisposalTreatment->update([
+            $wasteDisposalTreatmentData = [
+                'location_type_id' => $request->disposal_location,
+                'authorized_by' => $request->authorized_person,
                 'quantity_disposed' => $request->quantity_disposed,
-            ]);
+                'created_at' => $request->disposal_date
+            ];
+
+            $pickup->wasteDisposalTreatment->update($wasteDisposalTreatmentData);
 
             // Handle signature upload
             if ($request->hasFile('disposal_signature')) {
@@ -268,10 +273,14 @@ class PickupController extends Controller
         if ($request->has('waste_generator_ids')) {
             foreach ($request->waste_generator_ids as $index => $id) {
                 $wasteGenerator = WasteGenerator::find($id);
+
                 if ($wasteGenerator) {
                     // Update container numbers
-                    $wasteGenerator->update([
+                    $wasteGeneratorData = [
+                        'waste_type_id' => $request->waste_types[$index] ?? '',
                         'container_number' => $request->container_numbers[$index] ?? 'N/A',
+                        'epa_waste_code' => $request->epa_waste_codes[$index] ?? '',
+                        'hazard_class_id' => $request->hazard_classes[$index] ?? '',
                         'waste_received' => $request->waste_received[$index] ?? '',
                         'waste_received_unit' => $request->waste_received_unit[$index] ?? '',
                         'waste_received_pcs' => $request->waste_received_pcs[$index] ?? '',
@@ -279,36 +288,11 @@ class PickupController extends Controller
                         'op_waste_received' => $request->op_waste_received[$index] ?? '',
                         'op_waste_received_unit' => $request->op_waste_received_unit[$index] ?? '',
                         'op_waste_received_pcs' => $request->op_waste_received_pcs[$index] ?? '',
-                    ]);
+                        'handling_disposition_id' => $request->handling_dispositions[$index] ?? '',
+                        'disposition_location_id' => $request->disposition_locations[$index] ?? ''
+                    ];
 
-                    // Update waste type if exists
-                    if ($wasteGenerator->wasteType) {
-                        $wasteGenerator->wasteType->update([
-                            'name' => $request->waste_types[$index] ?? '',
-                            'epa_waste_code' => $request->epa_waste_codes[$index] ?? '',
-                        ]);
-                    }
-
-                    // Update hazard class if exists
-                    if ($wasteGenerator->hazardClass) {
-                        $wasteGenerator->hazardClass->update([
-                            'name' => $request->hazard_classes[$index] ?? '',
-                        ]);
-                    }
-
-                    // Update handling disposition if exists
-                    if ($wasteGenerator->handlingDisposition) {
-                        $wasteGenerator->handlingDisposition->update([
-                            'name' => $request->handling_dispositions[$index] ?? '',
-                        ]);
-                    }
-
-                    // Update location if exists
-                    if ($wasteGenerator->location) {
-                        $wasteGenerator->location->update([
-                            'name' => $request->locations[$index] ?? '',
-                        ]);
-                    }
+                    $wasteGenerator->update($wasteGeneratorData);
                 }
             }
         }

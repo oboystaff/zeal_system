@@ -92,13 +92,27 @@
                                         <tr>
                                             <td colspan="6">
                                                 <b>Name of Company:</b>
-                                                <input type="text" name="customer_name" class="form-control"
-                                                    value="{{ $pickup->customer->name ?? '' }}">
+                                                <select name="customer_name" class="form-control">
+                                                    <option value="">Select Company Name</option>
+                                                    @foreach ($companies as $company)
+                                                        <option value="{{ $company->customer_id }}"
+                                                            {{ isset($pickup->customer_id) && $pickup->customer_id == $company->customer_id ? 'selected' : '' }}>
+                                                            {{ $company->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </td>
                                             <td colspan="7">
                                                 <b>Site Location:</b>
-                                                <input type="text" name="site_name" class="form-control"
-                                                    value="{{ $pickup->schedule->site->name ?? '' }}">
+                                                <select name="site_name" class="form-control">
+                                                    <option value="">Select Site Location</option>
+                                                    @foreach ($sites as $site)
+                                                        <option value="{{ $site->id }}"
+                                                            {{ isset($pickup->schedule_id) && $pickup->schedule->site_id == $site->id ? 'selected' : '' }}>
+                                                            {{ $site->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </td>
                                         </tr>
                                         <tr>
@@ -126,8 +140,18 @@
                                         @foreach ($pickup->wasteGenerator as $index => $pw)
                                             <tr>
                                                 <td>
-                                                    <input type="text" name="waste_types[{{ $index }}]"
-                                                        class="form-control" value="{{ $pw->wasteType->name ?? '' }}">
+                                                    <select name="waste_types[{{ $index }}]"
+                                                        class="form-control waste-type-select">
+                                                        <option value="">Select Waste Type</option>
+                                                        @foreach ($wasteTypes as $wasteType)
+                                                            <option value="{{ $wasteType->id }}"
+                                                                {{ isset($pw->wasteType) && $pw->wasteType->id == $wasteType->id ? 'selected' : '' }}
+                                                                epa_waste_code="{{ $wasteType->epa_waste_code }}">
+                                                                {{ $wasteType->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+
                                                     <input type="hidden" name="waste_generator_ids[{{ $index }}]"
                                                         value="{{ $pw->id }}">
                                                 </td>
@@ -138,11 +162,19 @@
                                                 <td>
                                                     <input type="text" name="epa_waste_codes[{{ $index }}]"
                                                         class="form-control"
-                                                        value="{{ $pw->wasteType->epa_waste_code ?? '' }}">
+                                                        value="{{ $pw->wasteType->epa_waste_code ?? '' }}" readonly>
                                                 </td>
                                                 <td>
-                                                    <input type="text" name="hazard_classes[{{ $index }}]"
-                                                        class="form-control" value="{{ $pw->hazardClass->name ?? '' }}">
+                                                    <select name="hazard_classes[{{ $index }}]"
+                                                        class="form-control">
+                                                        <option value="">Select Hazard Class</option>
+                                                        @foreach ($hazardClasses as $hazardClass)
+                                                            <option value="{{ $hazardClass->id }}"
+                                                                {{ isset($pw->hazardClass) && $pw->hazardClass->id == $hazardClass->id ? 'selected' : '' }}>
+                                                                {{ $hazardClass->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
                                                 </td>
                                                 <td>
                                                     <input type="text" name="waste_received[{{ $index }}]"
@@ -177,13 +209,28 @@
                                                         value="{{ $pw->op_waste_received_pcs ?? '' }}">
                                                 </td>
                                                 <td>
-                                                    <input type="text" name="handling_dispositions[{{ $index }}]"
-                                                        class="form-control"
-                                                        value="{{ $pw->handlingDisposition->name ?? '' }}">
+                                                    <select name="handling_dispositions[{{ $index }}]"
+                                                        class="form-control">
+                                                        <option value="">Select Handling Disposition</option>
+                                                        @foreach ($handlingDispositions as $handlingDisposition)
+                                                            <option value="{{ $handlingDisposition->id }}"
+                                                                {{ isset($pw->handlingDisposition) && $pw->handlingDisposition->id == $handlingDisposition->id ? 'selected' : '' }}>
+                                                                {{ $handlingDisposition->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
                                                 </td>
                                                 <td>
-                                                    <input type="text" name="locations[{{ $index }}]"
-                                                        class="form-control" value="{{ $pw->location->name ?? '' }}">
+                                                    <select name="disposition_locations[{{ $index }}]"
+                                                        class="form-control">
+                                                        <option value="">Select Location</option>
+                                                        @foreach ($dispositionLocations as $dispositionLocation)
+                                                            <option value="{{ $dispositionLocation->id }}"
+                                                                {{ isset($pw->location) && $pw->location->id == $dispositionLocation->id ? 'selected' : '' }}>
+                                                                {{ $dispositionLocation->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
                                                 </td>
                                             </tr>
                                         @endforeach
@@ -235,20 +282,42 @@
                                         <tr>
                                             <td colspan="6">
                                                 <b>Name of Transporter:</b>
-                                                <input type="text" name="transporter_name" class="form-control"
-                                                    value="{{ $pickup->wasteTransporter->transporter->name ?? 'Zoil Services Limited' }}">
+                                                <select name="transporter_name" class="form-control">
+                                                    <option value="">Select Transporter</option>
+                                                    @foreach ($transporters as $transporter)
+                                                        <option value="{{ $transporter->transporter_id }}"
+                                                            {{ isset($pickup->wasteTransporter) && $pickup->wasteTransporter->transporter_id == $transporter->transporter_id ? 'selected' : '' }}>
+                                                            {{ $transporter->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </td>
                                             <td colspan="7">
                                                 <b>Vehicle No.:</b>
-                                                <input type="text" name="vehicle_number" class="form-control"
-                                                    value="{{ $pickup->wasteTransporter->vehicle->vehicle_number ?? 'N/A' }}">
+                                                <select name="vehicle_number" class="form-control">
+                                                    <option value="">Select Vehicle</option>
+                                                    @foreach ($vehicles as $vehicle)
+                                                        <option value="{{ $vehicle->vehicle_number }}"
+                                                            {{ isset($pickup->wasteTransporter) && $pickup->wasteTransporter->vehicle_id == $vehicle->vehicle_number ? 'selected' : '' }}>
+                                                            {{ $vehicle->vehicle_number }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </td>
                                         </tr>
                                         <tr>
                                             <td colspan="6">
                                                 <b>Driver Name:</b>
-                                                <input type="text" name="driver_name" class="form-control"
-                                                    value="{{ $pickup->wasteTransporter->driver->name ?? 'N/A' }}">
+                                                <select name="driver_name" class="form-control driver-select">
+                                                    <option value="">Select Driver</option>
+                                                    @foreach ($drivers as $driver)
+                                                        <option value="{{ $driver->driver_id }}"
+                                                            {{ isset($pickup->wasteTransporter) && $pickup->wasteTransporter->driver_id == $driver->driver_id ? 'selected' : '' }}
+                                                            phone="{{ $driver->phone ?? 'N/A' }}">
+                                                            {{ $driver->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </td>
                                             <td colspan="7">
                                                 <b>Signature:</b>
@@ -266,7 +335,8 @@
                                             <td colspan="6">
                                                 <b>Telephone:</b>
                                                 <input type="text" name="transporter_phone" class="form-control"
-                                                    value="{{ $pickup->wasteTransporter->driver->phone ?? ($pickup->wasteTransporter->transporter->phone ?? 'N/A') }}">
+                                                    value="{{ $pickup->wasteTransporter->driver->phone ?? ($pickup->wasteTransporter->transporter->phone ?? 'N/A') }}"
+                                                    readonly>
                                             </td>
                                             <td colspan="7">
                                                 <b>Date:</b>
@@ -282,9 +352,15 @@
                                                 receiver and have verified that the information in <span
                                                     style="font-weight:bold">PART A</span> is accurate and
                                                 complete.
-                                                <input type="text" name="transporter_accuracy_declaration"
-                                                    class="form-control"
-                                                    value="{{ $pickup->wasteTransporter->accuracy_decleration ?? '' }}">
+                                                <select name="transporter_accuracy_declaration" class="form-control">
+                                                    <option value="">Select Accuracy Declaration</option>
+                                                    <option value="Yes"
+                                                        {{ isset($pickup->wasteTransporter) && $pickup->wasteTransporter->accuracy_decleration == 'Yes' ? 'selected' : '' }}>
+                                                        Yes</option>
+                                                    <option value="No"
+                                                        {{ isset($pickup->wasteTransporter) && $pickup->wasteTransporter->accuracy_decleration == 'No' ? 'selected' : '' }}>
+                                                        No</option>
+                                                </select>
                                             </td>
                                         </tr>
 
@@ -300,38 +376,94 @@
                                         <tr>
                                             <td colspan="13">
                                                 <b>Receiving location (Site Name and Address):</b>
-                                                <input type="text" name="receiving_location" class="form-control"
-                                                    value="{{ $pickup->wasteReceiver->first()?->locationType->name ?? '' }}">
+                                                <select name="receiving_location" class="form-control">
+                                                    <option value="">Select Receiving Location</option>
+                                                    @foreach ($dispositionLocations as $dispositionLocation)
+                                                        <option value="{{ $dispositionLocation->id }}"
+                                                            {{ isset($pickup->wasteReceiver) && $pickup->wasteReceiver->first()?->location_type_id == $dispositionLocation->id ? 'selected' : '' }}>
+                                                            {{ $dispositionLocation->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </td>
                                         </tr>
                                         <tr>
+                                            <th colspan="7">Waste Type</th>
+                                            <th colspan="6">Disposition Location</th>
+                                        </tr>
+                                        @foreach ($pickup->wasteReceiver as $index => $wr)
+                                            <tr>
+                                                <td colspan="7">{{ $wr->wasteType->name ?? 'N/A' }}</td>
+                                                <td colspan="6">{{ $wr->locationType->name ?? 'N/A' }}</td>
+                                            </tr>
+                                        @endforeach
+                                        <tr>
                                             <td colspan="6">
                                                 <b>Name:</b>
-                                                <input type="text" name="receiver_name" class="form-control"
-                                                    value="{{ $pickup->wasteReceiver->first()?->receivedBy->name ?? '' }}">
+                                                <select name="receiver_name" class="form-control receiver-select">
+                                                    <option value="">Select Receiver Name</option>
+                                                    @foreach ($users as $user)
+                                                        <option value="{{ $user->id }}"
+                                                            {{ isset($pickup->wasteReceiver) && $pickup->wasteReceiver->first()?->received_by == $user->id ? 'selected' : '' }}
+                                                            receiver_phone="{{ $user->phone }}">
+                                                            {{ $user->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </td>
                                             <td colspan="7">
                                                 <b>Signature:</b>
                                                 @if (isset($pickup->wasteReceiver->first()?->signature))
                                                     <img src="{{ asset('storage/images/receiver/' . $pickup->wasteReceiver->first()?->signature) }}"
-                                                        height="50" width="150">
+                                                        height="50" width="150" class="d-block mb-2">
                                                 @else
-                                                    N/A
+                                                    <span class="d-block mb-2">N/A</span>
                                                 @endif
-                                                <input type="file" name="receiver_signature"
-                                                    class="form-control mt-2">
+                                                <input type="file" name="receiver_signature" class="form-control">
                                             </td>
                                         </tr>
                                         <tr>
                                             <td colspan="6">
                                                 <b>Telephone:</b>
                                                 <input type="text" name="receiver_phone" class="form-control"
-                                                    value="{{ $pickup->wasteReceiver->first()?->receivedBy->phone ?? '' }}">
+                                                    value="{{ $pickup->wasteReceiver->first()?->receivedBy->phone ?? '' }}"
+                                                    readonly>
                                             </td>
                                             <td colspan="7">
                                                 <b>Date:</b>
                                                 <input type="date" name="receiver_date" class="form-control"
                                                     value="{{ optional($pickup->wasteReceiver->first())->created_at?->format('Y-m-d') }}">
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th colspan="4">Waste Type</th>
+                                            <th colspan="4">Quantity</th>
+                                            <th colspan="5">Handling Disposition Location</th>
+                                        </tr>
+                                        @foreach ($pickup->wasteGenerator as $index => $pw)
+                                            <tr>
+                                                <td colspan="4">{{ $pw->wasteType->name ?? 'N/A' }}</td>
+                                                <td colspan="4">{{ $pw->waste_received ?? '0.0' }}</td>
+                                                <td colspan="5">{{ $pw->location->name ?? 'N/A' }}</td>
+                                            </tr>
+                                        @endforeach
+                                        <tr>
+                                            <td colspan="13">
+                                                I declare that I have received the specified waste and quantities described
+                                                in <span style="font-weight:bold">PART A</span> for delivery to the
+                                                intended
+                                                receiver and have verified that the information in <span
+                                                    style="font-weight:bold">PART A</span> is accurate and
+                                                complete.
+                                                <select name="accuracy_declaration" class="form-control">
+                                                    <option value="">Select Accuracy Declaration</option>
+                                                    <option value="Yes"
+                                                        {{ isset($pickup->wasteReceiver) && $pickup->wasteReceiver->first()?->accuracy_decleration == 'Yes' ? 'selected' : '' }}>
+                                                        Yes</option>
+                                                    <option value="No"
+                                                        {{ isset($pickup->wasteReceiver) && $pickup->wasteReceiver->first()?->accuracy_decleration == 'No' ? 'selected' : '' }}>
+                                                        No</option>
+                                                </select>
                                             </td>
                                         </tr>
 
@@ -348,8 +480,15 @@
                                         <tr>
                                             <td colspan="13">
                                                 <b>Location:</b>
-                                                <input type="text" name="disposal_location" class="form-control"
-                                                    value="{{ $pickup->wasteDisposalTreatment->location->name ?? '' }}">
+                                                <select name="disposal_location" class="form-control">
+                                                    <option value="">Select Disposal Location</option>
+                                                    @foreach ($dispositionLocations as $dispositionLocation)
+                                                        <option value="{{ $dispositionLocation->id }}"
+                                                            {{ isset($pickup->wasteDisposalTreatment) && $pickup->wasteDisposalTreatment->first()?->location_type_id == $dispositionLocation->id ? 'selected' : '' }}>
+                                                            {{ $dispositionLocation->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </td>
                                         </tr>
                                         <tr>
@@ -379,8 +518,16 @@
                                         <tr>
                                             <td colspan="6">
                                                 <b>Name of authorized person:</b>
-                                                <input type="text" name="authorized_person" class="form-control"
-                                                    value="{{ $pickup->wasteDisposalTreatment->authorizedBy->name ?? 'N/A' }}">
+                                                <select name="authorized_person" class="form-control">
+                                                    <option value="">Select Authorizer Name</option>
+                                                    @foreach ($users as $user)
+                                                        <option value="{{ $user->id }}"
+                                                            {{ isset($pickup->wasteDisposalTreatment) && $pickup->wasteDisposalTreatment->authorized_by == $user->id ? 'selected' : '' }}
+                                                            receiver_phone="{{ $user->phone }}">
+                                                            {{ $user->name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </td>
                                             <td colspan="7">
                                                 <b>Quantity Disposed:</b>
@@ -413,4 +560,24 @@
 
 @section('page-scripts')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+
+    <script>
+        $(document).on('change', '.waste-type-select', function() {
+            let selectedOption = $(this).find('option:selected');
+            let epaCode = selectedOption.attr('epa_waste_code') || '';
+            $(this).closest('tr').find('input[name^="epa_waste_codes"]').val(epaCode);
+        });
+
+        $(document).on('change', '.driver-select', function() {
+            let selectedOption = $(this).find('option:selected');
+            let phone = selectedOption.attr('phone') || '';
+            $('input[name="transporter_phone"]').val(phone);
+        });
+
+        $(document).on('change', '.receiver-select', function() {
+            let selectedOption = $(this).find('option:selected');
+            let phone = selectedOption.attr('receiver_phone') || '';
+            $('input[name="receiver_phone"]').val(phone);
+        });
+    </script>
 @endsection

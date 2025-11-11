@@ -122,8 +122,10 @@
                     </div>
                 </div>
             </div>
-        @endsection
+        </div>
+    </div>
+@endsection
 
-        @section('page-scripts')
-            <script src="{{ asset('assets/js/report/customer-report.js?t=12345') }}"></script>
-        @endsection
+@section('page-scripts')
+    <script src="{{ asset('assets/js/report/customer-report.js?t=12345') }}"></script>
+@endsection

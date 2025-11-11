@@ -44,7 +44,7 @@ class WasteTrackingLogReportController extends Controller
                             'driver' => $generator->wasteTransporter->driver->name ?? null,
                             'vehicle_number' => $generator->wasteTransporter->vehicle_id ?? null,
                             'company_name' => $generator->pickup->customer->name ?? null,
-                            'collection_address' => $generator->location->name ?? null,
+                            'collection_address' => $generator->pickup->schedule->site->name ?? null,
                             'waste_wtn_number' => $generator->container_number,
                             'gwc_code' => $generator->epa_waste_code,
                             'quantity_kg' => $generator->waste_received_unit === 'kg' ? $generator->waste_received : 'N/A',
