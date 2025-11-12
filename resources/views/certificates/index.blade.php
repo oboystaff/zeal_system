@@ -144,7 +144,13 @@
                         {
                             data: null,
                             render: function(row) {
-                                return `<a href="#" class="btn btn-sm btn-warning">View Certificate</a>`;
+                                let month = $('select[name="month"]').val();
+                                let company = $('select[name="company"]').val();
+
+                                let url = "{{ route('certificates.print') }}" +
+                                    `?month=${month}&company=${company}`;
+
+                                return `<a href="${url}" class="btn btn-sm btn-warning" target="_blank">View Certificate</a>`;
                             }
                         }
                     ],

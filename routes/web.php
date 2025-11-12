@@ -201,4 +201,5 @@ Route::group(['prefix' => 'permission', 'middleware' => 'auth:sanctum'], functio
 Route::group(['prefix' => 'certificate', 'middleware' => 'auth:sanctum'], function () {
     Route::get('/', [Certificate\CertificateController::class, 'index'])->name('certificates.index');
     Route::get('/data', [Certificate\CertificateController::class, 'getCertificates'])->name('certificates.data');
+    Route::get('/print', [Certificate\CertificateController::class, 'print'])->name('certificates.print');
 });
