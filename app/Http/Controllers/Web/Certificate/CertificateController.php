@@ -17,65 +17,73 @@ class CertificateController extends Controller
     public function index()
     {
         $companies = Customer::orderBy('name', 'ASC')->get();
+        $sites = Site::orderBy('name', 'ASC')->get();
 
-        return view('certificates.index', compact('companies'));
+        return view('certificates.index', compact('companies', 'sites'));
     }
 
     public function getCertificates(Request $request)
     {
         $month = $request->month;
         $company = $request->company;
+        $site = $request->site;
 
-        if (!$month && !$company) {
+        if (!$month && !$company && !$site) {
             return response()->json(['data' => []]);
         }
 
         $data = DB::table('waste_generators as wg')
             ->join('pickups as p', 'wg.pickup_id', '=', 'p.pickup_id')
+            ->join('schedules as s', 'p.schedule_id', '=', 's.schedule_id')
+            ->join('sites as st', 's.site_id', '=', 'st.id')
             ->join('waste_types as wt', 'wg.waste_type_id', '=', 'wt.id')
             ->join('customers as c', 'p.customer_id', '=', 'c.customer_id')
-            ->join('location_types as lt', 'wg.disposition_location_id', '=', 'lt.id')
+            ->join('handling_dispositions as hd', 'wg.handling_disposition_id', '=', 'hd.id')
             ->select(
                 'c.name as company_name',
                 'wt.name as waste_type',
-                'lt.name as treatment_option',
+                'hd.name as treatment_option',
+                'st.name as site_name',
                 DB::raw("SUM(CASE WHEN wg.waste_received_unit = 'kg' THEN wg.waste_received ELSE 0 END) as total_kg"),
                 DB::raw("SUM(CASE WHEN wg.waste_received_unit = 'm3' THEN wg.waste_received ELSE 0 END) as total_m3")
             )
-            ->when($month, function ($query, $month) {
-                $query->whereMonth('p.created_at', $month);
-            })
-            ->when($company, function ($query, $company) {
-                $query->where('p.customer_id', $company);
-            })
-            ->groupBy('c.name', 'wt.name', 'lt.name')
+            ->whereMonth('p.created_at', $month)
+            ->where('p.customer_id', $company)
+            ->where('s.site_id', $site)
+            ->groupBy('c.name', 'wt.name', 'hd.name', 'st.name')
             ->orderBy('c.name')
             ->get();
 
         return response()->json(['data' => $data]);
     }
 
+
     public function print(Request $request)
     {
         $month = $request->month;
         $company = $request->company;
+        $site = $request->site;
 
         $data = DB::table('waste_generators as wg')
             ->join('pickups as p', 'wg.pickup_id', '=', 'p.pickup_id')
+            ->join('schedules as s', 'p.schedule_id', '=', 's.schedule_id')
+            ->join('sites as st', 's.site_id', '=', 'st.id')
             ->join('waste_types as wt', 'wg.waste_type_id', '=', 'wt.id')
             ->join('customers as c', 'p.customer_id', '=', 'c.customer_id')
-            ->join('location_types as lt', 'wg.disposition_location_id', '=', 'lt.id')
+            ->join('handling_dispositions as hd', 'wg.handling_disposition_id', '=', 'hd.id')
             ->select(
                 'c.name as company_name',
                 'wt.name as waste_type',
-                'lt.name as treatment_option',
+                'hd.name as treatment_option',
+                'st.name as site_name',
                 DB::raw("SUM(CASE WHEN wg.waste_received_unit = 'kg' THEN wg.waste_received ELSE 0 END) as total_kg"),
                 DB::raw("SUM(CASE WHEN wg.waste_received_unit = 'm3' THEN wg.waste_received ELSE 0 END) as total_m3")
             )
-            ->groupBy('c.name', 'wt.name', 'lt.name')
-            ->orderBy('c.name')
             ->whereMonth('p.created_at', $month)
             ->where('p.customer_id', $company)
+            ->where('s.site_id', $site)
+            ->groupBy('c.name', 'wt.name', 'hd.name', 'st.name')
+            ->orderBy('c.name')
             ->get();
 
         $companyName = optional($data->first())->company_name;

@@ -193,12 +193,16 @@
 
         .header4 {
             text-align: center;
-            margin-bottom: -20px;
         }
 
         .header5 {
             text-align: center;
             margin-bottom: -70px;
+        }
+
+        .header6 {
+            text-align: center;
+            margin-bottom: -20px;
         }
 
         /* Print styles */
@@ -256,10 +260,10 @@
                         <div class="header3">For the treatment and disposal of waste in
                             <strong>{{ $monthName }}, {{ date('Y') }}</strong>.
                         </div><br>
-                        <div class="header4">The waste was transferred from <strong>{{ $companyName }}'s logistics
-                                Base</strong> in <strong>{{ $site ?? 'Takoradi' }}</strong> to Zoil's site located at
-                            Nyankrom
-                            for treatment and disposal.</div><br>
+                        <div class="header4">The waste was transferred from <strong>{{ $companyName }}'s</strong> in
+                            <strong>{{ $site ?? 'Takoradi' }}</strong> to Zoil's site located at Nyankrom
+                        </div>
+                        <div class="header6">Shamma for treatment and disposal.</div><br>
                         <div class="header5">Below is the list of waste received and treatment given.</div>
                     </div>
                 </div>

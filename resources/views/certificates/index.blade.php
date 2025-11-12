@@ -16,8 +16,8 @@
                 <div class="card-body">
                     <div class="basic-form">
                         <div class="row">
-                            <div class="mb-4 col-md-6">
-                                <label class="form-label">Month</label>
+                            <div class="mb-4 col-md-4">
+                                <label class="form-label">Certificate Month</label>
                                 <select name="month" class="form-control">
                                     <option value="">Select Certificate Month</option>
                                     <option value="01">January</option>
@@ -35,13 +35,25 @@
                                 </select>
                             </div>
 
-                            <div class="mb-4 col-md-6">
-                                <label class="form-label">Company</label>
+                            <div class="mb-4 col-md-4">
+                                <label class="form-label">Company Name</label>
                                 <select name="company" class="form-control">
-                                    <option value="">Select Company</option>
+                                    <option value="">Select Company Name</option>
                                     @foreach ($companies as $company)
                                         <option value="{{ $company->customer_id }}">
                                             {{ $company->name }} ({{ $company->customer_id }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="mb-4 col-md-4">
+                                <label class="form-label">Site Name</label>
+                                <select name="site" class="form-control">
+                                    <option value="">Select Site Name</option>
+                                    @foreach ($sites as $site)
+                                        <option value="{{ $site->id }}">
+                                            {{ $site->name }} ({{ $site->company->name ?? '' }})
                                         </option>
                                     @endforeach
                                 </select>
@@ -99,6 +111,7 @@
 
                 var month = $('select[name="month"]').val();
                 var company = $('select[name="company"]').val();
+                var site = $('select[name="site"]').val();
 
                 $('#example4').DataTable().destroy();
 
@@ -109,7 +122,8 @@
                         url: "{{ route('certificates.data') }}",
                         data: {
                             month: month,
-                            company: company
+                            company: company,
+                            site: site
                         }
                     },
                     columns: [{
@@ -146,9 +160,10 @@
                             render: function(row) {
                                 let month = $('select[name="month"]').val();
                                 let company = $('select[name="company"]').val();
+                                let site = $('select[name="site"]').val();
 
                                 let url = "{{ route('certificates.print') }}" +
-                                    `?month=${month}&company=${company}`;
+                                    `?month=${month}&company=${company}&site=${site}`;
 
                                 return `<a href="${url}" class="btn btn-sm btn-warning" target="_blank">View Certificate</a>`;
                             }
