@@ -89,7 +89,7 @@ class CertificateController extends Controller
         $companyName = optional($data->first())->company_name;
         $monthName = DateTime::createFromFormat('!m', $month)->format('F');
         $company = Customer::where('customer_id', $company)->first();
-        $site = Site::where('company_id', optional($company)->id)->value('name');
+        $site = optional($data->first())->site_name;
 
         return view('certificates.certificate', compact('data', 'companyName', 'monthName', 'site'));
     }
