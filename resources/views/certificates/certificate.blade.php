@@ -184,6 +184,7 @@
         .header2 {
             text-align: center;
             font-size: 25px;
+            margin-bottom: -10px;
         }
 
         .header3 {
@@ -241,12 +242,17 @@
             <img src="{{ asset('assets/images/certificate/certificate.png') }}" alt="Certificate Template" id="certImage"
                 style="width: 1400px; height: auto;" class="certificate-image">
 
-            <div style="position:absolute;top:914px;right:40px;font-size:20px;font-weight:bold;color: #060606;">
-                {{ date('jS M, Y') }}
+            <div style="position:absolute;top:872px;right:68px;font-size:20px;font-weight:bold;color: #060606;">
+                {{ date('jS F, Y') }}
             </div>
 
-            <div style="position:absolute;top:948px;right:68px;font-size:20px;font-weight:bold;color: #060606;">
+            <div style="position:absolute;top:913px;right:68px;font-size:20px;font-weight:bold;color: #060606;">
                 {{ $certificateNumber }}
+            </div>
+
+            <div style="position:absolute;top:800px;right:550px;font-size:20px;font-weight:bold;color: #060606;">
+                <img src="{{ asset('assets/images/certificate/signature.jpeg') }}" alt="Signature" id="certImage"
+                    style="width: 150px; height: auto;" class="signature-image">
             </div>
 
             <!-- Overlayed Content -->

@@ -13,6 +13,8 @@
                     </div>
                 </div>
 
+                <input type="hidden" name="site_url" url="{{ route('certificates.site_url') }}">
+
                 <div class="card-body">
                     <div class="basic-form">
                         <div class="row">
@@ -104,6 +106,7 @@
 @endsection
 
 @section('page-scripts')
+    <script src="{{ asset('assets/js/site.js?t=12345') }}"></script>
     <script>
         $(document).ready(function() {
             $('.generate_report').on('click', function(e) {

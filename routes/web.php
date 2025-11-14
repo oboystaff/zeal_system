@@ -202,4 +202,5 @@ Route::group(['prefix' => 'certificate', 'middleware' => 'auth:sanctum'], functi
     Route::get('/', [Certificate\CertificateController::class, 'index'])->name('certificates.index');
     Route::get('/data', [Certificate\CertificateController::class, 'getCertificates'])->name('certificates.data');
     Route::get('/print', [Certificate\CertificateController::class, 'print'])->name('certificates.print');
+    Route::post('/ajax', [Certificate\CertificateController::class, 'getSite'])->name('certificates.site_url');
 });

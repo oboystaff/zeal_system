@@ -93,4 +93,24 @@ class CertificateController extends Controller
 
         return view('certificates.certificate', compact('data', 'companyName', 'monthName', 'site'));
     }
+
+    public function getSite(Request $request)
+    {
+        $sites = collect();
+        $company = Customer::where('customer_id', $request->company_id)->first();
+
+        if (empty($company)) {
+            return response()->json([
+                'message' => $sites
+            ]);
+        }
+
+        $sites = Site::orderBy('name', 'ASC')
+            ->where('company_id', $company->id)
+            ->get();
+
+        return response()->json([
+            'message' => $sites
+        ]);
+    }
 }

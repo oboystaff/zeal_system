@@ -6,7 +6,7 @@ $(document).ready(function () {
     });
 
 
-    $('select[name="company_id"]').change(function () {
+    $('select[name="company"]').change(function () {
         site($(this).val());
     });
 
@@ -26,15 +26,15 @@ $(document).ready(function () {
                 // $("#send").prop("disabled", true);
             },
             success: function (response) {
-                $("select[name='site_id']").html("");
-                $("select[name='site_id']").append("<option disabled selected>Select Site</option>");
+                $("select[name='site']").html("");
+                $("select[name='site']").append("<option disabled selected>Select Site Name</option>");
                 for (var i = 0; i < response.message.length; i++) {
-                    $("select[name='site_id']").append("<option value=" + response.message[i].id + ">" +
+                    $("select[name='site']").append("<option value=" + response.message[i].id + ">" +
                         response.message[i].name + "</option>");
                 }
             },
             error: function (error) {
-                alert(error.statusText + error.responseText);
+                //alert(error.statusText + error.responseText);
             },
         });
     }
