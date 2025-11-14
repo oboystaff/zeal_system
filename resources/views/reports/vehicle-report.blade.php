@@ -122,5 +122,5 @@
 @endsection
 
 @section('page-scripts')
-    <script src="{{ asset('assets/js/report/vehicle-report.js?t=12345') }}"></script>
+    <script src="{{ asset('assets/js/report/vehicle-report.js?t=' . time()) }}"></script>
 @endsection

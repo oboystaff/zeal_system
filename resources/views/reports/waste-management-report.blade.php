@@ -144,5 +144,5 @@
 @endsection
 
 @section('page-scripts')
-    <script src="{{ asset('assets/js/report/waste-management-report.js?t=12345') }}"></script>
+    <script src="{{ asset('assets/js/report/waste-management-report.js?t=' . time()) }}"></script>
 @endsection

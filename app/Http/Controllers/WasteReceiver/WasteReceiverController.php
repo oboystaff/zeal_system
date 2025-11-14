@@ -57,8 +57,11 @@ class WasteReceiverController extends Controller
                     ], 422);
                 }
 
+                $smsPickup = null;
                 foreach ($request->pickup_id as $pickup) {
                     $pickup = Pickup::where('pickup_id', $pickup)->first();
+                    //$smsPickup = $pickup;
+
                     if (empty($pickup)) {
                         return response()->json([
                             'message' => 'No schedule found for this pickup'

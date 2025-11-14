@@ -25,6 +25,7 @@ class SendPickupSMS implements ShouldQueue
      */
     public function handle(): void
     {
-        $msg = "Tullow Ghana, Zoil has successfully picked 10kg of plastice waste";
+        $msg = "Tullow Ghana, Zoil has successfully picked 10kg of plastice waste and 15kg of General waste from your takoradi site on 28th August, 2025";
+        $msg .= "";
     }
 }
