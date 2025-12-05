@@ -73,8 +73,8 @@
 
                             <div class="row">
                                 <div class="mb-4 col-md-12" id="print_manifest">
-                                    <div class="logo">
-                                        <img src="{{ asset('assets/images/zoil.jpg') }}" height="200" />
+                                    <div class="logo" style="margin-bottom: 70px">
+                                        <img src="{{ asset('assets/images/zeal-logo.jpeg') }}" style="width:280px" />
                                     </div>
                                     <div class="parent">
                                         <label class="title">WASTE TRANSFER NOTE</label>

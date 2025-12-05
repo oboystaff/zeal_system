@@ -83,9 +83,9 @@
         <div class="basic-form">
             <div class="row">
                 <div class="mb-4 col-md-12" id="print_manifest">
-                    <div class="logo" align="center">
+                    <div class="logo" align="center" style="margin-bottom:20px">
                         @if ($imageSrc['logoSrc'] !== null)
-                            <img src="{{ $imageSrc['logoSrc'] }}" height="200" />
+                            <img src="{{ $imageSrc['logoSrc'] }}" style="width:250px" />
                         @else
                             Image not found
                         @endif
@@ -95,7 +95,7 @@
                     </div>
                     <div class="ref">
                         <label>REF NO:
-                            ZSL/PQC/FM/WTN/{{ substr(date('Y'), -2) }}/{{ $pickup->pickup_id }}</label>
+                            ZET/PQC/FM/WTN/{{ substr(date('Y'), -2) }}/{{ $pickup->pickup_id }}</label>
                     </div>
                     <table id="table">
                         <tr>

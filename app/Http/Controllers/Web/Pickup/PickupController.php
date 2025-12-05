@@ -322,7 +322,7 @@ class PickupController extends Controller
                 'fileName' => isset($pickup->pickup_id) ? $pickup->pickup_id . '_' . time() : 'customer_manifest' . time()
             ];
 
-            $logoPath = public_path('assets/images/zoil.jpg');
+            $logoPath = public_path('assets/images/zeal-logo.jpeg');
             if (file_exists($logoPath)) {
                 $logoData = base64_encode(file_get_contents($logoPath));
                 $logoSrc = 'data: ' . mime_content_type($logoPath) . ';base64,' . $logoData;
@@ -394,8 +394,8 @@ class PickupController extends Controller
             // Set document properties
             $mpdf->SetProtection(['print']);
             $mpdf->SetTitle($data['title']);
-            $mpdf->SetAuthor("Zoil Services Limited");
-            $mpdf->SetWatermarkText("Zoil Services Limited");
+            $mpdf->SetAuthor("Zeal Environmental Technologies");
+            $mpdf->SetWatermarkText("Zeal Environmental Technologies");
             $mpdf->showWatermarkText = true;
             $mpdf->watermark_font = 'DejaVuSansCondensed';
             $mpdf->watermarkTextAlpha = 0.1;
